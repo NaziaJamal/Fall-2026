@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 8 — Community Organizations (Teacher)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans:wght@400&display=swap" rel="stylesheet"><style>:root{--navy:#1F2A44;--navy-d:#141C30;--red:#B22234;--blue:#3C5A99;--sky:#E8EEF8;--gold:#D9A441;--cream:#FAF7F2;--ink:#232A3A;--gray:#5A6275;--line:#D7DCE6;--field:#FCFCFD;
+  --ok:#1d7a46;--okbg:#e7f5ec;--bad:#b3261e;--badbg:#fbeaea;--warnbg:#fff4dc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.55 "Source Sans 3",Calibri,Arial,sans-serif}
+h1,h2,h3,h4{font-family:"Source Serif 4",Cambria,Georgia,serif;color:var(--navy);line-height:1.2}
+a{color:var(--blue)}
+/* header + tabs */
+.top{background:var(--navy);color:#fff}
+.top .in{max-width:1080px;margin:0 auto;padding:22px 24px 0}
+.top .kicker{font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#F2B8BF}
+.top h1{color:#fff;font-size:34px;margin:6px 0 4px}
+.top p.sub{margin:0 0 14px;color:rgba(255,255,255,.82);font-size:17px}
+.stripe{height:6px;background:linear-gradient(90deg,var(--red) 0 33%,#fff 33% 66%,var(--blue) 66%)}
+nav.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(20,28,48,.06)}
+nav.tabs .in{max-width:1080px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 16px;-webkit-overflow-scrolling:touch}
+nav.tabs button{flex:none;font:700 15px "Source Sans 3",sans-serif;color:var(--navy);background:transparent;border:2px solid transparent;border-radius:8px;padding:9px 14px;cursor:pointer;white-space:nowrap;min-height:42px}
+nav.tabs button:hover{background:var(--sky)}
+nav.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+nav.tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+main{max-width:1080px;margin:0 auto;padding:18px 24px 60px}
+.panel{display:none}
+.panel.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 28px;margin:18px 0}
+.card h2{font-size:26px;margin:0 0 10px}
+.card h3{font-size:20px;margin:20px 0 6px;color:var(--red)}
+.lab{display:block;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:12px 0 4px}
+.hint{color:var(--gray);font-size:16px;margin:4px 0 10px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.meta div{background:var(--navy);color:#fff;border-radius:8px;padding:10px 14px;font-weight:600}
+.meta span{display:block;font-size:11px;letter-spacing:.12em;color:#F2B8BF;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:10px 0}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-size:14px}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+tr.sess td{background:var(--sky);font-weight:700;color:var(--navy);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+tr.brk td{background:#fdf3df;font-weight:700;color:#7a5a12}
+tr.mv td:nth-child(3)::after{content:"MOVE";font-size:10.5px;font-weight:700;color:#fff;background:var(--red);padding:1px 7px;border-radius:10px;margin-left:6px;vertical-align:middle;letter-spacing:.06em}
+.tw{overflow-x:auto}
+.note{background:#fff8e6;border-left:5px solid var(--gold);border-radius:0 8px 8px 0;padding:10px 16px;margin:12px 0;font-size:16px}
+.tip{background:var(--sky);border-left:5px solid var(--blue);border-radius:0 8px 8px 0;padding:10px 16px;margin:12px 0;font-size:16px}
+.warn{background:var(--badbg);border-left:5px solid var(--red);border-radius:0 8px 8px 0;padding:10px 16px;margin:12px 0;font-size:16px}
+ul,ol{padding-left:22px;margin:6px 0}
+li{margin-bottom:4px}
+.btn{font:700 16px "Source Sans 3",sans-serif;border-radius:8px;padding:10px 18px;cursor:pointer;border:2px solid var(--navy);background:var(--navy);color:#fff;min-height:44px}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 4px}
+/* form fields */
+input[type=text],textarea,select{font:inherit;color:var(--navy);width:100%;border:1.5px solid var(--line);border-radius:6px;padding:8px 11px;background:var(--field);min-height:42px}
+textarea{min-height:80px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--navy);outline-offset:1px;background:#fff}
+label{font-weight:600;color:var(--navy)}
+input.ok,select.ok{border-color:var(--ok);background:var(--okbg)}
+input.bad,select.bad{border-color:var(--bad);background:var(--badbg)}
+.mark{display:inline-block;width:24px;text-align:center;font-weight:700}
+.mark:empty{width:0}
+.mark.ok{color:var(--ok)}.mark.bad{color:var(--bad)}
+.fb{border-radius:8px;padding:12px 16px;margin-top:10px;font-size:16.5px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);border:1px solid #a9d8b9}
+.fb.bad{background:var(--badbg);border:1px solid #efbcbc}
+.fb.warn{background:var(--warnbg);border:1px solid #f0d394}
+.fb h4{margin:0 0 6px;font:700 17px "Source Sans 3",sans-serif;color:var(--ink)}
+.model{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-top:8px}
+.ex-h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;border-bottom:3px solid var(--red);padding-bottom:8px;margin:0 0 10px}
+.ex-h h2{margin:0;font-size:24px}
+.ex-h small{font:700 12px "Source Sans 3",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--red);padding:3px 10px;border-radius:20px}
+.ex-h small.mv{background:var(--blue)}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;background:var(--sky);border:1px dashed var(--blue);border-radius:8px;padding:10px 14px;margin:10px 0 14px}
+.wordbank span{background:#fff;border:1px solid #c5d2ea;border-radius:20px;padding:2px 12px;font-weight:600;color:var(--navy)}
+.wordbank span.used{opacity:.4;text-decoration:line-through}
+.fill p{margin:12px 0;line-height:2.1}
+input[type=text].blank{display:inline-block;width:200px;max-width:100%;vertical-align:middle;min-height:38px;padding:4px 9px}
+.seg{display:inline-flex;border:1.5px solid var(--navy);border-radius:30px;overflow:hidden;flex-wrap:wrap}
+.seg label{font-weight:700;font-size:14.5px;padding:7px 13px;cursor:pointer;color:var(--navy);text-align:center;min-width:64px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--navy);color:#fff}
+.seg label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:-2px}
+.seg.ok{border-color:var(--ok)}.seg.ok label:has(input:checked){background:var(--ok)}
+.seg.bad{border-color:var(--bad)}.seg.bad label:has(input:checked){background:var(--bad)}
+.qrow{display:grid;grid-template-columns:1fr auto 26px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.qrow .why{grid-column:1/-1}
+.q{margin:14px 0}
+.q > label{display:block;margin-bottom:6px}
+.counter{font-size:14px;color:var(--gray);text-align:right;margin-top:3px}
+.persona{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.persona .pc{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.persona .pc b{font-family:"Source Serif 4",serif;color:var(--navy);font-size:19px}
+.persona .pc p{margin:4px 0 8px;font-size:15.5px}
+.persona .pc .why{margin-top:8px}
+.order td:first-child{width:96px}
+.reading{background:var(--sky);border-left:5px solid var(--navy);border-radius:0 8px 8px 0;padding:14px 20px;font-size:17.5px;line-height:1.7}
+.reading p{margin:0 0 10px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.saved{font-size:14px;color:var(--gray);margin-left:auto}
+.idrow{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.idrow label{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+/* vocab cards */
+.vc-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.vc-top .sp{flex:1}
+.vcard{display:grid;grid-template-columns:minmax(260px,38%) 1fr;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:360px}
+.vcard .l{background:var(--navy);color:#fff;padding:26px 26px 22px;display:flex;flex-direction:column}
+.vcard .num{font-weight:700;font-size:13px;letter-spacing:.14em;color:#F2B8BF}
+.vcard .w{font:700 46px/1.05 "Source Serif 4",serif;margin:12px 0 10px;word-break:break-word}
+.vcard .pos{align-self:flex-start;font-weight:700;font-style:italic;font-size:16px;color:var(--navy);background:var(--gold);border-radius:20px;padding:2px 12px}
+.vcard .ipa{font-size:24px;margin-top:16px;font-family:"Noto Sans","Source Sans 3",sans-serif}
+.vcard .stress{font-size:24px;margin-top:6px;color:#F6D7DB}
+.vcard .stress b{color:#fff}
+.vcard .small{display:block;font-size:11.5px;letter-spacing:.12em;color:rgba(255,255,255,.6);font-weight:700;margin-top:12px}
+.vcard .listen{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
+.sbtn{display:inline-flex;align-items:center;gap:8px;font:700 16px "Source Sans 3",sans-serif;border:0;border-radius:40px;padding:10px 18px;cursor:pointer;background:var(--gold);color:var(--navy);min-height:44px}
+.sbtn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.sbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vcard .r{padding:26px 30px;display:flex;flex-direction:column;gap:16px}
+.vcard .def{font-size:24px;font-weight:600;color:var(--navy);line-height:1.35}
+.vcard .ex{background:var(--cream);border-left:6px solid var(--red);border-radius:0 10px 10px 0;padding:12px 16px;font-size:21px;font-style:italic;display:flex;gap:12px;align-items:flex-start}
+.vcard .ex .t{flex:1}
+.vcard .ex b{color:var(--red);font-style:normal}
+.mini{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mini svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.quiz .hide{filter:blur(10px);cursor:pointer;user-select:none}
+.quiz .hide.shown{filter:none}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:12px}
+.vgrid button{font:600 17px "Source Serif 4",serif;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--red);border-radius:8px;padding:10px 12px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.vgrid button:nth-child(even){border-left-color:var(--blue)}
+.vgrid button small{font:600 13px "Source Sans 3",sans-serif;color:var(--gray)}
+.vgrid button.cur{background:var(--sky)}
+/* study notes */
+.notes h3{margin-top:24px}
+.fact{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.fact div{background:var(--sky);border-radius:10px;padding:12px 14px}
+.fact b{display:block;font-family:"Source Serif 4",serif;font-size:22px;color:var(--navy)}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frames div{background:var(--cream);border-radius:8px;padding:10px 14px;font-size:16px}
+.frames b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.selfq details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;background:#fff}
+.selfq summary{cursor:pointer;font-weight:700;color:var(--navy)}
+footer{text-align:center;font-size:13px;color:var(--gray);padding:10px 0 30px}
+@media (max-width:700px){
+  body{font-size:17px}
+  .top h1{font-size:26px}
+  main{padding:10px 12px 40px}
+  .card{padding:18px 16px}
+  .persona,.frames,.idrow{grid-template-columns:1fr}
+  .qrow{grid-template-columns:1fr;gap:6px}
+  .vcard{grid-template-columns:1fr}
+  .vcard .w{font-size:38px}
+  input[type=text].blank{width:100%;display:block;margin:4px 0}
+  .fill p{line-height:1.6}
+}
+@media print{
+  body{background:#fff;font-size:13px}
+  nav.tabs,.toolbar,.btnrow,.fb,.counter,.vc-top,.listen,.mini{display:none!important}
+  .top{background:#fff;color:var(--ink)}.top h1{color:var(--navy)}.top p.sub{color:var(--gray)}
+  main{padding:0}
+  .card{border:0;padding:6px 0;margin:6px 0}
+  input[type=text],textarea,select{border:0;border-bottom:1px solid #999;border-radius:0;background:transparent!important;min-height:0;padding:2px 4px}
+  textarea{resize:none;overflow:hidden}
+  .q,.qrow,.pc,tr,.fill p{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head>
+<body>
+<header class="top"><div class="in"><div class="kicker">American Culture · Week 8 · Teacher Page</div><h1>Community Organizations — Teacher Materials</h1><p class="sub">Lesson plan, slides, vocabulary, worksheet, answer key, and notes for two 100-minute classes.</p></div><div class="stripe"></div></header>
+<nav class="tabs" aria-label="Sections"><div class="in" role="tablist"><button role="tab" data-tab="overview" aria-selected="false">Overview</button><button role="tab" data-tab="plan" aria-selected="false">Lesson Plan</button><button role="tab" data-tab="slides" aria-selected="false">Slides</button><button role="tab" data-tab="vocab" aria-selected="false">Vocabulary Cards</button><button role="tab" data-tab="worksheet" aria-selected="false">Student Worksheet</button><button role="tab" data-tab="key" aria-selected="false">Answer Key</button><button role="tab" data-tab="notes" aria-selected="false">Study Notes</button></div></nav>
+<main><section class="panel" id="overview" role="tabpanel"><div class="card">
+  <h2>Week 8 Overview: Community Organizations</h2>
+  <div class="meta"><div><span>Level</span>Independent (A2+–B1)</div><div><span>Class 1</span>2:00 – 3:40</div><div><span>Break</span>3:40 – 4:10</div><div><span>Class 2</span>4:10 – 5:50</div><div><span>Focus city</span>Boston, MA</div></div>
+  <p><b>Unit:</b> Community Organizations: nonprofits, faith communities, mutual aid networks, and advocacy organizations. <b>Project:</b> research one Boston organization working on an issue students care about. <b>Big idea:</b> "Every community organization exists so that no one has to face a hard problem alone."</p>
+
+  <h3>Learning objectives</h3>
+  <ul>
+    <li>Define and use the 5 core words (nonprofit, faith community, mutual aid, advocacy, volunteer) and 7 supporting words.</li>
+    <li>Explain the 4 types of community organizations and match real Boston examples to each type.</li>
+    <li>Read two short texts about Boston nonprofits and answer True/False and short-answer questions.</li>
+    <li>Share personal experiences in a structured discussion, using the present perfect ("I have been helped by…").</li>
+    <li>Ask for and offer help in a role play with functional phrases.</li>
+  </ul>
+
+  <h3>The two classes at a glance</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Class</th><th>Theme</th><th>Movement activities</th><th>Worksheet</th></tr></thead>
+    <tbody>
+      <tr><td><b>Class 1</b><br>2:00–3:40</td><td>Who Helps in Our Community? Vocabulary, the 4 types, Boston examples</td><td>Stand Up If… · Four Corners · Speed Sort Relay</td><td>Warm-up · Ex. 1A · Ex. 1B · Which Type? · Ex. 2 (reading, T/F, short answer) · Exit Ticket</td></tr>
+      <tr><td><b>Class 2</b><br>4:10–5:50</td><td>Getting Help &amp; Giving Help: discussion, reading, role play, project</td><td>Snowball Fight · Community Resource Fair · Kindness Chain</td><td>Snowball · Ex. 3A · Reading · Ex. 3B (role-play planner) · Project · Kindness Chain</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Before class: prepare</h3>
+  <ul>
+    <li><b>Print</b> the sets in the Lesson Plan tab: Speed Sort Relay cards (1 set per team of 4), Four Corners signs (1 set), Community Resource Fair booth signs and need cards (1 set), and Discussion Circle role cards (1 set per group).</li>
+    <li>Tape the four corner signs in the corners of the room: <b>Nonprofit · Faith Community · Mutual Aid · Advocacy</b>. Use the same signs on the board for the relay, and on 4 tables for the Resource Fair.</li>
+    <li>Bring scrap paper for the Snowball Fight, colored paper strips (about 3 per student) and tape or a stapler for the Kindness Chain, and masking tape.</li>
+    <li>Share the <b>student file link</b> so students can use the worksheet on their phones. Print the PDF worksheet for students who prefer paper.</li>
+  </ul>
+
+  <div class="note"><b>What changed from the original materials:</b> the Worcester examples are now Boston examples. WCAC is now <b>ABCD</b> (Action for Boston Community Development), Mustard Seed is now <b>Catholic Charities Boston and neighborhood church pantries</b>, Worcester Community Fridges are now the <b>Boston community fridges</b> (the first opened in Jamaica Plain in 2020), Worcester Interfaith is now <b>GBIO</b> (Greater Boston Interfaith Organization), and Ascentria (in the reading) is now <b>IINE</b> (International Institute of New England, 1 Milk St.). The fuel-assistance reading now tells the ABCD story, and its last question asks where people can go for help. Exercise 1B has 4 more practice sentences, and there are 7 more vocabulary words. Six movement activities and printable cards were added. The level label now reads "Independent" to match your syllabus.</div>
+  <div class="warn"><b>Sensitivity:</b> Some students may have used food pantries, fuel assistance, or refugee services, and others may feel shy about needing help. Keep sharing optional. Students can always talk about "someone I know." Never ask about immigration status. Present getting help as normal and smart: "Everyone needs help sometimes."</div>
+</div>
+</section><section class="panel" id="plan" role="tabpanel"><div class="card">
+  <h2>Lesson Plan</h2>
+  <div class="btnrow"><button class="btn" onclick="print()">Print lesson plan</button><a class="btn ghost" href="#cards" style="text-decoration:none">Jump to printable cards</a></div>
+  <div class="tw"><table>
+    <thead><tr><th>Time</th><th>Min</th><th>Activity</th><th>Format</th><th>Slides</th><th>Worksheet</th></tr></thead>
+    <tbody>
+      <tr class="sess"><td colspan="6">Class 1 · Who Helps in Our Community? · 2:00–3:40</td></tr>
+      <tr class="mv"><td>2:00–2:15</td><td>15</td><td>Welcome + Stand Up If…</td><td>Whole class → pairs</td><td>1–3</td><td>Warm-up</td></tr>
+      <tr><td>2:15–2:30</td><td>15</td><td>Goals, vocabulary preview, what is a community organization?</td><td>Whole class</td><td>4–6</td><td>—</td></tr>
+      <tr class="mv"><td>2:30–2:55</td><td>25</td><td>The 4 types with Boston examples + Four Corners</td><td>Whole class → corners</td><td>7–13</td><td>—</td></tr>
+      <tr><td>2:55–3:05</td><td>10</td><td>Exercise 1: Vocabulary (Parts A and B)</td><td>Individual</td><td>14</td><td>Ex. 1A · 1B</td></tr>
+      <tr class="mv"><td>3:05–3:15</td><td>10</td><td>Speed Sort Relay</td><td>Teams of 4</td><td>15</td><td>Which Type?</td></tr>
+      <tr><td>3:15–3:33</td><td>18</td><td>Exercise 2: Reading, "A Place to Belong" (IINE)</td><td>Individual → pairs</td><td>16</td><td>Ex. 2</td></tr>
+      <tr><td>3:33–3:40</td><td>7</td><td>Exit ticket</td><td>Individual</td><td>17</td><td>Exit Ticket</td></tr>
+      <tr class="brk"><td>3:40–4:10</td><td>30</td><td colspan="4">Break (Slide 18). Ask students to bring back one piece of scrap paper.</td></tr>
+      <tr class="sess"><td colspan="6">Class 2 · Getting Help &amp; Giving Help · 4:10–5:50</td></tr>
+      <tr class="mv"><td>4:10–4:22</td><td>12</td><td>Snowball Fight</td><td>Whole class → pairs</td><td>19</td><td>Snowball</td></tr>
+      <tr><td>4:22–4:40</td><td>18</td><td>Discussion warm-up + Discussion Circles</td><td>Groups of 3–4</td><td>20–21</td><td>Ex. 3A</td></tr>
+      <tr><td>4:40–4:52</td><td>12</td><td>Reading: "Helping Families Stay Warm" (ABCD)</td><td>Individual → pairs</td><td>22</td><td>Reading</td></tr>
+      <tr class="mv"><td>4:52–5:25</td><td>33</td><td>Role play toolkit + Community Resource Fair</td><td>Booths and visitors</td><td>23–25</td><td>Ex. 3B</td></tr>
+      <tr><td>5:25–5:40</td><td>15</td><td>This week's project + research guide</td><td>Whole class → individual</td><td>26–27</td><td>Project</td></tr>
+      <tr class="mv"><td>5:40–5:50</td><td>10</td><td>Key takeaways + Kindness Chain + goodbye</td><td>Whole class</td><td>28–30</td><td>Kindness Chain</td></tr>
+    </tbody></table></div>
+</div>
+
+<div class="card">
+  <h2>Class 1: Step by Step</h2>
+  <h3>1. Welcome + Stand Up If… (2:00–2:15) · Slides 1–3</h3>
+  <ul><li>Show the title and today's plan (Slides 1–2).</li>
+    <li>Slide 3: everyone sits. Click <b>Next sentence</b>. Students stand up if it is true for them. Standing students quickly find another standing student and ask "Tell me more! When? Where?" (use the 90-second timer for 2–3 of the sentences, and go fast for the rest).</li>
+    <li>Students write one sentence in the worksheet warm-up: "One time I helped someone (or someone helped me) was when…"</li>
+    <li>Tip: stand up yourself for some sentences. It makes students feel safe to share.</li></ul>
+  <h3>2. Goals + vocabulary + the big idea (2:15–2:30) · Slides 4–6</h3>
+  <ul><li>Slide 5: model each word and drill the stress: non-<b>PRAH</b>-fit, <b>AD</b>-vuh-kuh-see, vah-luhn-<b>TEER</b>. Use the Vocabulary Cards tab for audio of all 12 words.</li>
+    <li>Common error: students stress ad-<b>VO</b>-ca-cy. The verb <i>advocate</i> is <b>AD</b>-vuh-kayt.</li>
+    <li>Slide 6: ask "What problems can a community organization help with?" before you show the right column.</li></ul>
+  <h3>3. The 4 types + Four Corners (2:30–2:55) · Slides 7–13</h3>
+  <ul><li>Slide 7: pair question. Slides 8–11: one slide per type, with a Boston example. Ask a concept-check question for each: "Do they get paid?" "Who runs it?" "Is it about services or changing rules?"</li>
+    <li>Slide 12: the comparison table. Point out that groups can be more than one type.</li>
+    <li>Slide 13 <b>Four Corners</b>: read the situation. Students walk to the corner (the printed signs). Each corner says one sentence: "We chose this because…". Then click <b>Reveal</b>. 8 situations, about 1 minute each.</li></ul>
+  <h3>4. Exercise 1 (2:55–3:05) · Slide 14</h3>
+  <ul><li>Students do Parts A and B, then click Check. Click each sentence on Slide 14 to reveal the answer for the first four sentences of Part B.</li></ul>
+  <h3>5. Speed Sort Relay (3:05–3:15) · Slide 15</h3>
+  <ul><li>Put the 4 type signs on the board. Each team of 4 gets a shuffled set of 8 example cards (different colored paper per team helps).</li>
+    <li>One runner at a time takes one card to the board, tapes it under a type, and runs back. Next runner goes. When all 8 are up, the team sits down. Check the first team's cards with the class, then click the tiles on the slide to reveal.</li>
+    <li>Students then complete "Which Type?" on the worksheet.</li></ul>
+  <h3>6. Exercise 2: Reading (3:15–3:33) · Slide 16</h3>
+  <ul><li>Pre-teach: <i>refugee, newcomer, tutor, cultural orientation</i>. Students read silently, then do the T/F and short answers.</li>
+    <li>Pairs compare answers, then retell the reading to each other in 3 sentences. Click the T/F tiles on the slide to check.</li></ul>
+  <h3>7. Exit ticket (3:33–3:40) · Slide 17</h3>
+  <ul><li>Students write the exit ticket and tell a partner one new word. Remind them to bring scrap paper after the break.</li></ul>
+</div>
+
+<div class="card">
+  <h2>Class 2: Step by Step</h2>
+  <h3>1. Snowball Fight (4:10–4:22) · Slide 19</h3>
+  <ul><li>Each student writes one question about helping in the community (give the examples on the slide). Crumple and throw on "Go!"</li>
+    <li>Each student picks up one snowball, finds a partner, and both answer the questions they caught (2-minute timer). Play 3 rounds. Students write the question and answer they liked best on the worksheet.</li>
+    <li>Safety: throw underhand, and no throwing at faces.</li></ul>
+  <h3>2. Discussion Circles (4:22–4:40) · Slides 20–21</h3>
+  <ul><li>Slide 20: read the 4 questions together. Model one answer with the present perfect: "I have been helped by…"</li>
+    <li>Give 2–3 minutes to write notes in Ex. 3A. Then groups of 3–4 with the printed role cards (Leader, Questioner, Word Watcher, Reporter). 12-minute timer on Slide 21.</li>
+    <li>Each Reporter shares one story with the class.</li></ul>
+  <h3>3. Reading: "Helping Families Stay Warm" (4:40–4:52) · Slide 22</h3>
+  <ul><li>Students read and answer the 4 questions, then click Check. Click each question on the slide to reveal the answer.</li>
+    <li>Extension: "Has anyone heard of fuel assistance? Why is it important in Boston?" (long, cold winters, and heat is expensive).</li></ul>
+  <h3>4. Community Resource Fair (4:52–5:25) · Slides 23–25</h3>
+  <ul><li>Slide 23: drill the toolkit phrases in chorus with rising intonation on questions.</li>
+    <li>Set up 4 "booths" (tables with the type signs). Half the class are booth staff/volunteers (2 per booth), and the other half are visitors with a printed <b>need card</b>.</li>
+    <li>Round 1 (10 min): visitors find the right booth and do the role play. Visit at least 2 booths. Staff explain how they can help. Round 2 (10 min): switch roles and give out new need cards.</li>
+    <li>Before the fair, students fill out the planner in Ex. 3B (about 3 minutes). After the fair, they write which booth helped them. Use Slide 25 to check which booth fits each need.</li>
+    <li>Optional: 2–3 pairs perform for the whole class.</li></ul>
+  <h3>5. Project + research guide (5:25–5:40) · Slides 26–27</h3>
+  <ul><li>Explain the project. Students choose an issue and start the research guide in their worksheet. If they have phones, give 5 minutes to search for an organization now.</li>
+    <li>Mention Mass 211 (dial 2-1-1) as a free, multilingual way to find services.</li></ul>
+  <h3>6. Key takeaways + Kindness Chain (5:40–5:50) · Slides 28–30</h3>
+  <ul><li>Slide 28: review the four types quickly (point at a corner, and students call out the type).</li>
+    <li>Slide 29: each student writes "One way I can help my community is…" on a paper strip, reads it aloud, and links it to the chain. Hang the chain in the classroom.</li></ul>
+  <div class="tip"><b>Timing tips:</b> If Class 1 runs long, use only 5 situations in Four Corners. If Class 2 runs long, skip Round 2 of the Resource Fair and assign the research guide as homework.</div>
+</div>
+
+<div class="card" id="cards">
+  <h2>Printable Cards</h2>
+  <p class="hint">Click a button to open a print-ready page for that set (cut along the dashed lines).</p>
+  <div class="btnrow">
+    <button class="btn" data-print="pc-signs">Type signs (corners, board, booths)</button>
+    <button class="btn" data-print="pc-sort">Speed Sort Relay cards</button>
+    <button class="btn" data-print="pc-roles">Discussion Circle role cards</button>
+    <button class="btn" data-print="pc-need">Resource Fair need cards</button>
+    <button class="btn" data-print="pc-booth">Resource Fair booth cards</button>
+  </div>
+  <div id="printsets" hidden>
+    <div id="pc-signs"><h1>Type Signs: print 1 set (use for Four Corners, the relay board, and Resource Fair booths)</h1><div class="g g2">
+      <div class="big lbl" style="min-height:300px;font-size:40px">NONPROFIT<br><small style="color:#fff">paid staff + volunteers · services</small></div>
+      <div class="big lbl" style="min-height:300px;font-size:40px">FAITH COMMUNITY<br><small style="color:#fff">church · mosque · temple · synagogue</small></div>
+      <div class="big lbl" style="min-height:300px;font-size:40px">MUTUAL AID<br><small style="color:#fff">neighbors helping neighbors</small></div>
+      <div class="big lbl" style="min-height:300px;font-size:40px">ADVOCACY<br><small style="color:#fff">changing laws and policies</small></div></div></div>
+    <div id="pc-sort"><h1>Speed Sort Relay (1 set per team of 4, shuffled)</h1><div class="g g2">
+      <div class="big">ABCD helps a family pay their heating bill in the winter.</div>
+      <div class="big">A mosque opens its doors for a free community dinner every Friday.</div>
+      <div class="big">Neighbors in Jamaica Plain keep a public fridge full of free food.</div>
+      <div class="big">Congregations meet with state lawmakers to ask for more affordable housing.</div>
+      <div class="big">Parents in a group chat take turns driving each other's kids to school, for free.</div>
+      <div class="big">IINE staff help a refugee family find an apartment and a job.</div>
+      <div class="big">A church gives free winter coats to anyone in the neighborhood.</div>
+      <div class="big">Tenants speak at a City Council hearing to ask for better heating rules.</div></div></div>
+    <div id="pc-roles"><h1>Discussion Circle Roles (1 set per group)</h1><div class="g g2">
+      <div><b>Leader</b>Read each question aloud. Choose who speaks first. Watch the time and make sure everyone speaks at least twice.</div>
+      <div><b>Questioner</b>After each person speaks, ask ONE follow-up question: "Why did that help you?" "How did you find them?" "How did you feel?"</div>
+      <div><b>Word Watcher</b>Listen for this week's words (nonprofit, volunteer, mutual aid…). Give a point every time someone uses one. Announce the winner!</div>
+      <div><b>Reporter</b>Choose ONE story from your group with the group's permission. Share it with the whole class in 3–4 sentences.</div></div></div>
+    <div id="pc-need"><h1>Resource Fair: Need Cards (cut out; 2 rounds)</h1><div class="g g3">
+      <div><b>Need card</b>Your family needs help finding an apartment you can afford.</div>
+      <div><b>Need card</b>You are looking for a free hot meal tonight.</div>
+      <div><b>Need card</b>You just arrived in Boston and have a question about immigration services.</div>
+      <div><b>Need card</b>You want to start volunteering on weekends.</div>
+      <div><b>Need card</b>You can't pay your heating bill this winter.</div>
+      <div><b>Need card</b>Your child needs a warm winter coat.</div>
+      <div><b>Need card</b>You need a ride to a doctor's appointment tomorrow morning.</div>
+      <div><b>Need card</b>Your landlord does not fix the heat. You and your neighbors want the city to change the rules.</div>
+      <div><b>Need card</b>You want to take free English classes.</div>
+      <div><b>Need card</b>You have extra food from your garden and want to share it.</div>
+      <div><b>Need card</b>You are looking for a job and need help with your resume.</div>
+      <div><b>Need card</b>Your neighborhood needs a safer crosswalk near the school.</div></div></div>
+    <div id="pc-booth"><h1>Resource Fair: Booth Cards (1 per booth)</h1><div class="g g2">
+      <div><b>Booth 1: Nonprofit (like ABCD or IINE)</b>We help with: heating bills (fuel assistance), housing, English classes, job training, help for newcomers.<br>Say: "Welcome! How can I help you today?" · "We offer services for…" · "You will need to bring an ID and…"</div>
+      <div><b>Booth 2: Faith Community (like a church or mosque pantry)</b>We help with: free meals, food pantry, winter coats, classes, a friendly community. Everyone is welcome, any religion.<br>Say: "Welcome! Everyone is welcome here." · "Our free dinner is on…"</div>
+      <div><b>Booth 3: Mutual Aid (like a community fridge)</b>We help with: free food, rides, childcare, sharing things. We are neighbors with no paid staff.<br>Say: "Take what you need, leave what you can!" · "Can you help a neighbor too?"</div>
+      <div><b>Booth 4: Advocacy (like GBIO)</b>We help people speak up to change laws and rules: housing, safety, schools.<br>Say: "Let me connect you with our organizers." · "Come to our meeting on…" · "Together we can ask the city to…"</div></div></div>
+  </div>
+</div>
+</section><section class="panel" id="slides" role="tabpanel"><div class="card" style="padding:18px"><style>
+.dkbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.dkbar .cnt{font-weight:700;color:var(--navy);min-width:70px;text-align:center}
+#dkwrap{position:relative;width:100%;background:#0b1020;border-radius:12px;overflow:hidden}
+#dkwrap:fullscreen{border-radius:0;display:flex;align-items:center;justify-content:center}
+#dkstage{width:1280px;height:720px;position:relative;transform-origin:0 0;font-family:"Source Sans 3",Calibri,Arial,sans-serif;color:var(--ink)}
+#dkwrap:fullscreen #dkstage{transform-origin:center center}
+.sl{position:absolute;inset:0;display:none;overflow:hidden;background:var(--cream)}
+.sl.on{display:block}
+.sl.nv{background:var(--navy);color:#fff}.sl.rd{background:var(--red);color:#fff}.sl.wh{background:#fff}
+.sl .pd{position:absolute;inset:0;padding:40px 60px 36px}
+.sl h1,.sl h2,.sl h3{font-family:"Source Serif 4",Cambria,Georgia,serif;color:var(--navy);line-height:1.12;margin:0}
+.sl.nv h1,.sl.nv h2,.sl.nv h3,.sl.rd h1,.sl.rd h2,.sl.rd h3{color:#fff}
+.sl .k{font-weight:700;font-size:18px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.sl.nv .k,.sl.rd .k{color:#F6C2C9}
+.sl h2.t{font-size:50px;margin-top:6px}
+.sl .sb{font-size:26px;color:var(--gray);margin-top:8px}
+.sl.nv .sb,.sl.rd .sb{color:rgba(255,255,255,.85)}
+.sl .flag{position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,var(--red) 0 33%,#fff 33% 66%,var(--blue) 66%)}
+.sl .tag{position:absolute;top:28px;right:36px;display:flex;gap:8px}
+.sl .tag span{font:700 15px "Source Sans 3",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:30px;background:var(--gold);color:var(--navy)}
+.sl .tag span.mv{background:var(--red);color:#fff}
+.sl.rd .tag span.mv{background:#fff;color:var(--red)}
+.sl .row{display:flex;gap:20px}
+.sl .bx{flex:1;background:#fff;border:1px solid #dde2ec;border-radius:14px;padding:22px 24px}
+.sl .bx.n{background:var(--navy);color:#fff;border:0}.sl .bx.r{background:var(--red);color:#fff;border:0}.sl .bx.b{background:var(--blue);color:#fff;border:0}.sl .bx.s{background:var(--sky);border:0}
+.sl .bx h3{font-size:30px;margin:10px 0 6px}
+.sl .bx:not(.n):not(.r):not(.b){color:var(--ink)}
+.sl.rd .bx:not(.n):not(.r):not(.b) h3,.sl.nv .bx:not(.n):not(.r):not(.b) h3{color:var(--navy)}
+.sl .bx.n h3,.sl .bx.r h3,.sl .bx.b h3{color:#fff}
+.sl .bx p{font-size:24px;line-height:1.35;margin:0}
+.sl .ic{width:60px;height:60px;border-radius:50%;background:var(--red);display:inline-flex;align-items:center;justify-content:center}
+.sl .ic.n{background:var(--navy)}.sl .ic.b{background:var(--blue)}.sl .ic.g{background:var(--gold)}
+.sl .ic svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sl .big .ic{width:150px;height:150px}.sl .big .ic svg{width:76px;height:76px}
+.sl ul.d{list-style:none;padding:0;margin:0}
+.sl ul.d li{position:relative;padding-left:30px;margin-bottom:14px;font-size:28px;line-height:1.3}
+.sl ul.d li::before{content:"";position:absolute;left:4px;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--red)}
+.sl.nv ul.d li::before{background:#F6C2C9}
+.sl .steps{display:flex;flex-direction:column;gap:18px;margin-top:26px}
+.sl .st{display:flex;gap:22px;align-items:center;font-size:28px}
+.sl .num{width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;font:700 28px "Source Serif 4",serif;display:flex;align-items:center;justify-content:center;flex:none}
+.sl .num.n{background:var(--navy)}
+.sl .talk{background:var(--navy);color:#fff;border-radius:12px;padding:16px 22px;font-size:25px;line-height:1.4}
+.sl .talk b{display:block;color:var(--gold);font-size:16px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.sl .warnb{background:#fff;border-left:8px solid var(--red);border-radius:0 12px 12px 0;padding:16px 22px;font-size:24px;line-height:1.35;color:var(--ink)}
+/* timer */
+.tm{display:inline-flex;align-items:center;gap:12px;font:700 32px "Source Sans 3",sans-serif;background:#fff;color:var(--navy);border:3px solid var(--navy);border-radius:50px;padding:5px 20px 5px 8px;cursor:pointer;user-select:none}
+.tm .dot{width:40px;height:40px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.tm.run{border-color:var(--red);color:var(--red)}.tm.run .dot{background:var(--red)}
+.tm.done{background:var(--red);color:#fff;border-color:var(--red)}
+.tm small{font-size:14px;font-weight:600;color:var(--gray)}.tm.done small{color:#fff}
+/* reveal tiles */
+.rv{cursor:pointer;position:relative}
+.rv .a{display:none}.rv.open .a{display:block;animation:dkpop .35s ease}.rv.open .qq{display:none}
+@keyframes dkpop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.pgrid .rv{background:#fff;border:2px solid #dde2ec;border-radius:12px;padding:14px 18px;min-height:170px}
+.pgrid .rv b{font:700 26px "Source Serif 4",serif;color:var(--navy)}
+.pgrid .rv p{font-size:20px;margin:6px 0 0;line-height:1.3}
+.pgrid .rv .qq{font-size:15px;font-weight:700;color:var(--blue);margin-top:8px;letter-spacing:.06em}
+.pgrid .rv .a{margin-top:8px;font-size:20px;line-height:1.3;padding:8px 10px;border-radius:8px}
+.ans-yes{background:#e3f4ea;color:#1d5b39}.ans-no{background:#fbe7e6;color:#8f1f18}.ans-ny{background:#fff1d6;color:#7a5410}
+.cgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+.cgrid .rv{background:#fff;border:2px solid #dde2ec;border-radius:12px;padding:14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;font-size:21px;line-height:1.25}
+.cgrid .rv .a{font-weight:700;font-size:20px;text-align:center;padding:6px;border-radius:8px;color:#fff}
+.lv-n{background:var(--navy)}.lv-s{background:var(--blue)}.lv-l{background:var(--red)}
+.cgrid .rv .qq{font-size:14px;font-weight:700;color:var(--gray);text-align:center}
+.wtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.wtiles .rv{background:rgba(255,255,255,.1);border:2px solid var(--gold);color:#fff;border-radius:12px;height:110px;display:flex;align-items:center;justify-content:center;font:700 30px "Source Serif 4",serif}
+.wtiles .rv .qq{font-size:46px;color:var(--gold)}
+/* T/F stepper */
+.tf{position:absolute;inset:0;display:grid;grid-template-columns:170px 1fr 170px}
+.tf .side{display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 34px "Source Sans 3",sans-serif;letter-spacing:.08em;gap:12px;transition:all .3s}
+.tf .side.f{background:#fbe7e6;color:var(--red)}.tf .side.t{background:#e3f4ea;color:#1d7a46}
+.tf .side.win{box-shadow:inset 0 0 0 8px currentColor}.tf .side.lose{opacity:.3}
+.tf .mid{padding:40px 50px;display:flex;flex-direction:column}
+.tf .stmt{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font:700 48px/1.2 "Source Serif 4",serif;color:var(--navy)}
+.tf .res{min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:26px;line-height:1.35}
+.tf .ctl{display:flex;gap:10px;justify-content:center}
+.dkb{font:700 20px "Source Sans 3",sans-serif;border:0;border-radius:40px;padding:12px 26px;cursor:pointer;background:var(--navy);color:#fff}
+.dkb.g{background:var(--gold);color:var(--navy)}.dkb.r{background:var(--red)}
+/* election */
+.el{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.el .op{background:#fff;border-radius:12px;padding:14px 18px;border:2px solid #dde2ec}
+.el .op .nm{font:700 26px "Source Serif 4",serif;color:var(--navy);display:flex;justify-content:space-between;align-items:center}
+.el .bar{height:22px;background:var(--sky);border-radius:12px;margin-top:10px;overflow:hidden}.el .bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.el .pm{display:flex;gap:6px}.el .pm button{width:40px;height:40px;border-radius:8px;border:2px solid var(--navy);background:#fff;font:700 22px sans-serif;color:var(--navy);cursor:pointer}
+.el .op.win{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold)}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.frm div{background:#fff;border-left:7px solid var(--red);border-radius:0 10px 10px 0;padding:14px 18px;font-size:23px;line-height:1.35}
+.frm div:nth-child(even){border-left-color:var(--blue)}
+.frm b{display:block;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.lvls{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.lvls div{border-radius:14px;padding:22px;color:#fff;font-size:23px;line-height:1.35;position:relative}
+.lvls h3{color:#fff!important;font-size:34px;margin-bottom:6px!important}
+.lvls .here{position:absolute;top:-16px;right:16px;background:var(--gold);color:var(--navy);font-weight:700;font-size:16px;padding:4px 12px;border-radius:20px;letter-spacing:.06em}
+.pnum{position:absolute;left:24px;bottom:16px;font-size:14px;color:var(--gray);letter-spacing:.08em}
+.sl.nv .pnum,.sl.rd .pnum{color:rgba(255,255,255,.55)}
+
+.sl table.dt{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+.sl table.dt td,.sl table.dt th{padding:14px 18px;font-size:25px;border-bottom:1px solid #e3e7ef;text-align:left;vertical-align:top;line-height:1.3}
+.sl table.dt td:first-child{color:var(--navy);white-space:nowrap;font-size:27px}
+.sl table.dt td.ps{color:var(--red);font-style:italic;white-space:nowrap;font-size:22px}
+.sl table.dt th{background:var(--navy);color:#fff;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.sl table.cmp td{font-size:23px}
+.st.rv.open .a{display:inline}
+.fc{position:absolute;width:290px;height:150px;border-radius:16px;background:#fff;color:var(--navy);font:700 32px "Source Serif 4",serif;display:flex;align-items:center;justify-content:center;text-align:center;border:5px solid transparent;transition:all .3s}
+.fc.win{border-color:var(--gold);box-shadow:0 0 0 8px rgba(242,183,5,.5);transform:scale(1.06)}
+.fc.lose{opacity:.35}
+.fcmid{position:absolute;left:330px;right:330px;top:110px;bottom:40px;background:#fff;border-radius:18px;padding:22px 26px;text-align:center;display:flex;flex-direction:column;color:var(--ink)}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.sgrid .rv{background:rgba(255,255,255,.1);border:2px solid var(--gold);color:#fff;border-radius:12px;padding:12px 14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.sgrid.lt .rv{background:#fff;border-color:#dde2ec;color:var(--ink)}
+.sgrid .rv p{font-size:21px;line-height:1.28;margin:0}
+.sgrid .rv .qq{font-size:14px;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+.sgrid.lt .rv .qq{color:var(--blue)}
+.sgrid .rv .a{font-weight:700;font-size:19px;text-align:center;padding:6px;border-radius:8px;color:#fff;margin-top:8px}
+.lv-g{background:#7a5410}
+.sgrid:not(.lt) .rv .a.lv-n{background:#fff;color:var(--navy)}
+.tfq{background:#fff;border:2px solid #dde2ec;border-radius:12px;padding:12px 16px;margin-bottom:10px;font-size:21px;line-height:1.3;min-height:56px}
+.tfq .qq{display:block}.tfq.open{border-color:var(--gold);background:#fffaf0}
+</style>
+
+<div class="dkbar">
+  <button class="btn ghost" id="dkprev" aria-label="Previous slide">&#9664;</button><span class="cnt" id="dkcnt"></span><button class="btn ghost" id="dknext" aria-label="Next slide">&#9654;</button>
+  <button class="btn" id="dkfs">Present full screen</button>
+  <select id="dkjump" aria-label="Jump to slide" style="width:auto;min-width:240px"></select>
+  <span class="hint" style="margin:0">Keys: &larr; &rarr; to move · F for full screen · Click timers to start/pause, double-click to reset.</span>
+</div>
+<div id="dkwrap"><div id="dkstage">
+<!-- 1 -->
+<section class="sl nv" data-t="Title"><div class="pd" style="padding:96px 80px">
+  <div class="k">American Culture · Week 8 · Independent Level</div>
+  <h1 style="font-size:84px;margin-top:20px">Community Organizations</h1>
+  <p class="sb" style="font-size:32px;margin-top:18px;font-style:italic">Who helps in Boston, and how can you help too?</p>
+  <div class="row" style="margin-top:60px;gap:40px;font-size:24px;align-items:center">
+    <span class="row" style="gap:14px;align-items:center"><span class="ic"><svg><use href="#d-hand"/></svg></span>Nonprofits</span>
+    <span class="row" style="gap:14px;align-items:center"><span class="ic b"><svg><use href="#d-church"/></svg></span>Faith communities</span>
+    <span class="row" style="gap:14px;align-items:center"><span class="ic"><svg><use href="#d-fridge"/></svg></span>Mutual aid</span>
+    <span class="row" style="gap:14px;align-items:center"><span class="ic b"><svg><use href="#d-mic"/></svg></span>Advocacy</span>
+  </div></div><div class="flag"></div></section>
+
+<!-- 2 -->
+<section class="sl wh" data-t="Today's plan"><div class="pd">
+  <div class="k">Today</div><h2 class="t">Two Classes, One Big Idea</h2>
+  <p class="sb">No one has to face a hard problem alone.</p>
+  <div class="row" style="margin-top:30px">
+    <div class="bx n"><div class="k" style="color:#F6C2C9">Class 1 · 2:00–3:40</div><h3>Who Helps in Our Community?</h3><ul class="d" style="margin-top:12px"><li style="font-size:24px">Stand Up If…</li><li style="font-size:24px">New vocabulary</li><li style="font-size:24px">4 types of organizations in Boston</li><li style="font-size:24px">Four Corners &amp; Speed Sort Relay</li><li style="font-size:24px">Reading: A Place to Belong</li></ul></div>
+    <div class="bx b"><div class="k" style="color:#DCE6FA">Class 2 · 4:10–5:50</div><h3>Getting Help &amp; Giving Help</h3><ul class="d" style="margin-top:12px"><li style="font-size:24px">Snowball Fight</li><li style="font-size:24px">Discussion Circles</li><li style="font-size:24px">Reading: Helping Families Stay Warm</li><li style="font-size:24px">Community Resource Fair</li><li style="font-size:24px">This week's project</li></ul></div>
+  </div></div><div class="flag"></div></section>
+
+<!-- 3 -->
+<section class="sl rd" data-t="Stand Up If… (move)"><div class="pd">
+  <div class="tag"><span class="mv">Move!</span><span>Warm-Up · 12 min</span></div>
+  <div class="k">Warm-Up</div><h2 class="t">Stand Up If…</h2>
+  <p class="sb">Stand up if the sentence is true for you. Then find another person who is standing and tell them more!</p>
+  <div id="sugame" style="margin-top:26px;background:#fff;border-radius:16px;padding:26px 34px;color:var(--ink);min-height:250px;display:flex;flex-direction:column">
+    <div id="sun" style="font-weight:700;font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)"></div>
+    <div id="sus" style="flex:1;display:flex;align-items:center;font:700 44px/1.2 'Source Serif 4',serif;color:var(--navy)"></div>
+    <div style="display:flex;gap:10px;align-items:center"><button class="dkb" id="suprev">Back</button><button class="dkb g" id="sunext">Next sentence</button><span style="margin-left:auto;font-size:22px;color:var(--gray)">Ask: "Tell me more! When? Where?"</span></div>
+  </div>
+  <div style="margin-top:18px;display:flex;gap:24px;align-items:center"><span class="tm" data-sec="90"></span><span style="font-size:24px">90 seconds to talk with a standing partner</span></div>
+</div></section>
+
+<!-- 4 -->
+<section class="sl wh" data-t="Today's goals"><div class="pd">
+  <div class="k">Today's Goals</div><h2 class="t">By the End of Today, You Can…</h2>
+  <div class="steps" style="margin-top:34px;gap:26px">
+    <div class="st"><span class="num">1</span><span>Use <b>new vocabulary</b> words about community organizations</span></div>
+    <div class="st"><span class="num n">2</span><span>Explain <b>4 types of organizations</b> that help people in <b>Boston</b></span></div>
+    <div class="st"><span class="num">3</span><span>Practice speaking in <b>group activities</b> and a <b>role play</b></span></div>
+    <div class="st"><span class="num n">4</span><span>Get ready for this week's project: <b>research one organization</b></span></div>
+  </div></div><div class="flag"></div></section>
+
+<!-- 5 -->
+<section class="sl" data-t="Vocabulary preview"><div class="pd">
+  <div class="k">Vocabulary Preview</div><h2 class="t">Five Key Words</h2>
+  <div class="tw" style="margin-top:22px"><table class="dt">
+    <tr><td><b>non·<u>PROF</u>·it</b></td><td class="ps">noun</td><td>An organization that helps people instead of making money.</td></tr>
+    <tr><td><b><u>FAITH</u> com·<u>MU</u>·ni·ty</b></td><td class="ps">noun</td><td>A group of people who worship together and support each other.</td></tr>
+    <tr><td><b><u>MU</u>·tu·al <u>AID</u></b></td><td class="ps">noun</td><td>Neighbors helping neighbors directly, person to person.</td></tr>
+    <tr><td><b><u>AD</u>·vo·ca·cy</b></td><td class="ps">noun</td><td>Working to change laws or policies to help people.</td></tr>
+    <tr><td><b>vol·un·<u>TEER</u></b></td><td class="ps">noun / verb</td><td>A person who works for free to help others.</td></tr>
+  </table></div>
+  <p style="font-size:22px;color:var(--gray);margin-top:14px">Listen and repeat. The underlined part is the <b>stressed</b> syllable. More words: congregation, grassroots, policy, assistance, hospitality, organize, donate.</p>
+</div></section>
+
+<!-- 6 -->
+<section class="sl wh" data-t="What is a community organization?"><div class="pd">
+  <div class="k">The Big Idea</div><h2 class="t">What Is a Community Organization?</h2>
+  <p class="sb" style="font-size:28px">A group of people who work together to help their <b style="color:var(--red)">neighbors</b> and solve problems in the <b style="color:var(--red)">community</b>.</p>
+  <div class="row" style="margin-top:28px">
+    <div class="bx s"><h3>What are they like?</h3><ul class="d"><li style="font-size:25px">They can be big or small.</li><li style="font-size:25px">They can have paid staff or be all volunteers.</li><li style="font-size:25px">Anyone in the community can ask for help.</li><li style="font-size:25px">Many are looking for volunteers too!</li></ul></div>
+    <div class="bx n"><h3>Why do they matter?</h3><ul class="d"><li style="font-size:25px">Housing and shelter</li><li style="font-size:25px">Food and meals</li><li style="font-size:25px">Immigration and legal help</li><li style="font-size:25px">Health and safety</li><li style="font-size:25px">A sense of belonging</li></ul></div>
+  </div></div></section>
+
+<!-- 7 -->
+<section class="sl" data-t="Four types"><div class="pd">
+  <div class="k">Four Types, One Goal</div><h2 class="t">Four Kinds of Helpers</h2>
+  <div class="row" style="margin-top:34px">
+    <div class="bx n" style="text-align:center"><span class="ic"><svg><use href="#d-hand"/></svg></span><h3>Nonprofit</h3><p>Paid staff + volunteers give ongoing services</p></div>
+    <div class="bx b" style="text-align:center"><span class="ic"><svg><use href="#d-church"/></svg></span><h3>Faith Community</h3><p>A church, mosque, temple, or synagogue helps</p></div>
+    <div class="bx n" style="text-align:center"><span class="ic"><svg><use href="#d-fridge"/></svg></span><h3>Mutual Aid</h3><p>Neighbors help neighbors directly</p></div>
+    <div class="bx b" style="text-align:center"><span class="ic"><svg><use href="#d-mic"/></svg></span><h3>Advocacy</h3><p>People work to change laws and policies</p></div>
+  </div>
+  <div class="talk" style="margin-top:30px"><b>Pair question</b>Which of these do you have in your home country? Which is most common there?</div>
+</div></section>
+
+<!-- 8 -->
+<section class="sl wh" data-t="Type 1: Nonprofits (ABCD)"><div class="pd">
+  <div class="k">Type 1 of 4</div><h2 class="t">Nonprofits</h2>
+  <p class="sb">An organization with paid staff and volunteers that gives services, not to make money, but to help the community.</p>
+  <div class="bx s" style="margin-top:28px;display:flex;gap:26px;align-items:center"><span class="ic" style="width:96px;height:96px;flex:none"><svg style="width:50px;height:50px"><use href="#d-hand"/></svg></span>
+    <div><div class="k">Boston Example</div><h3 style="font-size:34px;margin:4px 0 8px">ABCD: Action for Boston Community Development</h3><p>Helps families with <b>fuel (heating) assistance</b>, English classes (ESOL), job training, and Head Start for young children. ABCD has neighborhood centers all over the city.</p></div></div>
+  <p style="font-size:24px;margin-top:22px"><b style="color:var(--red)">Vocabulary check:</b> staff · services · assistance</p>
+</div><div class="flag"></div></section>
+
+<!-- 9 -->
+<section class="sl wh" data-t="Type 2: Faith communities"><div class="pd">
+  <div class="k">Type 2 of 4</div><h2 class="t">Faith Communities</h2>
+  <p class="sb">A church, mosque, temple, or synagogue that supports its members and the wider neighborhood, often with food, shelter, or classes.</p>
+  <div class="bx s" style="margin-top:28px;display:flex;gap:26px;align-items:center"><span class="ic b" style="width:96px;height:96px;flex:none"><svg style="width:50px;height:50px"><use href="#d-church"/></svg></span>
+    <div><div class="k">Boston Example</div><h3 style="font-size:34px;margin:4px 0 8px">Catholic Charities Boston &amp; neighborhood food pantries</h3><p>Runs food pantries (for example, in Dorchester) and many other programs. They serve <b>everyone</b>, no matter their religion or background. Many local churches and mosques run free meals too.</p></div></div>
+  <p style="font-size:24px;margin-top:22px"><b style="color:var(--red)">Vocabulary check:</b> worship · hospitality · congregation</p>
+</div><div class="flag"></div></section>
+
+<!-- 10 -->
+<section class="sl wh" data-t="Type 3: Mutual aid"><div class="pd">
+  <div class="k">Type 3 of 4</div><h2 class="t">Mutual Aid Networks</h2>
+  <p class="sb">A grassroots group where neighbors help neighbors directly, sharing food, rides, or childcare, usually with no paid staff.</p>
+  <div class="bx s" style="margin-top:28px;display:flex;gap:26px;align-items:center"><span class="ic" style="width:96px;height:96px;flex:none"><svg style="width:50px;height:50px"><use href="#d-fridge"/></svg></span>
+    <div><div class="k">Boston Example</div><h3 style="font-size:34px;margin:4px 0 8px">Community Fridges (first one: Jamaica Plain, 2020)</h3><p>Volunteers keep public refrigerators full of free food. Boston now has more than 20. The motto: <b>"Take what you need, leave what you can."</b> No questions asked.</p></div></div>
+  <p style="font-size:24px;margin-top:22px"><b style="color:var(--red)">Vocabulary check:</b> grassroots · direct support · no paid staff</p>
+</div><div class="flag"></div></section>
+
+<!-- 11 -->
+<section class="sl wh" data-t="Type 4: Advocacy"><div class="pd">
+  <div class="k">Type 4 of 4</div><h2 class="t">Advocacy Organizations</h2>
+  <p class="sb">A group that works to change laws, policies, or systems so life is fairer for a community, through organizing and public pressure.</p>
+  <div class="bx s" style="margin-top:28px;display:flex;gap:26px;align-items:center"><span class="ic b" style="width:96px;height:96px;flex:none"><svg style="width:50px;height:50px"><use href="#d-mic"/></svg></span>
+    <div><div class="k">Boston Example</div><h3 style="font-size:34px;margin:4px 0 8px">GBIO: Greater Boston Interfaith Organization</h3><p>More than 50 congregations and groups work together. They meet with city and state leaders about <b>affordable housing</b>, health care, and other issues, pushing for long-term change.</p></div></div>
+  <p style="font-size:24px;margin-top:22px"><b style="color:var(--red)">Vocabulary check:</b> policy · organizing · public pressure</p>
+</div><div class="flag"></div></section>
+
+<!-- 12 -->
+<section class="sl" data-t="Comparison table"><div class="pd">
+  <div class="k">Compare</div><h2 class="t">Four Types, One Goal: Helping People</h2>
+  <div class="tw" style="margin-top:24px"><table class="dt cmp">
+    <tr><th>Type</th><th>Who helps?</th><th>How they help</th><th>Boston example</th></tr>
+    <tr><td><b>Nonprofit</b></td><td>Paid staff + volunteers</td><td>Ongoing services (housing, jobs, food)</td><td>ABCD, IINE</td></tr>
+    <tr><td><b>Faith Community</b></td><td>Members of a congregation</td><td>Meals, shelter, classes, hospitality</td><td>Catholic Charities, church pantries</td></tr>
+    <tr><td><b>Mutual Aid</b></td><td>Neighbors, no paid staff</td><td>Direct, fast, informal help</td><td>Community fridges</td></tr>
+    <tr><td><b>Advocacy</b></td><td>Organizers + community members</td><td>Changing laws and policies</td><td>GBIO</td></tr>
+  </table></div>
+  <div class="talk" style="margin-top:22px"><b>Notice</b>Some groups are more than one type! GBIO is made of congregations, but its main work is advocacy.</div>
+</div></section>
+
+<!-- 13 -->
+<section class="sl rd" data-t="Four Corners (move)"><div class="pd" style="padding:0">
+  <div id="fcgame" style="position:absolute;inset:0">
+    <div class="fc c0" style="top:22px;left:22px">Nonprofit</div>
+    <div class="fc c1" style="top:22px;right:22px">Faith Community</div>
+    <div class="fc c2" style="bottom:22px;left:22px">Mutual Aid</div>
+    <div class="fc c3" style="bottom:22px;right:22px">Advocacy</div>
+    <div style="position:absolute;left:330px;right:330px;top:40px;text-align:center"><span class="tag" style="position:static;display:inline-flex"><span class="mv">Move!</span><span>Four Corners · 15 min</span></span></div>
+    <div class="fcmid">
+      <div id="fcn" style="font-weight:700;font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)"></div>
+      <div id="fcs" style="font:700 36px/1.22 'Source Serif 4',serif;color:var(--navy);margin:12px 0;min-height:180px;display:flex;align-items:center;justify-content:center"></div>
+      <div id="fcr" style="font-size:22px;line-height:1.35;min-height:60px"></div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:10px"><button class="dkb" id="fcprev">Back</button><button class="dkb r" id="fcrev">Reveal</button><button class="dkb g" id="fcnext">Next</button></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 14 -->
+<section class="sl" data-t="Exercise 1: Vocabulary"><div class="pd">
+  <div class="tag"><span>Worksheet · 10 min</span></div>
+  <div class="k">Practice</div><h2 class="t">Exercise 1: Fill in the Blank</h2>
+  <div class="steps" style="gap:18px;margin-top:24px">
+    <div class="st rv" style="font-size:26px"><span class="num">1</span><span>The church runs a free meal program. This is an example of a <span class="qq" style="color:var(--blue);font-weight:700">__________</span><b class="a" style="color:var(--red)">faith community</b> helping the community.</span></div>
+    <div class="st rv" style="font-size:26px"><span class="num n">2</span><span>My neighbor drove me to the doctor for free. That is <span class="qq" style="color:var(--blue);font-weight:700">__________</span><b class="a" style="color:var(--red)">mutual aid</b> in action.</span></div>
+    <div class="st rv" style="font-size:26px"><span class="num">3</span><span>ABCD has many employees who help families with heat and housing. It is a large <span class="qq" style="color:var(--blue);font-weight:700">__________</span><b class="a" style="color:var(--red)">nonprofit</b>.</span></div>
+    <div class="st rv" style="font-size:26px"><span class="num n">4</span><span>The group met with the City Council to ask for more affordable housing. This is <span class="qq" style="color:var(--blue);font-weight:700">__________</span><b class="a" style="color:var(--red)">advocacy</b> work.</span></div>
+  </div>
+  <div style="margin-top:22px;display:flex;gap:24px;align-items:center"><span class="tm" data-sec="600"></span><span style="font-size:22px;color:var(--gray)">Do Parts A and B on your worksheet. Click each sentence to check.</span></div>
+</div></section>
+
+<!-- 15 -->
+<section class="sl nv" data-t="Speed Sort Relay (move)"><div class="pd">
+  <div class="tag"><span class="mv">Move!</span><span>Teams · 10 min</span></div>
+  <div class="k">Team Race</div><h2 class="t">Speed Sort Relay</h2>
+  <p class="sb">Teams of 4. Run one card at a time to the board and put it under the right type. Fastest correct team wins!</p>
+  <div class="sgrid">
+    <div class="rv"><p>ABCD helps a family pay their heating bill.</p><div class="qq">click to check</div><div class="a lv-n">Nonprofit</div></div>
+    <div class="rv"><p>A mosque hosts a free dinner every Friday.</p><div class="qq">click to check</div><div class="a lv-s">Faith community</div></div>
+    <div class="rv"><p>Neighbors keep a public fridge full of free food.</p><div class="qq">click to check</div><div class="a lv-l">Mutual aid</div></div>
+    <div class="rv"><p>Congregations meet lawmakers about affordable housing.</p><div class="qq">click to check</div><div class="a lv-g">Advocacy</div></div>
+    <div class="rv"><p>Parents in a group chat take turns driving kids to school.</p><div class="qq">click to check</div><div class="a lv-l">Mutual aid</div></div>
+    <div class="rv"><p>IINE staff help a refugee family find an apartment.</p><div class="qq">click to check</div><div class="a lv-n">Nonprofit</div></div>
+    <div class="rv"><p>A church gives free winter coats to the neighborhood.</p><div class="qq">click to check</div><div class="a lv-s">Faith community</div></div>
+    <div class="rv"><p>Tenants speak at a City Council hearing about heating rules.</p><div class="qq">click to check</div><div class="a lv-g">Advocacy</div></div>
+  </div>
+  <div style="margin-top:16px"><span class="tm" data-sec="180"></span></div>
+</div></section>
+
+<!-- 16 -->
+<section class="sl wh" data-t="Reading: A Place to Belong"><div class="pd">
+  <div class="tag"><span>Exercise 2 · 15 min</span></div>
+  <div class="k">Reading</div><h2 class="t">A Place to Belong</h2>
+  <div class="row" style="margin-top:20px;gap:26px">
+    <div class="bx s" style="flex:1.45"><p style="font-size:23px;line-height:1.45">The International Institute of New England (<b>IINE</b>) is a nonprofit organization with an office in downtown Boston. For more than 100 years, it has welcomed refugee and immigrant families to New England.</p><p style="font-size:23px;line-height:1.45;margin-top:10px">Staff members help newcomers find housing, learn English, and apply for jobs. IINE also has many <b>volunteers</b>. They tutor students in English, help with cultural orientation classes, and host community dinners where new families can meet their neighbors.</p><p style="font-size:23px;line-height:1.45;margin-top:10px">Many families say that IINE felt like their first community in a new country.</p></div>
+    <div style="flex:1"><div class="k" style="margin-bottom:10px">True or False? Click to check.</div>
+      <div class="rv tfq"><span class="qq">1. IINE is a mutual aid network.</span><span class="a"><b style="color:var(--red)">False.</b> It is a nonprofit.</span></div>
+      <div class="rv tfq"><span class="qq">2. IINE helps families with housing, English, and jobs.</span><span class="a"><b style="color:#1d7a46">True.</b></span></div>
+      <div class="rv tfq"><span class="qq">3. Only paid staff work at IINE.</span><span class="a"><b style="color:var(--red)">False.</b> Volunteers tutor, help with classes, and host dinners.</span></div>
+      <div class="talk" style="margin-top:12px;font-size:21px"><b>Pairs</b>How do the dinners help newcomers?</div></div>
+  </div></div></section>
+
+<!-- 17 -->
+<section class="sl" data-t="Exit ticket"><div class="pd">
+  <div class="k">Before the Break</div><h2 class="t">Exit Ticket</h2>
+  <div class="row" style="margin-top:34px">
+    <div class="bx n"><span class="ic"><svg><use href="#d-doc"/></svg></span><h3>Write</h3><p>Which type of organization would you most like to learn more about? Why?</p></div>
+    <div class="bx b"><span class="ic"><svg><use href="#d-mic"/></svg></span><h3>Say</h3><p>Tell a partner one new word you learned today and what it means.</p></div>
+  </div>
+  <div style="margin-top:28px"><span class="tm" data-sec="300"></span></div>
+</div></section>
+
+<!-- 18 -->
+<section class="sl nv" data-t="Break"><div class="pd" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+  <span class="ic g" style="width:120px;height:120px"><svg style="width:60px;height:60px"><use href="#d-coffee"/></svg></span>
+  <h1 style="font-size:80px;margin-top:24px">Break Time</h1>
+  <p class="sb" style="font-size:32px">See you at <b>4:10</b>! Bring one piece of scrap paper back with you.</p>
+  <div style="margin-top:30px"><span class="tm" data-sec="1800"></span></div>
+</div><div class="flag"></div></section>
+
+<!-- 19 -->
+<section class="sl rd" data-t="Snowball Fight (move)"><div class="pd">
+  <div class="tag"><span class="mv">Move!</span><span>Warm-Up · 12 min</span></div>
+  <div class="k">Welcome Back</div><h2 class="t">Snowball Fight!</h2>
+  <div class="steps" style="margin-top:26px;gap:20px">
+    <div class="st"><span class="num n">1</span><span>Write <b>one question</b> about helping in the community on your paper.</span></div>
+    <div class="st"><span class="num n">2</span><span>Crumple it into a "snowball." On "Go!", <b>throw it</b> across the room!</span></div>
+    <div class="st"><span class="num n">3</span><span>Pick up a snowball, find a partner, and <b>answer the question</b> you caught.</span></div>
+    <div class="st"><span class="num n">4</span><span>Throw again! We play <b>3 rounds</b>.</span></div>
+  </div>
+  <div class="row" style="margin-top:22px;gap:18px;align-items:center"><span class="tm" data-sec="120"></span><div class="bx" style="font-size:22px;padding:12px 18px">Example: "Have you ever donated food?" · "Who helps new families in your country?"</div></div>
+</div></section>
+
+<!-- 20 -->
+<section class="sl wh" data-t="Discussion warm-up"><div class="pd">
+  <div class="k">Let's Talk</div><h2 class="t">Discussion Warm-Up</h2>
+  <div class="steps" style="margin-top:30px;gap:26px">
+    <div class="st"><span class="num">1</span><span>Have you (or someone you know) been helped by a community organization here in <b>Boston</b>?</span></div>
+    <div class="st"><span class="num n">2</span><span>What did it mean to you? How did it make you feel?</span></div>
+    <div class="st"><span class="num">3</span><span>Do you know anyone who <b>volunteers</b> for a local organization?</span></div>
+    <div class="st"><span class="num n">4</span><span>What is one issue in your neighborhood you wish someone would help with?</span></div>
+  </div>
+  <p style="font-size:22px;color:var(--gray);margin-top:22px">Share only what you feel comfortable sharing. You can talk about a friend or family member.</p>
+</div><div class="flag"></div></section>
+
+<!-- 21 -->
+<section class="sl" data-t="Discussion Circles"><div class="pd">
+  <div class="tag"><span>Groups of 3–4 · 15 min</span></div>
+  <div class="k">Speaking Practice</div><h2 class="t">Discussion Circles</h2>
+  <div class="row" style="margin-top:22px;gap:22px">
+    <div style="flex:1.3"><div class="steps" style="margin-top:0;gap:14px">
+      <div class="st" style="font-size:24px"><span class="num">1</span><span>Take turns answering the warm-up questions, one speaker at a time.</span></div>
+      <div class="st" style="font-size:24px"><span class="num n">2</span><span>After each person speaks, the group asks <b>one follow-up question</b>.</span></div>
+      <div class="st" style="font-size:24px"><span class="num">3</span><span>Everyone speaks <b>at least twice</b>.</span></div>
+      <div class="st" style="font-size:24px"><span class="num n">4</span><span>Choose <b>ONE story</b> to share with the whole class.</span></div></div></div>
+    <div style="flex:1"><div class="frm" style="grid-template-columns:1fr;margin-top:0;gap:10px">
+      <div><b>Leader</b>Reads the question and keeps time</div>
+      <div><b>Questioner</b>Asks: "Why did that help you?"</div>
+      <div><b>Word Watcher</b>Gives a point for each vocabulary word</div>
+      <div><b>Reporter</b>Shares the group's story</div></div></div>
+  </div>
+  <div style="margin-top:18px;display:flex;gap:20px;align-items:center"><span class="tm" data-sec="720"></span><span style="font-size:22px">"I <b>have been</b> helped by…" · "My cousin <b>has volunteered</b> at…"</span></div>
+</div></section>
+
+<!-- 22 -->
+<section class="sl wh" data-t="Reading: Helping Families Stay Warm"><div class="pd">
+  <div class="tag"><span>Reading · 12 min</span></div>
+  <div class="k">Reading Practice</div><h2 class="t">Helping Families Stay Warm</h2>
+  <div class="row" style="margin-top:20px;gap:26px">
+    <div class="bx s" style="flex:1.3"><p style="font-size:24px;line-height:1.45">Action for Boston Community Development (<b>ABCD</b>) is a nonprofit organization that has helped Boston families since <b>1962</b>. Every winter, ABCD's Fuel Assistance Program helps thousands of households pay for heat, so families can stay warm.</p><p style="font-size:24px;line-height:1.45;margin-top:12px">ABCD also runs Head Start programs for young children, English classes (ESOL) for adults, and job training. People can visit one of ABCD's neighborhood service centers around the city to ask for help.</p></div>
+    <div style="flex:1"><div class="k" style="margin-bottom:10px">Questions (click to check)</div>
+      <div class="rv tfq"><span class="qq">1. What type of organization is ABCD?</span><span class="a">A nonprofit.</span></div>
+      <div class="rv tfq"><span class="qq">2. How long has ABCD helped families?</span><span class="a">Since 1962, more than 60 years.</span></div>
+      <div class="rv tfq"><span class="qq">3. Name two services ABCD offers.</span><span class="a">Fuel assistance, Head Start, ESOL, job training.</span></div>
+      <div class="rv tfq"><span class="qq">4. Where can people go to ask for help?</span><span class="a">A neighborhood service center.</span></div></div>
+  </div></div></section>
+
+<!-- 23 -->
+<section class="sl" data-t="Role play toolkit"><div class="pd">
+  <div class="k">Role Play Toolkit</div><h2 class="t">Useful Phrases</h2>
+  <div class="row" style="margin-top:24px">
+    <div class="bx n"><h3>Community Member</h3><ul class="d"><li style="font-size:26px">"I need help with…"</li><li style="font-size:26px">"Can you tell me more about…?"</li><li style="font-size:26px">"Who can I talk to about…?"</li><li style="font-size:26px">"What do I need to bring?"</li></ul></div>
+    <div class="bx b"><h3>Staff / Volunteer</h3><ul class="d"><li style="font-size:26px">"Welcome! How can I help you today?"</li><li style="font-size:26px">"We offer services for…"</li><li style="font-size:26px">"You will need to…"</li><li style="font-size:26px">"Let me connect you with…"</li></ul></div>
+  </div>
+  <div class="talk" style="margin-top:22px"><b>Polite extras</b>"Thank you so much for your help." · "Is there anything else I can do for you?" · "Could you say that again, please?"</div>
+</div></section>
+
+<!-- 24 -->
+<section class="sl rd" data-t="Community Resource Fair (move)"><div class="pd">
+  <div class="tag"><span class="mv">Move!</span><span>Role Play · 30 min</span></div>
+  <div class="k">Role Play</div><h2 class="t">Community Resource Fair</h2>
+  <div class="row" style="margin-top:22px;gap:16px">
+    <div class="bx" style="text-align:center"><span class="ic n"><svg><use href="#d-hand"/></svg></span><h3 style="font-size:26px">Booth 1</h3><p style="font-size:21px"><b>Nonprofit</b><br>housing, heat, jobs, English</p></div>
+    <div class="bx" style="text-align:center"><span class="ic b"><svg><use href="#d-church"/></svg></span><h3 style="font-size:26px">Booth 2</h3><p style="font-size:21px"><b>Faith community</b><br>meals, coats, classes</p></div>
+    <div class="bx" style="text-align:center"><span class="ic n"><svg><use href="#d-fridge"/></svg></span><h3 style="font-size:26px">Booth 3</h3><p style="font-size:21px"><b>Mutual aid</b><br>food, rides, childcare</p></div>
+    <div class="bx" style="text-align:center"><span class="ic b"><svg><use href="#d-mic"/></svg></span><h3 style="font-size:26px">Booth 4</h3><p style="font-size:21px"><b>Advocacy</b><br>speak up, change rules</p></div>
+  </div>
+  <div class="row" style="margin-top:20px;gap:16px">
+    <div class="bx n" style="padding:16px 20px"><p style="font-size:22px"><b>Round 1:</b> Half the class works at the booths. Half the class are visitors with a <b>need card</b>. Visit at least 2 booths.</p></div>
+    <div class="bx n" style="padding:16px 20px"><p style="font-size:22px"><b>Round 2:</b> Switch roles! New need cards. At the end: which booth helped you?</p></div>
+  </div>
+  <div style="margin-top:16px"><span class="tm" data-sec="600"></span></div>
+</div></section>
+
+<!-- 25 -->
+<section class="sl wh" data-t="Need cards: which booth?"><div class="pd">
+  <div class="k">After the Fair</div><h2 class="t">Which Booth Can Help?</h2>
+  <p class="sb">Click each need card to check.</p>
+  <div class="sgrid lt">
+    <div class="rv"><p>A family needs help with housing.</p><div class="qq">click</div><div class="a lv-n">Nonprofit (ABCD, IINE)</div></div>
+    <div class="rv"><p>Someone is looking for a free meal.</p><div class="qq">click</div><div class="a lv-s">Faith community, or a community fridge</div></div>
+    <div class="rv"><p>A newcomer has an immigration question.</p><div class="qq">click</div><div class="a lv-n">Nonprofit (IINE)</div></div>
+    <div class="rv"><p>A neighbor wants to start volunteering.</p><div class="qq">click</div><div class="a lv-l">Any of them! Most need volunteers.</div></div>
+    <div class="rv"><p>A mom needs a ride to the doctor tomorrow.</p><div class="qq">click</div><div class="a lv-l">Mutual aid</div></div>
+    <div class="rv"><p>Tenants want the city to fix heating rules.</p><div class="qq">click</div><div class="a lv-g">Advocacy (GBIO)</div></div>
+    <div class="rv"><p>A family can't pay the heating bill.</p><div class="qq">click</div><div class="a lv-n">Nonprofit (ABCD)</div></div>
+    <div class="rv"><p>A student needs a free winter coat.</p><div class="qq">click</div><div class="a lv-s">Faith community</div></div>
+  </div>
+</div></section>
+
+<!-- 26 -->
+<section class="sl" data-t="This week's project"><div class="pd">
+  <div class="k">This Week's Project</div><h2 class="t">Find ONE Organization</h2>
+  <p class="sb">Find one organization working on an issue you care about, and learn what they do.</p>
+  <div class="row" style="margin-top:30px">
+    <div class="bx" style="text-align:center"><span class="num" style="margin:0 auto">1</span><h3>Pick an issue</h3><p>Housing, food, immigration, education, environment, safety…</p></div>
+    <div class="bx" style="text-align:center"><span class="num n" style="margin:0 auto">2</span><h3>Find an organization in Boston</h3><p>Nonprofit, faith community, mutual aid, or advocacy group</p></div>
+    <div class="bx" style="text-align:center"><span class="num" style="margin:0 auto">3</span><h3>Learn what they do</h3><p>Read their website, call, or visit. Use the research guide.</p></div>
+  </div>
+  <div class="talk" style="margin-top:26px"><b>Need ideas?</b>Dial <span style="color:var(--gold);font-weight:700">2-1-1</span> (Mass 211). It is free, open 24/7, and has interpreters in many languages.</div>
+</div></section>
+
+<!-- 27 -->
+<section class="sl wh" data-t="Research guide"><div class="pd">
+  <div class="k">Research Guide</div><h2 class="t">Questions to Answer</h2>
+  <div class="steps" style="margin-top:28px;gap:20px">
+    <div class="st"><span class="num">1</span><span>What is the <b>name</b> of the organization?</span></div>
+    <div class="st"><span class="num n">2</span><span>What <b>type</b> is it? (nonprofit, faith community, mutual aid, or advocacy)</span></div>
+    <div class="st"><span class="num">3</span><span>What <b>issue</b> do they work on?</span></div>
+    <div class="st"><span class="num n">4</span><span><b>How</b> do they help people?</span></div>
+    <div class="st"><span class="num">5</span><span>Would you like to <b>volunteer</b> or <b>get help</b> from them? Why?</span></div>
+  </div>
+  <p style="font-size:24px;color:var(--red);font-weight:700;margin-top:22px">Bring your notes to the next class. We will share what we learned!</p>
+</div><div class="flag"></div></section>
+
+<!-- 28 -->
+<section class="sl" data-t="Key takeaways"><div class="pd">
+  <div class="k">Key Takeaways</div><h2 class="t">Remember These Four</h2>
+  <div class="row" style="margin-top:32px">
+    <div class="bx n" style="text-align:center"><span class="ic"><svg><use href="#d-hand"/></svg></span><h3>Nonprofits</h3><p>Paid staff, ongoing services</p></div>
+    <div class="bx b" style="text-align:center"><span class="ic"><svg><use href="#d-church"/></svg></span><h3>Faith Communities</h3><p>Meals, shelter, hospitality</p></div>
+    <div class="bx n" style="text-align:center"><span class="ic"><svg><use href="#d-fridge"/></svg></span><h3>Mutual Aid</h3><p>Neighbors helping neighbors</p></div>
+    <div class="bx b" style="text-align:center"><span class="ic"><svg><use href="#d-mic"/></svg></span><h3>Advocacy</h3><p>Changing laws and policies</p></div>
+  </div>
+  <div class="talk" style="margin-top:30px;text-align:center;font-size:28px"><b>Big idea</b>Every community organization exists so that no one has to face a hard problem alone.</div>
+</div></section>
+
+<!-- 29 -->
+<section class="sl rd" data-t="Kindness Chain (move)"><div class="pd">
+  <div class="tag"><span class="mv">Move!</span><span>Closing · 8 min</span></div>
+  <div class="k">Closing</div><h2 class="t">Our Kindness Chain</h2>
+  <p class="sb">Write one way <b>you</b> can help your community on a paper strip. Read it aloud and add your link to the class chain!</p>
+  <div class="row" style="margin-top:30px;gap:16px">
+    <div class="bx"><p>"One way I can help my community is <b>by donating</b> food to the fridge."</p></div>
+    <div class="bx"><p>"I can <b>volunteer</b> at my children's school."</p></div>
+    <div class="bx"><p>"I can <b>help a new neighbor</b> learn the bus routes."</p></div>
+  </div>
+  <div style="margin-top:28px;display:flex;gap:20px;align-items:center"><span class="tm" data-sec="300"></span><span style="font-size:24px">Use: <b>I can…</b> / <b>I will…</b> / <b>by + verb-ing</b></span></div>
+</div></section>
+
+<!-- 30 -->
+<section class="sl nv" data-t="Thank you"><div class="pd" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+  <h1 style="font-size:84px">Thank You!</h1>
+  <p class="sb" style="font-size:32px;margin-top:14px">Remember: there is always someone who can help.</p>
+  <div class="bx" style="margin-top:36px;flex:none;width:760px;text-align:center"><span class="ic"><svg><use href="#d-phone"/></svg></span><h3 style="font-size:40px">Dial 2-1-1</h3><p>Mass 211 is free, open 24/7, multilingual, and connects you to food, housing, and other help in Massachusetts.</p></div>
+</div><div class="flag"></div></section>
+
+
+</div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="d-vote" viewBox="0 0 24 24"><path d="M4 13h16v8H4z"/><path d="M8 13V5h8v8"/><path d="M10 8l1.5 1.5L14 7"/></symbol>
+  <symbol id="d-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></symbol>
+  <symbol id="d-hand" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9a4.5 4.5 0 0 1 9-3 4.5 4.5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></symbol>
+  <symbol id="d-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 5 2 5 5"/></symbol>
+  <symbol id="d-flag" viewBox="0 0 24 24"><path d="M4 22V3M4 4h14l-2.5 4.5L18 13H4"/></symbol>
+  <symbol id="d-cake" viewBox="0 0 24 24"><path d="M4 21V12h16v9M2 21h20M12 12V8M12 5v.01"/><path d="M4 16c2 1 4 1 6 0s4-1 6 0 3 1 4 0"/></symbol>
+  <symbol id="d-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v11h14V10"/></symbol>
+  <symbol id="d-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="d-school" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M10 21v-5h4v5"/></symbol>
+  <symbol id="d-mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 7l10 7 10-7"/></symbol>
+  <symbol id="d-laptop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="1"/><path d="M2 19h20"/></symbol>
+  <symbol id="d-gov" viewBox="0 0 24 24"><path d="M2 10l10-6 10 6z"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 21h18"/></symbol>
+  <symbol id="d-coffee" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v3M10 2v3M14 2v3"/></symbol>
+  <symbol id="d-road" viewBox="0 0 24 24"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v2"/></symbol>
+  <symbol id="d-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></symbol>
+  <symbol id="d-tree" viewBox="0 0 24 24"><path d="M12 22v-6"/><path d="M12 2l6 9h-3l4 5H5l4-5H6z"/></symbol>
+  <symbol id="d-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></symbol>
+  <symbol id="d-car" viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+  <symbol id="d-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="d-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+  <symbol id="d-church" viewBox="0 0 24 24"><path d="M12 2v5M10 4h4"/><path d="M5 21V11l7-4 7 4v10z"/><path d="M10 21v-5h4v5"/></symbol>
+  <symbol id="d-fridge" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 10h12M9 6v2M9 13v3"/></symbol>
+  <symbol id="d-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+</defs></svg>
+<script>
+(function(){
+  const wrap=document.getElementById('dkwrap'), stage=document.getElementById('dkstage');
+  const slides=[...stage.querySelectorAll('.sl')]; let cur=0;
+  slides.forEach((s,i)=>{const n=document.createElement('span');n.className='pnum';n.textContent=`${i+1} / ${slides.length}`;s.appendChild(n);});
+  const jump=document.getElementById('dkjump');
+  jump.innerHTML=slides.map((s,i)=>`<option value="${i}">${i+1}. ${s.dataset.t}</option>`).join('');
+  function fit(){
+    if(document.fullscreenElement===wrap){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`scale(${s})`;wrap.style.height='';}
+    else{const w=wrap.clientWidth||1000;const s=w/1280;stage.style.transform=`scale(${s})`;wrap.style.height=(720*s)+'px';}
+  }
+  function show(n){cur=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('on',i===cur));
+    document.getElementById('dkcnt').textContent=`${cur+1} / ${slides.length}`; jump.value=cur;}
+  document.getElementById('dkprev').onclick=()=>show(cur-1);
+  document.getElementById('dknext').onclick=()=>show(cur+1);
+  jump.onchange=()=>show(+jump.value);
+  const fs=()=>{document.fullscreenElement?document.exitFullscreen():wrap.requestFullscreen().catch(()=>{});};
+  document.getElementById('dkfs').onclick=fs;
+  document.addEventListener('fullscreenchange',fit); addEventListener('resize',fit);
+  document.addEventListener('tabchange',e=>{if(e.detail==='slides') setTimeout(fit,0);});
+  addEventListener('keydown',e=>{
+    if(!document.getElementById('slides').classList.contains('on')) return;
+    if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+    if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&document.fullscreenElement)){e.preventDefault();show(cur+1);}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(cur-1);}
+    else if(e.key==='f'||e.key==='F') fs();
+  });
+  let tx=null; wrap.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+  wrap.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)show(cur+(d<0?1:-1));tx=null;});
+  let ac=null; function chime(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[784,784,1046].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+i*.35;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.32);o.start(t);o.stop(t+.34);});}catch(e){}}
+  const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+  stage.querySelectorAll('.tm').forEach(t=>{const total=+t.dataset.sec;let left=total,id=null;
+    const draw=()=>{t.innerHTML=`<span class="dot">${id?'&#10073;&#10073;':'&#9654;'}</span>${fmt(left)}<small>${id?'click to pause':left===total?'click to start':left===0?'double-click to reset':'click to resume'}</small>`;};
+    t.addEventListener('click',()=>{if(left===0)return;if(id){clearInterval(id);id=null;t.classList.remove('run');}else{t.classList.add('run');t.classList.remove('done');id=setInterval(()=>{left--;if(left<=0){left=0;clearInterval(id);id=null;t.classList.remove('run');t.classList.add('done');chime();}draw();},1000);}draw();});
+    t.addEventListener('dblclick',()=>{clearInterval(id);id=null;left=total;t.classList.remove('run','done');draw();});draw();});
+  stage.querySelectorAll('.rv').forEach(r=>r.addEventListener('click',()=>r.classList.toggle('open')));
+  /* Stand Up If */
+  const SU=["Stand up if you have ever volunteered, in any country.","Stand up if someone helped you when you first moved to Boston.","Stand up if you know a church, mosque, or temple that gives free food.","Stand up if you have ever donated clothes or food.","Stand up if you have helped a neighbor with a ride or childcare.","Stand up if you know someone who works for a nonprofit.","Stand up if you have ever asked a group for help with a problem.","Stand up if you want to volunteer in Boston someday."];
+  let su=-1; const sun=document.getElementById('sun'), sus=document.getElementById('sus');
+  function suDraw(){if(su<0){sun.textContent='Get ready';sus.textContent='Everyone sit down. Listen carefully!';return;}sun.textContent=`Sentence ${su+1} of ${SU.length}`;sus.textContent=SU[su];}
+  document.getElementById('sunext').onclick=()=>{if(su<SU.length-1){su++;suDraw();}};
+  document.getElementById('suprev').onclick=()=>{if(su>-1){su--;suDraw();}};
+  suDraw();
+  /* Four Corners */
+  const FC=[["A family can't pay their heating bill. Where can they go?",0,"A nonprofit like ABCD gives fuel assistance."],
+    ["Neighbors start a group chat to share rides to the grocery store.",2,"Neighbors helping neighbors directly: mutual aid."],
+    ["A synagogue opens a free winter coat drive for anyone.",1,"A faith community helping the wider neighborhood."],
+    ["A group asks the State House to build more affordable housing.",3,"Changing laws and policies is advocacy."],
+    ["A refugee family needs help finding an apartment and a job.",0,"A nonprofit like IINE has staff who help newcomers."],
+    ["Volunteers keep a public fridge in Jamaica Plain full of free food.",2,"No paid staff, direct help: mutual aid."],
+    ["A church serves a free hot dinner every Sunday night.",1,"Meals and hospitality from a faith community."],
+    ["Parents speak at a School Committee meeting to ask for safer crosswalks.",3,"Speaking up to change rules is advocacy."]];
+  let fq=-1, fr=false; const fcs=[...document.querySelectorAll('#fcgame .fc')];
+  function fcDraw(){fcs.forEach(c=>c.classList.remove('win','lose'));
+    if(fq<0){document.getElementById('fcn').textContent='Four Corners';document.getElementById('fcs').textContent='Listen to the situation. Walk to the corner that can help!';document.getElementById('fcr').textContent='In your corner, explain: "We chose this because…"';return;}
+    const [s,a,why]=FC[fq]; document.getElementById('fcn').textContent=`Situation ${fq+1} of ${FC.length}`; document.getElementById('fcs').textContent=s;
+    document.getElementById('fcr').innerHTML=fr?`<b style="color:var(--red)">${fcs[a].textContent}:</b> ${why}`:'Move to a corner! Talk: why this one?';
+    if(fr) fcs.forEach((c,i)=>c.classList.add(i===a?'win':'lose'));}
+  document.getElementById('fcnext').onclick=()=>{if(fq<FC.length-1){fq++;fr=false;fcDraw();}};
+  document.getElementById('fcprev').onclick=()=>{if(fq>-1){fq--;fr=false;fcDraw();}};
+  document.getElementById('fcrev').onclick=()=>{if(fq>=0){fr=true;fcDraw();}};
+  fcDraw(); show(0); fit();
+})();
+</script></div></section><section class="panel" id="vocab" role="tabpanel"><div class="card"><h2>Vocabulary Cards</h2><p class="hint">Click <b>Listen</b> to hear each word in American English (your browser's built-in U.S. voice). <b>Slow</b> plays it slowly. The <b>BIG</b> letters show the stressed syllable.</p><div data-vocab></div></div></section><section class="panel" id="worksheet" role="tabpanel"><div class="card"><h2>Student Worksheet (Teacher Copy)</h2><p class="hint">This is the same worksheet students see in their file. You can use it to demo the Check buttons. The printable PDF version is a separate file.</p></div><div class="wsroot"><h2 style="margin:24px 0 0">Class 1</h2><div class="card">
+  <div class="kicker" style="font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--red);text-transform:uppercase">Class 1 · 2:00–3:40</div>
+  <h2 style="margin-top:4px">Worksheet — Class 1: Who Helps in Our Community?</h2>
+  <div class="idrow"><div><label for="c1name">Name</label><input type="text" id="c1name" autocomplete="name"></div><div><label for="c1date">Date</label><input type="text" id="c1date"></div></div>
+  <div class="toolbar" style="margin-top:12px"><button class="btn" onclick="print()">Print / Save as PDF</button><button class="btn ghost" data-clear>Clear my answers</button><span class="saved">Your answers save automatically on this device.</span></div>
+</div>
+
+<section class="card" id="c1warm">
+  <div class="ex-h"><small class="mv">Warm-Up · Move</small><h2>Stand Up If…</h2></div>
+  <p class="hint">Stand up when a sentence is true for you. Then talk with someone else who is standing. After the game, write one sentence.</p>
+  <div class="q"><label for="c1w1">One time I helped someone (or someone helped me) was when …</label><textarea id="c1w1"></textarea></div>
+</section>
+
+<section class="card" id="c1ex1a">
+  <div class="ex-h"><small>Exercise 1 · Part A</small><h2>Vocabulary — Match the Word</h2></div>
+  <p class="hint">Choose the letter of the correct definition.</p>
+  <div class="match" style="display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:start">
+    <div>
+      <div class="qrow" style="grid-template-columns:1fr 90px 26px"><b>1. Nonprofit</b><select data-ans="C" aria-label="Letter for nonprofit"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select><span class="mark"></span></div>
+      <div class="qrow" style="grid-template-columns:1fr 90px 26px"><b>2. Faith community</b><select data-ans="E" aria-label="Letter for faith community"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select><span class="mark"></span></div>
+      <div class="qrow" style="grid-template-columns:1fr 90px 26px"><b>3. Mutual aid</b><select data-ans="D" aria-label="Letter for mutual aid"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select><span class="mark"></span></div>
+      <div class="qrow" style="grid-template-columns:1fr 90px 26px"><b>4. Advocacy</b><select data-ans="A" aria-label="Letter for advocacy"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select><span class="mark"></span></div>
+      <div class="qrow" style="grid-template-columns:1fr 90px 26px"><b>5. Volunteer</b><select data-ans="B" aria-label="Letter for volunteer"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select><span class="mark"></span></div>
+    </div>
+    <div class="reading" style="font-size:16px;line-height:1.55">
+      <p><b>A.</b> Working to change laws or policies to help people</p>
+      <p><b>B.</b> A person who works for free to help others</p>
+      <p><b>C.</b> An organization that helps people instead of making money</p>
+      <p><b>D.</b> Neighbors helping neighbors directly, person to person</p>
+      <p style="margin:0"><b>E.</b> A group of people who worship together and support each other</p>
+    </div>
+  </div>
+  <div class="btnrow"><button class="btn" data-check="c1ex1a">Check Part A</button><button class="btn ghost" data-reset="c1ex1a">Try again</button></div>
+  <div class="fb" id="fb-c1ex1a"></div>
+  <div id="key-c1ex1a" hidden><b>Answers:</b> 1. C · 2. E · 3. D · 4. A · 5. B</div>
+</section>
+
+<section class="card fill" id="c1ex1b">
+  <div class="ex-h"><small>Exercise 1 · Part B</small><h2>Vocabulary — Fill in the Blank</h2></div>
+  <p class="hint">Complete each sentence with a word from the box. You can use a word more than once.</p>
+  <div class="wordbank"><span>nonprofit</span><span>faith community</span><span>mutual aid</span><span>advocacy</span><span>volunteer</span></div>
+  <p>1. My cousin drives elderly neighbors to their doctor appointments for free. That is <input type="text" class="blank" data-ans="mutual aid" aria-label="Blank 1"><span class="mark"></span> in action.</p>
+  <p>2. The mosque collects winter coats every year and gives them to families in need. This is an example of a <input type="text" class="blank" data-ans="faith community" aria-label="Blank 2"><span class="mark"></span> helping the community.</p>
+  <p>3. A group of parents met with the school committee to ask for a safer crosswalk. This is <input type="text" class="blank" data-ans="advocacy" aria-label="Blank 3"><span class="mark"></span> work.</p>
+  <p>4. My neighbor cooks at the shelter every Saturday without pay. She is a <input type="text" class="blank" data-ans="volunteer" aria-label="Blank 4"><span class="mark"></span>.</p>
+  <p>5. The church runs a free meal program. This is an example of a <input type="text" class="blank" data-ans="faith community" aria-label="Blank 5"><span class="mark"></span> helping the community.</p>
+  <p>6. My neighbor drove me to the doctor for free. That is <input type="text" class="blank" data-ans="mutual aid" aria-label="Blank 6"><span class="mark"></span> in action.</p>
+  <p>7. ABCD has many employees who help families with heat and housing. It is a large <input type="text" class="blank" data-ans="nonprofit" aria-label="Blank 7"><span class="mark"></span>.</p>
+  <p>8. The group met with the City Council to ask for more affordable housing. This is <input type="text" class="blank" data-ans="advocacy" aria-label="Blank 8"><span class="mark"></span> work.</p>
+  <div class="btnrow"><button class="btn" data-check="c1ex1b">Check Part B</button><button class="btn ghost" data-reset="c1ex1b">Try again</button></div>
+  <div class="fb" id="fb-c1ex1b"></div>
+  <div id="key-c1ex1b" hidden><b>Answers:</b> 1. mutual aid · 2. faith community · 3. advocacy · 4. volunteer · 5. faith community · 6. mutual aid · 7. nonprofit · 8. advocacy</div>
+</section>
+
+<section class="card" id="c1sort">
+  <div class="ex-h"><small class="mv">Speed Sort Relay · Move</small><h2>Which Type Is It?</h2></div>
+  <p class="hint">After the relay, choose the type of organization for each example.</p>
+  <div class="qrow" data-ans="nonprofit"><span>1. ABCD helps a family pay their heating bill in the winter.</span><span class="seg"><label><input type="radio" name="t1" value="nonprofit">Nonprofit</label><label><input type="radio" name="t1" value="faith">Faith</label><label><input type="radio" name="t1" value="mutual">Mutual aid</label><label><input type="radio" name="t1" value="advocacy">Advocacy</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="faith"><span>2. A mosque opens its doors for a free community dinner every Friday.</span><span class="seg"><label><input type="radio" name="t2" value="nonprofit">Nonprofit</label><label><input type="radio" name="t2" value="faith">Faith</label><label><input type="radio" name="t2" value="mutual">Mutual aid</label><label><input type="radio" name="t2" value="advocacy">Advocacy</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="mutual"><span>3. Neighbors in Jamaica Plain keep a public fridge full of free food.</span><span class="seg"><label><input type="radio" name="t3" value="nonprofit">Nonprofit</label><label><input type="radio" name="t3" value="faith">Faith</label><label><input type="radio" name="t3" value="mutual">Mutual aid</label><label><input type="radio" name="t3" value="advocacy">Advocacy</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="advocacy"><span>4. Congregations meet with state lawmakers to ask for more affordable housing.</span><span class="seg"><label><input type="radio" name="t4" value="nonprofit">Nonprofit</label><label><input type="radio" name="t4" value="faith">Faith</label><label><input type="radio" name="t4" value="mutual">Mutual aid</label><label><input type="radio" name="t4" value="advocacy">Advocacy</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="mutual"><span>5. Parents in a group chat take turns driving each other's kids to school, for free.</span><span class="seg"><label><input type="radio" name="t5" value="nonprofit">Nonprofit</label><label><input type="radio" name="t5" value="faith">Faith</label><label><input type="radio" name="t5" value="mutual">Mutual aid</label><label><input type="radio" name="t5" value="advocacy">Advocacy</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="nonprofit"><span>6. IINE staff help a refugee family find an apartment and a job.</span><span class="seg"><label><input type="radio" name="t6" value="nonprofit">Nonprofit</label><label><input type="radio" name="t6" value="faith">Faith</label><label><input type="radio" name="t6" value="mutual">Mutual aid</label><label><input type="radio" name="t6" value="advocacy">Advocacy</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="faith"><span>7. A church gives free winter coats to anyone in the neighborhood.</span><span class="seg"><label><input type="radio" name="t7" value="nonprofit">Nonprofit</label><label><input type="radio" name="t7" value="faith">Faith</label><label><input type="radio" name="t7" value="mutual">Mutual aid</label><label><input type="radio" name="t7" value="advocacy">Advocacy</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="advocacy"><span>8. Tenants organize and speak at a City Council hearing to ask for better heating rules in apartments.</span><span class="seg"><label><input type="radio" name="t8" value="nonprofit">Nonprofit</label><label><input type="radio" name="t8" value="faith">Faith</label><label><input type="radio" name="t8" value="mutual">Mutual aid</label><label><input type="radio" name="t8" value="advocacy">Advocacy</label></span><span class="mark"></span></div>
+  <div class="btnrow"><button class="btn" data-check="c1sort">Check</button><button class="btn ghost" data-reset="c1sort">Try again</button></div>
+  <div class="fb" id="fb-c1sort"></div>
+  <div id="key-c1sort" hidden><b>Answers:</b> 1. Nonprofit · 2. Faith community · 3. Mutual aid · 4. Advocacy · 5. Mutual aid · 6. Nonprofit · 7. Faith community · 8. Advocacy<br><i>Note: some groups do more than one thing! For example, GBIO is made of congregations, but its main work is advocacy.</i></div>
+</section>
+
+<section class="card" id="c1read">
+  <div class="ex-h"><small>Exercise 2</small><h2>Reading — A Place to Belong</h2></div>
+  <div class="reading">
+    <p>The International Institute of New England (IINE) is a nonprofit organization with an office in downtown Boston. For more than 100 years, it has welcomed refugee and immigrant families to New England.</p>
+    <p>Staff members help newcomers find housing, learn English, and apply for jobs. IINE also has many volunteers. They tutor students in English, help with cultural orientation classes, and host community dinners where new families can meet their neighbors.</p>
+    <p style="margin:0">Many families say that IINE felt like their first community in a new country.</p>
+  </div>
+  <h3 style="font-size:18px;color:var(--navy);margin:18px 0 4px">True or False?</h3>
+  <div class="qrow" data-ans="F"><span>1. IINE is a mutual aid network.</span><span class="seg"><label><input type="radio" name="rf1" value="T">True</label><label><input type="radio" name="rf1" value="F">False</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="T"><span>2. IINE helps families with housing, English, and jobs.</span><span class="seg"><label><input type="radio" name="rf2" value="T">True</label><label><input type="radio" name="rf2" value="F">False</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="F"><span>3. Only paid staff work at IINE. There are no volunteers.</span><span class="seg"><label><input type="radio" name="rf3" value="T">True</label><label><input type="radio" name="rf3" value="F">False</label></span><span class="mark"></span></div>
+  <div class="btnrow"><button class="btn" data-check="c1read">Check True or False</button><button class="btn ghost" data-reset="c1read">Try again</button></div>
+  <div class="fb" id="fb-c1read"></div>
+  <div id="key-c1read" hidden>1. <b>False</b> — IINE is a nonprofit. · 2. <b>True</b> · 3. <b>False</b> — volunteers tutor English, help with classes, and host dinners.</div>
+</section>
+
+<section class="card" id="c1short">
+  <div class="ex-h"><small>Exercise 2</small><h2>Short Answer</h2></div>
+  <div class="q"><label for="c1s1">1. What type of organization is IINE?</label>
+    <textarea id="c1s1" data-open data-pts="nonprofit::non.?profit"></textarea><div class="pts"></div></div>
+  <div class="q"><label for="c1s2">2. How does IINE help newcomers feel more connected to their new community?</label>
+    <textarea id="c1s2" data-open data-pts="volunteers::volunteer;;dinners / meeting neighbors::dinner|neighbor|meet;;English / tutoring / classes::english|tutor|class"></textarea><div class="pts"></div></div>
+  <div class="btnrow"><button class="btn" data-check="c1short" data-kind="open">Check Short Answers</button></div>
+  <div class="fb" id="fb-c1short"></div>
+  <div id="key-c1short" hidden><ol>
+    <li>IINE is a nonprofit organization.</li>
+    <li>Volunteers tutor newcomers in English and host community dinners where new families can meet their neighbors. This helps them make friends and feel less alone.</li></ol></div>
+</section>
+
+<section class="card" id="c1exit">
+  <div class="ex-h"><small>Before the Break</small><h2>Exit Ticket</h2></div>
+  <div class="q"><label for="c1x1">Which type of organization would you most like to learn more about? Why?</label><textarea id="c1x1"></textarea></div>
+  <div class="q"><label for="c1x2">One new word I learned today (and what it means):</label><input type="text" id="c1x2"></div>
+</section>
+<h2 style="margin:40px 0 0">Class 2</h2><div class="card">
+  <div class="kicker" style="font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--red);text-transform:uppercase">Class 2 · 4:10–5:50</div>
+  <h2 style="margin-top:4px">Worksheet — Class 2: Getting Help &amp; Giving Help</h2>
+  <div class="idrow"><div><label for="c2name">Name</label><input type="text" id="c2name" autocomplete="name"></div><div><label for="c2date">Date</label><input type="text" id="c2date"></div></div>
+  <div class="toolbar" style="margin-top:12px"><button class="btn" onclick="print()">Print / Save as PDF</button><button class="btn ghost" data-clear>Clear my answers</button><span class="saved">Your answers save automatically on this device.</span></div>
+</div>
+
+<section class="card" id="c2snow">
+  <div class="ex-h"><small class="mv">Snowball Fight · Move</small><h2>Catch a Question!</h2></div>
+  <p class="hint">Write one question about helping in the community on a piece of paper. Crumple it into a "snowball" and throw it! Pick up a snowball, find a partner, and answer the question you caught.</p>
+  <div class="q"><label for="c2sn1">The question I caught:</label><input type="text" id="c2sn1"></div>
+  <div class="q"><label for="c2sn2">My answer (or my partner's answer):</label><textarea id="c2sn2"></textarea></div>
+</section>
+
+<section class="card" id="c2circ">
+  <div class="ex-h"><small>Exercise 3 · Part A</small><h2>Discussion Circles</h2></div>
+  <p class="hint">Write short notes first. Then use them to speak in your group. You can talk about yourself <b>or someone you know</b> — share only what you feel comfortable sharing.</p>
+  <div class="q"><label for="c2d1">1. Have you (or someone you know) been helped by a community organization here? What did it mean to you?</label><textarea id="c2d1" placeholder="I have been helped by … / My friend was helped by …"></textarea></div>
+  <div class="q"><label for="c2d2">2. Do you know anyone who volunteers for a local organization? What do they do?</label><textarea id="c2d2"></textarea></div>
+  <div class="q"><label for="c2d3">3. What is one issue in your neighborhood you wish someone would help with?</label><textarea id="c2d3"></textarea></div>
+  <div class="frames" style="margin-top:10px">
+    <div><b>Follow-up questions</b>"Why did that help you?" · "How did you find them?" · "How did you feel?"</div>
+    <div><b>Present perfect</b>"I <u>have</u> been helped by …" · "My cousin <u>has</u> volunteered at …"</div>
+  </div>
+</section>
+
+<section class="card" id="c2read">
+  <div class="ex-h"><small>Reading Practice</small><h2>Helping Families Stay Warm</h2></div>
+  <div class="reading">
+    <p>Action for Boston Community Development (ABCD) is a nonprofit organization that has helped Boston families since 1962. Every winter, ABCD's Fuel Assistance Program helps thousands of households pay for heat, so families can stay warm.</p>
+    <p style="margin:0">ABCD also runs Head Start programs for young children, English classes (ESOL) for adults, and job training. People can visit one of ABCD's neighborhood service centers around the city to ask for help.</p>
+  </div>
+  <div class="q"><label for="c2r1">1. What type of organization is ABCD?</label><textarea id="c2r1" data-open data-pts="nonprofit::non.?profit" style="min-height:60px"></textarea><div class="pts"></div></div>
+  <div class="q"><label for="c2r2">2. How long has ABCD helped Boston families?</label><textarea id="c2r2" data-open data-pts="since 1962 / over 60 years::1962|60|sixty" style="min-height:60px"></textarea><div class="pts"></div></div>
+  <div class="q"><label for="c2r3">3. Name two services ABCD offers.</label><textarea id="c2r3" data-open data-pts="fuel / heat::fuel|heat;;Head Start / English / jobs::head start|english|esol|job|training|children" style="min-height:60px"></textarea><div class="pts"></div></div>
+  <div class="q"><label for="c2r4">4. Where can people go to ask ABCD for help?</label><textarea id="c2r4" data-open data-pts="neighborhood service centers::neighborhood|center|centre|office" style="min-height:60px"></textarea><div class="pts"></div></div>
+  <div class="btnrow"><button class="btn" data-check="c2read" data-kind="open">Check</button></div>
+  <div class="fb" id="fb-c2read"></div>
+  <div id="key-c2read" hidden><ol>
+    <li>ABCD is a nonprofit organization.</li>
+    <li>It has helped Boston families since 1962 (more than 60 years).</li>
+    <li>Any two: fuel (heating) assistance, Head Start for young children, English classes (ESOL), job training.</li>
+    <li>People can visit one of ABCD's neighborhood service centers.</li></ol></div>
+</section>
+
+<section class="card" id="c2fair">
+  <div class="ex-h"><small class="mv">Community Resource Fair · Move</small><h2>Exercise 3 · Part B — Plan Your Role Play</h2></div>
+  <p class="hint">Half the class works at a "booth" (staff or volunteers). Half the class are visitors with a "need card." Visitors walk around and find the right booth. Then switch!</p>
+  <div class="idrow" style="grid-template-columns:1fr 1fr">
+    <div><label for="c2f1">Type of organization</label><select id="c2f1"><option value="">Choose…</option><option>Nonprofit</option><option>Faith community</option><option>Mutual aid</option><option>Advocacy</option></select></div>
+    <div><label for="c2f2">My first role</label><select id="c2f2"><option value="">Choose…</option><option>Community member (visitor)</option><option>Staff / volunteer (booth)</option></select></div>
+  </div>
+  <div class="q"><label for="c2f3">What does the community member need help with?</label><input type="text" id="c2f3"></div>
+  <div class="q"><label for="c2f4">One phrase the community member will say:</label><input type="text" id="c2f4" placeholder='"I need help with … Can you tell me more about …?"'></div>
+  <div class="q"><label for="c2f5">One phrase the staff / volunteer will say:</label><input type="text" id="c2f5" placeholder='"Welcome! How can I help you today? We offer …"'></div>
+  <div class="frames">
+    <div><b>Community member</b>"I need help with …" · "Can you tell me more about …?" · "Who can I talk to about …?" · "What do I need to bring?"</div>
+    <div><b>Staff / volunteer</b>"Welcome — how can I help you today?" · "We offer services for …" · "You will need to …" · "Let me connect you with …"</div>
+  </div>
+  <div class="q"><label for="c2f6">After the fair: which booth helped me, and what did I learn?</label><textarea id="c2f6"></textarea></div>
+</section>
+
+<section class="card" id="c2proj">
+  <div class="ex-h"><small>This Week's Project</small><h2>Research One Boston Organization</h2></div>
+  <p class="hint">Find ONE organization working on an issue you care about (housing, food, immigration, education, health, environment, safety…). Read its website, call, or visit. Bring your notes to the next class!</p>
+  <div class="q"><label for="c2p1">1. What is the name of the organization?</label><input type="text" id="c2p1"></div>
+  <div class="q"><label for="c2p2">2. What type is it?</label><select id="c2p2"><option value="">Choose…</option><option>Nonprofit</option><option>Faith community</option><option>Mutual aid</option><option>Advocacy</option><option>More than one type</option></select></div>
+  <div class="q"><label for="c2p3">3. What issue do they work on?</label><input type="text" id="c2p3"></div>
+  <div class="q"><label for="c2p4">4. How do they help people?</label><textarea id="c2p4"></textarea></div>
+  <div class="q"><label for="c2p5">5. Would you like to volunteer or get help from them? Why?</label><textarea id="c2p5"></textarea></div>
+  <div class="tip"><b>Need ideas?</b> Dial <b>2-1-1</b> (Mass 211). It is free, open 24/7, multilingual, and connects people to local services. You can also look at boston.gov or ask your teacher.</div>
+</section>
+
+<section class="card" id="c2chain">
+  <div class="ex-h"><small class="mv">Kindness Chain · Move</small><h2>One Way I Can Help</h2></div>
+  <p class="hint">Write one way you can help your community on a paper strip. Add it to our class Kindness Chain!</p>
+  <div class="q"><label for="c2k1">One way I can help my community is …</label><input type="text" id="c2k1"></div>
+</section>
+</div></section><section class="panel" id="key" role="tabpanel"><div class="card">
+  <h2>Answer Key</h2>
+  <div class="btnrow"><button class="btn" onclick="print()">Print answer key</button></div>
+  <h3>Class 1</h3>
+  <p><b>Warm-up (Stand Up If…):</b> answers will vary.</p>
+  <p><b>Exercise 1A: Match the word:</b> 1. C · 2. E · 3. D · 4. A · 5. B</p>
+  <p><b>Exercise 1B: Fill in the blank:</b> 1. mutual aid · 2. faith community · 3. advocacy · 4. volunteer · 5. faith community · 6. mutual aid · 7. nonprofit · 8. advocacy</p>
+  <p><b>Which Type? (Speed Sort Relay):</b> 1. Nonprofit · 2. Faith community · 3. Mutual aid · 4. Advocacy · 5. Mutual aid · 6. Nonprofit · 7. Faith community · 8. Advocacy</p>
+  <p><b>Four Corners (Slide 13):</b> 1. Nonprofit (ABCD) · 2. Mutual aid · 3. Faith community · 4. Advocacy · 5. Nonprofit (IINE) · 6. Mutual aid · 7. Faith community · 8. Advocacy</p>
+  <p><b>Exercise 2: Reading, "A Place to Belong":</b></p>
+  <ol>
+    <li><b>False.</b> IINE is a nonprofit organization.</li>
+    <li><b>True.</b> Staff help newcomers find housing, learn English, and apply for jobs.</li>
+    <li><b>False.</b> IINE has many volunteers who tutor English, help with classes, and host dinners.</li>
+  </ol>
+  <p><b>Short answer (sample answers):</b></p>
+  <ol>
+    <li>IINE is a nonprofit organization.</li>
+    <li>Volunteers tutor newcomers in English and host community dinners where new families can meet their neighbors, so they make friends and feel less alone.</li>
+  </ol>
+  <p><b>Exit ticket:</b> answers will vary.</p>
+
+  <h3>Class 2</h3>
+  <p><b>Snowball Fight and Exercise 3A (Discussion Circles):</b> answers will vary. Look for the present perfect: "I have been helped by…," "My friend has volunteered at…"</p>
+  <p><b>Reading: "Helping Families Stay Warm":</b></p>
+  <ol>
+    <li>ABCD is a nonprofit organization.</li>
+    <li>It has helped Boston families since 1962 (more than 60 years).</li>
+    <li>Any two: fuel (heating) assistance, Head Start for young children, English classes (ESOL), job training.</li>
+    <li>People can visit one of ABCD's neighborhood service centers.</li>
+  </ol>
+  <p><b>Exercise 3B: Role-play planner (sample):</b></p>
+  <div class="tw"><table><thead><tr><th>Type</th><th>Need</th><th>Community member says</th><th>Staff / volunteer says</th></tr></thead><tbody>
+    <tr><td>Nonprofit</td><td>Help with a heating bill</td><td>"I need help with my heating bill. Can you tell me more about fuel assistance?"</td><td>"Welcome! We offer fuel assistance for families. You will need to bring an ID and a copy of your bill."</td></tr>
+    <tr><td>Faith community</td><td>A free meal</td><td>"Who can I talk to about the free dinner?"</td><td>"Welcome! Everyone is welcome. Our dinner is every Friday at 6."</td></tr>
+    <tr><td>Mutual aid</td><td>A ride to the doctor</td><td>"I need a ride to the doctor tomorrow. Can anyone help?"</td><td>"Let me connect you with a neighbor who drives in the morning."</td></tr>
+    <tr><td>Advocacy</td><td>Better heating rules</td><td>"Can you tell me more about your housing campaign?"</td><td>"Come to our meeting on Tuesday. Together we can ask the city to change the rules."</td></tr>
+  </tbody></table></div>
+  <p><b>Resource Fair need cards (best booth):</b> apartment → Nonprofit · free meal → Faith community (or community fridge) · immigration question → Nonprofit (IINE) · volunteering → any booth · heating bill → Nonprofit (ABCD) · winter coat → Faith community · ride to the doctor → Mutual aid · landlord/heat rules → Advocacy · English classes → Nonprofit (ABCD, IINE) · sharing garden food → Mutual aid · job/resume → Nonprofit · safer crosswalk → Advocacy</p>
+  <p><b>Project and Kindness Chain:</b> answers will vary.</p>
+</div>
+</section><section class="panel" id="notes" role="tabpanel"><div class="card notes">
+  <h2>Teacher Study Notes</h2>
+  <p class="hint">Background facts, likely student questions, and teaching tips. The Boston facts were checked against the organizations' own websites and official Massachusetts sources.</p>
+
+  <h3>Key facts: the Boston examples</h3>
+  <ul>
+    <li><b>ABCD (Action for Boston Community Development):</b> incorporated in 1962. It is the largest human services nonprofit in New England and serves more than 100,000 low-income Greater Boston residents a year. Its Fuel Assistance Program helps about 18,000 households with heating costs each year. Other services include ESOL classes, job training, youth services, and Head Start. It works through a citywide network of neighborhood centers. Main office: 178 Tremont St., (617) 348-6000.</li>
+    <li><b>IINE (International Institute of New England):</b> founded in 1918. It is one of the region's oldest and largest nonprofits serving refugees and immigrants (resettlement, education, career help, pathways to citizenship). Its Boston office is at 1 Milk St. Volunteers tutor English, support cultural orientation classes, lead workshops, organize supply drives, and host community dinners.</li>
+    <li><b>Catholic Charities Boston:</b> more than 70 programs that serve people "regardless of religion, race, gender, age, disability, or ethnicity." Food pantries include the Yawkey Center at 185 Columbia Rd., Dorchester. Many parish pantries also exist (for example, Our Daily Bread at Holy Redeemer, East Boston).</li>
+    <li><b>Boston community fridges:</b> the first fridge in Greater Boston opened in Jamaica Plain (672 Centre St.) in September 2020. There are now more than 20 in the area. They are run by volunteers, and the motto is "Take what you need, leave what you can."</li>
+    <li><b>GBIO (Greater Boston Interfaith Organization):</b> founded in 1998. It is a broad-based organizing group of more than 50 congregations and institutions, representing over 100,000 people. In 2024, more than 150 clergy helped launch its housing justice campaign.</li>
+    <li><b>Mass 211:</b> dial 2-1-1 (or 1-877-211-6277). It is free, confidential, open 24/7, and multilingual, and it refers people to health and human services.</li>
+  </ul>
+
+  <h3>Language focus</h3>
+  <ul>
+    <li><b>Stress:</b> non<b>PROF</b>it · <b>AD</b>vocacy (noun) vs. <b>AD</b>vocate (verb, -kayt; noun, -kuht) · volun<b>TEER</b> · as<b>SIST</b>ance · hospi<b>TAL</b>ity · congre<b>GA</b>tion · <b>DO</b>nate.</li>
+    <li><b>Collocations:</b> <i>volunteer at / for</i> an organization · <i>donate to</i> · <i>apply for</i> assistance · <i>ask for</i> help · <i>work on</i> an issue.</li>
+    <li><b>Present perfect for experience:</b> the discussion questions use "Have you been helped by…?" (passive). Model the active form too: "Has an organization helped you?"</li>
+    <li><b>"Nonprofit"</b> is one word in American English, and it is both a noun and an adjective (a nonprofit / a nonprofit organization).</li>
+  </ul>
+
+  <h3>Likely student questions</h3>
+  <ul>
+    <li><b>"Is a nonprofit free?"</b> Many services are free or low-cost, but some programs have rules (for example, income limits for fuel assistance). The staff still get paid. "Nonprofit" means profits go back into the mission, not to owners.</li>
+    <li><b>"Do I have to be religious to get help at a church?"</b> No. Most faith-based programs serve everyone, and they do not ask about religion.</li>
+    <li><b>"Will they ask about my immigration status?"</b> It depends on the program. Many food pantries and community fridges do not ask anything. For immigration questions, nonprofits like IINE, or legal aid offices, are the right place. Don't guess about any individual's situation.</li>
+    <li><b>"What's the difference between a charity and a nonprofit?"</b> In everyday American English they are often used the same way. "Charity" usually means a nonprofit that gives direct help.</li>
+  </ul>
+
+  <h3>Teaching tips</h3>
+  <ul>
+    <li>Keep sharing optional and dignified. "Everyone needs help sometimes" is a good class norm. Students can talk about "a friend" or "someone I know."</li>
+    <li>In Four Corners, some situations can fit more than one corner. Reward good reasons, not just the "right" corner.</li>
+    <li>For the Resource Fair, put two strong speakers at each booth in Round 1 so visitors hear good models.</li>
+    <li>Connect to Week 7: advocacy is a form of civic participation, and anyone (citizen or not) can volunteer, donate, and speak up.</li>
+  </ul>
+</div>
+</section><footer>American Culture · Week 8: Community Organizations · Approach International Student Center</footer></main>
+<script>/* ===== Tabs ===== */
+(function(){
+  const tabs=[...document.querySelectorAll('nav.tabs button')];
+  function open(id,push){
+    tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===id));
+    if(push){try{history.replaceState(null,'','#'+id);}catch(e){}}
+    document.dispatchEvent(new CustomEvent('tabchange',{detail:id}));
+    window.scrollTo({top:0});
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>open(t.dataset.tab,true)));
+  window.openTab=open;
+  const h=location.hash.slice(1);
+  open(tabs.some(t=>t.dataset.tab===h)?h:tabs[0].dataset.tab,false);
+})();
+
+/* ===== Speech: browser's American English voice ===== */
+const synth=window.speechSynthesis; let usVoice=null;
+function pickVoice(){ if(!synth) return; const vs=synth.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));
+  const pref=["Samantha","Google US English","Microsoft Aria","Microsoft Jenny","Microsoft Guy","Alex","Ava","Allison","Microsoft Zira"];
+  usVoice=pref.map(p=>vs.find(v=>v.name.includes(p))).find(Boolean)||vs[0]||null; }
+if(synth){pickVoice(); synth.onvoiceschanged=pickVoice;}
+function speak(text,rate){ if(!synth){alert('Audio is not supported in this browser. Try Chrome, Edge, or Safari.');return;}
+  synth.cancel(); const u=new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g,'')); u.lang='en-US'; u.rate=rate||0.9; if(usVoice) u.voice=usVoice; synth.speak(u); }
+
+/* ===== Vocabulary cards ===== */
+const VOCAB=[
+ {w:"nonprofit",pos:"noun / adjective",ipa:"/ˌnɑnˈprɑfət/",st:"nahn-<b>PRAH</b>-fit",
+  def:"an organization that helps people instead of trying to make money",ex:"ABCD is a <b>nonprofit</b> that helps Boston families pay for heat in the winter."},
+ {w:"faith community",pos:"noun phrase",ipa:"/ˈfeɪθ kəˈmjunəti/",st:"<b>FAYTH</b> kuh-<b>MYOO</b>-nuh-tee",
+  def:"a group of people who worship together and support each other, like a church, mosque, temple, or synagogue",ex:"Her <b>faith community</b> collects winter coats for families every year."},
+ {w:"congregation",pos:"noun",ipa:"/ˌkɑŋɡrəˈɡeɪʃən/",st:"kahng-gruh-<b>GAY</b>-shuhn",
+  def:"the members of a church, mosque, temple, or synagogue",ex:"The whole <b>congregation</b> helped serve the free dinner."},
+ {w:"mutual aid",pos:"noun phrase",ipa:"/ˈmjutʃuəl ˈeɪd/",st:"<b>MYOO</b>-choo-uhl <b>AYD</b>",
+  def:"neighbors helping neighbors directly, person to person, usually with no paid staff",ex:"The community fridge in Jamaica Plain is an example of <b>mutual aid</b>."},
+ {w:"grassroots",pos:"adjective",ipa:"/ˈɡræsˈruts/",st:"<b>GRAS</b>-roots",
+  def:"started and run by ordinary people in a community, not by a big organization or the government",ex:"It began as a small <b>grassroots</b> group of parents."},
+ {w:"advocacy",pos:"noun",ipa:"/ˈædvəkəsi/",st:"<b>AD</b>-vuh-kuh-see",
+  def:"working to change laws or policies to help people",ex:"GBIO does <b>advocacy</b> for more affordable housing in Massachusetts."},
+ {w:"policy",pos:"noun",ipa:"/ˈpɑləsi/",st:"<b>PAH</b>-luh-see",
+  def:"an official plan or set of rules made by a government or organization",ex:"The group asked the city to change its housing <b>policy</b>."},
+ {w:"volunteer",pos:"noun / verb",ipa:"/ˌvɑlənˈtɪr/",st:"vah-luhn-<b>TEER</b>",
+  def:"a person who works for free to help others; to do this work",ex:"Many <b>volunteers</b> help new families learn English at IINE."},
+ {w:"assistance",pos:"noun",ipa:"/əˈsɪstəns/",st:"uh-<b>SIS</b>-tuhns",
+  def:"help or support, often with money or services",ex:"ABCD gives fuel <b>assistance</b> so families can heat their homes."},
+ {w:"hospitality",pos:"noun",ipa:"/ˌhɑspəˈtæləti/",st:"hahs-puh-<b>TAL</b>-uh-tee",
+  def:"being friendly and welcoming to guests, often with food or a place to stay",ex:"The church is known for its <b>hospitality</b> to newcomers."},
+ {w:"organize",pos:"verb",ipa:"/ˈɔrɡəˌnaɪz/",st:"<b>OR</b>-guh-nize",
+  def:"to bring people together to plan and take action",ex:"Tenants <b>organized</b> a meeting to talk about rent."},
+ {w:"donate",pos:"verb",ipa:"/ˈdoʊˌneɪt/",st:"<b>DOH</b>-nayt",
+  def:"to give money, food, or things to help others",ex:"You can <b>donate</b> food to a community fridge."}
+];
+function mountVocab(root){
+  if(!root) return;
+  let order=VOCAB.map((_,i)=>i), cur=0, quiz=false;
+  const spk='<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+  root.innerHTML=`<div class="vc-top"><button class="btn ghost" data-a="prev" aria-label="Previous card">&#9664; Prev</button><span class="sp" data-a="count" style="text-align:center;font-weight:700;color:var(--navy)"></span><button class="btn ghost" data-a="next" aria-label="Next card">Next &#9654;</button></div>
+  <div class="vcard" data-a="card"><div class="l"><span class="num" data-a="num"></span><div class="w" data-a="w"></div><span class="pos" data-a="pos"></span>
+   <span class="small">AMERICAN IPA</span><div class="ipa" data-a="ipa"></div><span class="small">WORD STRESS (BIG = STRESSED)</span><div class="stress" data-a="st"></div>
+   <div class="listen"><button class="sbtn" data-a="say">${spk}Listen</button><button class="sbtn ghost" data-a="slow">${spk}Slow</button></div></div>
+   <div class="r"><div><span class="lab">Definition</span><div class="def hide" data-a="def"></div></div>
+   <div><span class="lab">Example</span><div class="ex"><span class="t hide" data-a="ex"></span><button class="mini" data-a="sayex" aria-label="Listen to the example">${spk}</button></div></div></div></div>
+  <div class="btnrow"><button class="btn ghost" data-a="quiz">Quiz mode: off</button><button class="btn ghost" data-a="shuf">Shuffle</button><span class="hint" style="margin:0">Quiz mode hides the definition and example. Guess, then click to reveal.</span></div>
+  <div class="vgrid" data-a="grid"></div>`;
+  const $=a=>root.querySelector(`[data-a="${a}"]`);
+  function render(){
+    const d=VOCAB[order[cur]];
+    $('num').textContent=`WORD ${cur+1} OF ${order.length}`; $('count').textContent=`${cur+1} / ${order.length}`;
+    $('w').textContent=d.w; $('w').style.fontSize=d.w.length>14?'36px':'';
+    $('pos').textContent=d.pos; $('ipa').textContent=d.ipa; $('st').innerHTML=d.st;
+    $('def').textContent=d.def; $('ex').innerHTML=d.ex;
+    root.querySelectorAll('.hide').forEach(h=>h.classList.remove('shown'));
+    $('grid').innerHTML=order.map((wi,i)=>`<button data-go="${i}" class="${i===cur?'cur':''}">${VOCAB[wi].w}<small>${VOCAB[wi].pos.split(' ')[0]}</small></button>`).join('');
+  }
+  root.addEventListener('click',e=>{
+    const a=e.target.closest('[data-a]')?.dataset.a, g=e.target.closest('[data-go]'), h=e.target.closest('.hide');
+    if(g){cur=+g.dataset.go;render();return;}
+    if(h&&quiz){h.classList.add('shown');return;}
+    const d=VOCAB[order[cur]];
+    if(a==='prev'){cur=(cur-1+order.length)%order.length;render();}
+    if(a==='next'){cur=(cur+1)%order.length;render();}
+    if(a==='say') speak(d.w,0.9);
+    if(a==='slow') speak(d.w,0.5);
+    if(a==='sayex') speak(d.ex,0.9);
+    if(a==='quiz'){quiz=!quiz;$('card').classList.toggle('quiz',quiz);$('quiz').textContent='Quiz mode: '+(quiz?'on':'off');render();}
+    if(a==='shuf'){order=order.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);cur=0;render();}
+  });
+  render();
+}
+document.querySelectorAll('[data-vocab]').forEach(mountVocab);
+
+/* ===== Worksheets ===== */
+const WS=(function(){
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const norm=s=>String(s).toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const sentences=t=>t.split(/[.!?]+(?:\s|$)/).map(s=>s.trim()).filter(s=>s.split(/\s+/).filter(Boolean).length>=3);
+  function show(id,cls,html){const f=$('#fb-'+id);if(!f)return;f.className='fb show '+cls;f.innerHTML=html;f.scrollIntoView({behavior:'smooth',block:'nearest'});}
+
+  /* scored blanks/selects/segmented */
+  function scored(id){
+    const sec=$('#'+id); const items=$$('[data-ans]',sec); let right=0, empty=0;
+    items.forEach(el=>{
+      const isSeg=el.classList.contains('qrow')||el.classList.contains('pc');
+      const mark=isSeg?el.querySelector('.mark'):el.nextElementSibling;
+      let v; if(isSeg){const c=el.querySelector('input[type=radio]:checked');v=c?c.value:'';}
+      else v=el.tagName==='SELECT'?el.value:norm(el.value);
+      const answers=el.dataset.ans.split('|');
+      const ok=v!=='' && answers.some(a=>v===a||v==='a '+a||v==='the '+a);
+      const tgt=isSeg?el.querySelector('.seg'):el;
+      tgt.classList.remove('ok','bad'); if(mark){mark.className='mark';mark.textContent='';}
+      if(!v){empty++;return;}
+      if(ok){right++;tgt.classList.add('ok');if(mark){mark.classList.add('ok');mark.textContent='✓';}}
+      else{tgt.classList.add('bad');if(mark){mark.classList.add('bad');mark.textContent='✗';}}
+    });
+    const n=items.length;
+    if(empty===n){show(id,'warn','<h4>Please answer the questions first.</h4>');return;}
+    let msg=`<h4>You got ${right} out of ${n} correct.</h4>`;
+    if(right===n){msg+='<p>Excellent work! Everything is correct.</p>'; const k=$('#key-'+id); if(k) msg+=`<div class="model">${k.innerHTML}</div>`;}
+    else msg+=`<p>${empty?`You left ${empty} blank. `:''}Look at the answers marked ✗, change them, and click Check again.</p><button class="btn ghost" data-reveal="${id}">Show the correct answers</button>`;
+    show(id,right===n?'ok':'bad',msg);
+  }
+  function reveal(id){const k=$('#key-'+id);const f=$('#fb-'+id);f.querySelector('[data-reveal]')?.remove();if(k)f.innerHTML+=`<div class="model">${k.innerHTML}</div>`;}
+  function reset(id){
+    const sec=$('#'+id);
+    $$('[data-ans]',sec).forEach(el=>{ if(el.classList.contains('qrow')||el.classList.contains('pc')){el.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);el.querySelector('.seg').classList.remove('ok','bad');} else {el.value='';el.classList.remove('ok','bad');} });
+    $$('.mark',sec).forEach(m=>{m.textContent='';m.className='mark';});
+    $('#fb-'+id).className='fb'; save(); words();
+  }
+  /* open answers: key points + model */
+  function openCheck(id){
+    const sec=$('#'+id); const qs=$$('[data-open]',sec); let done=0, probs=[];
+    qs.forEach((t,i)=>{
+      const v=t.value.trim(), min=+(t.dataset.min||1), box=t.parentElement.querySelector('.pts');
+      if(!v){probs.push(`Question ${i+1} is not answered yet.`); if(box) box.innerHTML=''; return;}
+      done++;
+      const n=sentences(v).length; if(n<min) probs.push(`Question ${i+1}: write at least ${min} complete sentence${min>1?'s':''} (you have ${n}).`);
+      if(box && t.dataset.pts){ const low=v.toLowerCase();
+        box.innerHTML=t.dataset.pts.split(';;').map(p=>{const [lab,re]=p.split('::');const ok=new RegExp(re,'i').test(low);return `<span style="display:inline-block;margin:4px 6px 0 0;padding:2px 10px;border-radius:20px;font-size:14.5px;background:${ok?'var(--okbg)':'var(--badbg)'};color:${ok?'var(--ok)':'var(--bad)'}">${ok?'✓':'○'} ${esc(lab)}</span>`;}).join(''); }
+      if(t.dataset.vwords){ const words=t.dataset.vwords.split('|'); const used=words.filter(w=>v.toLowerCase().includes(w)); if(used.length<+(t.dataset.vmin||3)) probs.push(`Use at least ${t.dataset.vmin||3} vocabulary words (you used ${used.length}${used.length?': '+used.join(', '):''}).`); }
+    });
+    const k=$('#key-'+id);
+    let html=probs.length?`<h4>Almost there!</h4><ul>${probs.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:'<h4>Great job! You answered everything.</h4>';
+    html+='<p>Green ✓ shows key points you included. ○ means you may be missing something. Compare with the sample answers:</p>';
+    if(k) html+=`<div class="model">${k.innerHTML}</div>`;
+    show(id,probs.length?'warn':'ok',html);
+  }
+  /* word bank strike-through */
+  function words(){ $$('.wordbank[data-for]').forEach(b=>{ const vals=$$(`#${b.dataset.for} [data-ans]`).map(i=>norm(i.value||''));
+    $$('span',b).forEach(s=>s.classList.toggle('used',vals.includes(norm(s.textContent)))); }); }
+  function counters(){ $$('textarea[data-count]').forEach(t=>{const c=t.parentElement.querySelector('.counter');if(c)c.textContent=`${sentences(t.value).length} sentence(s) · ${t.value.trim()?t.value.trim().split(/\s+/).length:0} words`;}); }
+  /* autosave */
+  let KEY='', fields=[];
+  function save(){ if(!KEY) return; const o={}; fields.forEach((f,i)=>o['f'+i]=(f.type==='radio'||f.type==='checkbox')?f.checked:f.value);
+    try{localStorage.setItem(KEY,JSON.stringify(o)); $$('.saved').forEach(s=>{s.textContent='✓ Saved on this device'; clearTimeout(s._t); s._t=setTimeout(()=>s.textContent='Your answers save automatically on this device.',1800);});}catch(e){} }
+  function init(key){
+    KEY=key; fields=$$('.wsroot input[type=text], .wsroot textarea, .wsroot select, .wsroot input[type=radio], .wsroot input[type=checkbox]');
+    let d={}; try{d=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+    fields.forEach((f,i)=>{const v=d['f'+i]; if(v!==undefined){ if(f.type==='radio'||f.type==='checkbox') f.checked=!!v; else f.value=v; }
+      ['input','change'].forEach(ev=>f.addEventListener(ev,()=>{save();words();counters(); if(f.type==='radio') f.closest('.seg')?.classList.remove('ok','bad'); else f.classList.remove('ok','bad');}));});
+    document.addEventListener('click',e=>{
+      const c=e.target.closest('[data-check]'); if(c){ c.dataset.kind==='open'?openCheck(c.dataset.check):scored(c.dataset.check); }
+      const r=e.target.closest('[data-reset]'); if(r) reset(r.dataset.reset);
+      const v=e.target.closest('[data-reveal]'); if(v) reveal(v.dataset.reveal);
+      const cl=e.target.closest('[data-clear]'); if(cl){ if(!confirm('Clear ALL your answers on this page? This cannot be undone.')) return;
+        try{localStorage.removeItem(KEY);}catch(err){} fields.forEach(f=>{if(f.type==='radio'||f.type==='checkbox')f.checked=false;else f.value='';f.classList.remove('ok','bad');});
+        $$('.seg').forEach(s=>s.classList.remove('ok','bad')); $$('.mark').forEach(m=>{m.textContent='';m.className='mark';}); $$('.fb').forEach(f=>f.className='fb'); $$('.pts').forEach(p=>p.innerHTML=''); words(); counters(); }
+    });
+    words(); counters();
+    addEventListener('beforeprint',()=>$$('textarea').forEach(a=>{a.style.height='auto';a.style.height=(a.scrollHeight+4)+'px';}));
+  }
+  return {init};
+})();
+
+WS.init('ac-w8-teacher-v1');
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-print]');if(!b)return;
+  const src=document.getElementById(b.dataset.print).innerHTML;
+  const w=window.open('','_blank'); if(!w){alert('Please allow pop-ups to print the cards.');return;}
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Printable cards</title><style>
+  body{font-family:Arial,Helvetica,sans-serif;margin:24px;color:#232A3A}h1{font-size:18px;color:#1F2A44;margin:0 0 10px}p{font-size:13px}
+  .g{display:grid;gap:0}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}
+  .g>div{border:1.5px dashed #888;padding:14px;min-height:120px;font-size:15px;line-height:1.4;break-inside:avoid}
+  .g>div b{display:block;font-size:18px;color:#B22234;margin-bottom:6px}.g>div.big{font-size:20px;font-weight:700;display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:150px}
+  .g>div.big small{font-size:13px;font-weight:400;color:#555}.g>div.lbl{background:#1F2A44;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ballot{font-size:13px!important}.ballot b{font-size:14px!important;color:#1F2A44!important}.ballot .box{border:2px solid #1F2A44;width:56px;height:40px;margin:8px auto 0}
+  @page{margin:12mm}</style></head><body>${src}<script>setTimeout(()=>print(),300)<\/script></body></html>`); w.document.close();});
+</script>
+</body></html>
