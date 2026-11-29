@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Guide · Week 8 · Did It Work?</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0c2340;--blue:#1c4f8f;--gold:#d39f10;--gold-dark:#8c7535;--sky:#edf2f9;--sky-2:#e1e8f2;--warm:#efe9d9;--ink:#1d2b44;--muted:#4f5f78;--line:#cfd9e6;
+  --engage:#b0451a;--study:#1c4f8f;--activate:#2f7a45;--key:#fff6dc;--serif:'Libre Baskerville',Georgia,serif;--sans:'Public Sans',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header.mast{background:var(--navy);color:var(--sky);border-bottom:6px solid var(--gold)}
+header.mast .wrap{display:flex;gap:20px;align-items:center;padding:22px 18px}
+header.mast img{width:76px;height:76px;border-radius:6px}
+.eyebrow{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{margin:0;font:700 28px/1.2 var(--serif);color:#f6f2e7}
+header.mast p{margin:6px 0 0;color:#c1cddd}
+nav.toc{background:#143865;position:sticky;top:0;z-index:5}
+nav.toc .wrap{display:flex;gap:4px;flex-wrap:wrap;padding:6px 18px;align-items:center}
+nav.toc a{color:#fff;text-decoration:none;font-size:13px;padding:5px 9px;border-radius:6px}
+nav.toc a:hover{background:#1f4a80}
+nav.toc button{margin-left:auto;font:600 13px var(--sans);background:var(--gold);color:var(--navy);border:none;border-radius:7px;padding:6px 12px;cursor:pointer}
+main{padding:20px 0 60px}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:18px}
+h2{margin:0 0 10px;font:700 22px var(--serif);color:var(--navy)}
+h3{margin:18px 0 6px;font:700 16.5px var(--serif);color:var(--navy)}
+h4{margin:14px 0 4px;font:700 13px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--blue)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;padding:2px 8px;border-radius:20px;vertical-align:middle}
+.tag.engage{background:var(--engage)}.tag.study{background:var(--study)}.tag.activate{background:var(--activate)}.tag.brk{background:var(--gold);color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14.5px}
+th{background:var(--navy);color:#fff;text-align:left;padding:7px 9px}
+td{border:1px solid var(--line);padding:7px 9px;vertical-align:top}
+td.k{background:var(--sky);font-weight:600;width:24%}
+.say{background:var(--warm);border-left:5px solid var(--gold);border-radius:8px;padding:10px 14px;margin:8px 0;font-style:italic}
+.say b{font-style:normal}
+.key{background:var(--key);border:1px solid #ecd9a0;border-radius:10px;padding:10px 14px;margin:10px 0}
+.key>b:first-child{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:4px}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.diff div{background:var(--sky);border-radius:8px;padding:8px 12px;font-size:14.5px}
+.diff b{display:block;color:var(--blue);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:700px){.diff{grid-template-columns:1fr}}
+.check{background:#e8f3eb;border-left:5px solid var(--activate);border-radius:8px;padding:8px 14px;margin:10px 0;font-size:14.5px}
+ul,ol{margin:6px 0;padding-left:22px}
+li{margin:3px 0}
+.small{font-size:13.5px;color:var(--muted)}
+.timer{display:inline-flex;gap:8px;align-items:center;background:var(--navy);color:#fff;border-radius:8px;padding:4px 10px;margin:4px 0;font:600 14px var(--sans)}
+.timer .clock{font:700 18px var(--sans);min-width:52px;color:var(--gold)}
+.timer .clock.done{color:#ff8a6b}
+.timer button{font:600 12.5px var(--sans);border:none;border-radius:6px;padding:4px 8px;cursor:pointer;background:var(--gold);color:var(--navy)}
+/* printables */
+.printables{background:transparent;border:none;padding:0}
+.page{background:#fff;border:1px solid var(--line);border-radius:6px;padding:.35in;margin:14px auto;width:100%;max-width:8.5in}
+.page h3{margin-top:0}
+.evid{border:3px solid var(--navy);border-radius:10px;padding:18px 22px;min-height:8.6in;display:flex;flex-direction:column}
+.evid .st{font:700 64px var(--serif);color:var(--gold)}
+.evid h3{font-size:28px}
+.evid p,.evid li{font-size:19px;line-height:1.5}
+.evid .src{margin-top:auto;font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cd{border:2px dashed #9aa6b8;border-radius:10px;padding:12px 14px;font-size:13.5px;break-inside:avoid}
+.cd .n{font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dark)}
+.cd h4{margin:2px 0 6px;font:700 16px var(--serif);color:var(--navy);text-transform:none;letter-spacing:0}
+.cd ul{padding-left:18px}
+.cd.host{border-color:#b0451a}
+.cd .fict{font-size:11px;color:var(--muted);font-style:italic}
+@media print{
+  nav.toc,.timer{display:none!important}
+  body{background:#fff;font-size:12px}
+  header.mast{background:#fff;color:#000;border-bottom:3px solid #000}
+  header.mast img{display:none} h1{color:#000} .eyebrow{color:#000} header.mast p{color:#333}
+  section{break-inside:auto;border:1px solid #bbb}
+  th{background:#ddd;color:#000}
+  .page{border:none;margin:0;padding:0;max-width:none;break-before:page}
+  .evid{min-height:9.6in}
+  .tag{color:#000;background:none!important;border:1px solid #000}
+}
+.rep td{font-size:15px}
+.slip{border:2px dashed #9aa6b8;border-radius:10px;padding:10px 12px;font-size:13px;break-inside:avoid}
+.slip table{font-size:12.5px;margin:4px 0}
+.slip td{padding:4px 6px}
+.mc{border:2px dashed #9aa6b8;border-radius:10px;padding:14px;font:700 16px var(--serif);color:var(--navy);min-height:80px;display:flex;align-items:center;break-inside:avoid}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <img src="data:image/jpeg;base64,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" alt="Approach logo">
+  <div><p class="eyebrow">Teacher guide · private · Week 8 (Class 8 of the syllabus)</p>
+  <h1>Did It Work? Measuring What Matters</h1>
+  <p>9:00–12:50 · break 10:40–11:10 · 26 students in the same 9 teams as Week 7 (8 teams of 3 + 1 pair)</p></div>
+</div></header>
+<nav class="toc"><div class="wrap">
+  <a href="#overview">Overview</a><a href="#run">Run sheet</a><a href="#st1">1</a><a href="#st2">2</a><a href="#st3">3</a><a href="#st4">4</a><a href="#st5">5</a><a href="#st6">6</a><a href="#st7">7</a><a href="#st8">8</a><a href="#diff">Differentiation</a><a href="#print">Printables</a><a href="#sources">Sources</a>
+  <button type="button" onclick="window.print()">Print</button>
+</div></nav>
+
+<main><div class="wrap">
+
+<section id="overview">
+  <h2>A. Class overview</h2>
+  <table>
+    <tr><td class="k">Syllabus block</td><td>Classes 7–8 · "Audience — who's really listening." Week 8 covers "Can you measure communication success? Which metric matters?", the Obama 2012 email strategy, Got Milk?, and the in-class task "Same message, different audience."</td></tr>
+    <tr><td class="k">Main objective</td><td>Students choose a success metric that matches the Goal in GAME, and explain why attention alone does not prove success.</td></tr>
+    <tr><td class="k">Communication objective</td><td>Students deliver one core message to different audiences, state how success would be measured for each audience, and defend that metric under questioning.</td></tr>
+    <tr><td class="k">Language objectives</td><td>(1) Describing data: rose/fell by, reached, the bulk of, about five times as much as. (2) Qualifying claims: "This suggests…, but it doesn't prove…", "We can't attribute X to Y." (3) Challenging a metric: "But that doesn't prove…", "Couldn't that number go up for other reasons?"</td></tr>
+    <tr><td class="k">Strategic-thinking objective</td><td>Separate outputs (attention) from outcomes (changed thinking or behavior); test instead of guessing; avoid treating correlation as causation.</td></tr>
+    <tr><td class="k">Key vocabulary</td><td>metric · output · out-take · outcome · impact · vanity metric · A/B test · awareness · conversion · attribute (v.) · correlation · causation · indicator</td></tr>
+    <tr><td class="k">Frameworks</td><td>GAME (the G drives the metric). The measurement ladder, simplified from the AMEC Integrated Evaluation Framework (outputs → out-takes → outcomes → impact). Callbacks: Apple "Crush!" and audience layers (Week 7); correlation vs. causation.</td></tr>
+    <tr><td class="k">SLOs</td><td>SLO 3 (judge success with appropriate metrics, not surface signals), SLO 2 (real vs. stated audience), SLO 10 (defend under questioning), SLO 11 (register).</td></tr>
+    <tr><td class="k">Assessment link</td><td>Ungraded audience practice, as the syllabus says. Prepares for A4 (explaining how language and media work, fielding questions) and A5, the War Room, where teams must say how they will know their response worked.</td></tr>
+    <tr><td class="k">Materials</td><td>Slide deck · worksheet link (GitHub) or printed copies · teams' Week 7 scenario cards · the Week 7 audience cards (two sets) · judge scoring slips (printables) · optional Apple metric cards (one set per pair) · projector with sound.</td></tr>
+  </table>
+  <h3>How the method maps onto today</h3>
+  <table>
+    <tr><th>Stage</th><th>ESA</th><th>Discover → React → Question → Name → Practice → Apply</th></tr>
+    <tr><td>1 · Great Numbers, Wrong Result</td><td><span class="tag engage">Engage</span></td><td>Discover → React (verdict before the reveal)</td></tr>
+    <tr><td>2 · The Measurement Ladder</td><td><span class="tag study">Study</span></td><td>Question (sort) → Name (four levels, vanity metric)</td></tr>
+    <tr><td>3 · Got Milk?</td><td><span class="tag study">Study</span></td><td>Discover (predict) → Name (awareness vs. behavior)</td></tr>
+    <tr><td>4 · Pick the Metric</td><td><span class="tag activate">Activate</span></td><td>Practice (choose and defend a metric against a Red Team)</td></tr>
+    <tr><td>5 · Obama 2012</td><td><span class="tag study">Study</span></td><td>Discover (prediction game) → Name (A/B testing, the goal as the metric)</td></tr>
+    <tr><td>6 · Upgrade the Claim</td><td><span class="tag study">Study</span></td><td>Notice → Practice (language)</td></tr>
+    <tr><td>7 · The Tournament</td><td><span class="tag activate">Activate</span></td><td>Apply → feedback → perform again</td></tr>
+    <tr><td>8 · Exit Ticket</td><td>Reflect</td><td>Transfer to students' own lives</td></tr>
+  </table>
+  <p class="small">Teacher talk is kept to short bursts, about 20% of the class. Every student speaks individually at least three times: the Red Team defense, an Upgrade-the-Claim sentence aloud, and once as tournament spokesperson.</p>
+</section>
+
+<section id="run">
+  <h2>B. Run sheet</h2>
+  <table>
+    <tr><th style="width:15%">Time</th><th style="width:30%">Stage</th><th>Students produce</th><th style="width:11%">Slides</th></tr>
+    <tr><td>9:00–9:20</td><td><span class="tag engage">Engage</span> 1 · Great Numbers, Wrong Result</td><td>A verdict on a campaign report, then what the team missed</td><td>1–5</td></tr>
+    <tr><td>9:20–9:45</td><td><span class="tag study">Study</span> 2 · The Measurement Ladder</td><td>Twelve Apple metrics sorted onto four levels; a vanity-metric definition</td><td>6–9</td></tr>
+    <tr><td>9:45–10:05</td><td><span class="tag study">Study</span> 3 · Got Milk?</td><td>A prediction, then a "success at… but…" verdict</td><td>10–13</td></tr>
+    <tr><td>10:05–10:40</td><td><span class="tag activate">Activate</span> 4 · Pick the Metric</td><td>One defended success metric per team, improved after a Red Team attack</td><td>14–16</td></tr>
+    <tr><td>10:40–11:10</td><td><span class="tag brk">Break</span></td><td></td><td>17</td></tr>
+    <tr><td>11:10–11:35</td><td><span class="tag study">Study</span> 5 · Obama 2012</td><td>Four team predictions; a definition of A/B testing; a lesson</td><td>18–21</td></tr>
+    <tr><td>11:35–11:50</td><td><span class="tag study">Study</span> 6 · Upgrade the Claim</td><td>Six rewritten claims, two said aloud</td><td>22–23</td></tr>
+    <tr><td>11:50–12:35</td><td><span class="tag activate">Activate</span> 7 · The Tournament</td><td>Three live deliveries per team, each with a metric; a final</td><td>24–27</td></tr>
+    <tr><td>12:35–12:50</td><td>Reflect · 8 · Exit Ticket</td><td>Three short answers; preview of Week 9</td><td>28–29</td></tr>
+  </table>
+  <h3>Before class (15 minutes)</h3>
+  <ul>
+    <li>Ask teams to bring (or reprint) their Week 7 scenario cards and audience grids. Keep the same 9 teams.</li>
+    <li>Have the two sets of Week 7 audience cards ready for the tournament.</li>
+    <li>Print the judge scoring slips (one page per team). Optional: one set of Apple metric cards per pair, so pairs can physically sort them.</li>
+    <li>Optional video for Stage 3: search YouTube for the first "Got Milk?" ad from 1993, in which a man with a mouth full of peanut butter can't answer a radio quiz question ("Aaron Burr"). Preview it first; the class works fine without it.</li>
+  </ul>
+</section>
+
+<section id="st1">
+  <h2>Stage 1 · Great Numbers, Wrong Result <span class="tag engage">Engage</span></h2>
+  <p class="small">9:00–9:20 · pairs · slides 1–5 · Discover → React</p>
+  <h4>Steps</h4>
+  <ol>
+    <li><b>9:00 (3 min).</b> Slide 2 (Today's flow), then slide 3: "Last week you asked whether Apple's ad really worked. Today: how would you know?" Take two answers from the Week 7 exit ticket.</li>
+    <li><b>9:03 (5 min).</b> Slide 4: the campaign report. Pairs give a verdict with one reason. <span class="timer" data-sec="180"><span class="clock">3:00</span><button type="button">Start</button></span></li>
+    <li><b>9:08 (4 min).</b> Hand vote: yes / no / can't tell. Ask one pair from each group for its reason. Don't comment yet.</li>
+    <li><b>9:12 (8 min).</b> Slide 5: the reveal. Pairs complete Step 2 on the worksheet, then share "what the team missed."</li>
+  </ol>
+  <div class="key"><b>The reveal (fictional, slide 5)</b>
+    <ul>
+      <li><b>The Goal:</b> 20% more blood donors than the same month last year, especially first-time donors.</li>
+      <li><b>The result:</b> 1,420 donor appointments, down from 1,610 last year (about 12% fewer). First-time donors: 180, down from 240.</li>
+      <li><b>None of the five numbers</b> in the report measured the Goal. They measured attention.</li>
+      <li><b>What the team missed (strong answers):</b> "They reported what was easy to count, not what the Goal needed." "Views don't give blood." "Many viewers may not live in Easton" (an audience point from Week 7).</li>
+    </ul>
+  </div>
+  <div class="say"><b>Say:</b> "Two million people watched, and fewer people gave blood. Today's question: which number tells you whether a message actually worked?"</div>
+  <div class="check"><b>Checkpoint:</b> most pairs can say that the report measured attention, not the Goal.</div>
+</section>
+
+<section id="st2">
+  <h2>Stage 2 · The Measurement Ladder <span class="tag study">Study</span></h2>
+  <p class="small">9:20–9:45 · pairs · slides 6–9 · Question → Name</p>
+  <h4>Steps</h4>
+  <ol>
+    <li><b>9:20 (8 min) · Sort 1.</b> Slide 6. Pairs mark the 12 Apple metrics E (easy to count) or P (proves the goal was met). <span class="timer" data-sec="480"><span class="clock">8:00</span><button type="button">Start</button></span></li>
+    <li><b>9:28 (4 min) · Name.</b> Slide 7: the ladder. Click each level to reveal it. Students copy the names into the worksheet boxes. Say it is a simplified version of the model the PR measurement industry uses.</li>
+    <li><b>9:32 (8 min) · Sort 2.</b> Pairs give every metric a level from 1 to 4. Then check together on slide 8, asking pairs first.</li>
+    <li><b>9:40 (5 min) · Vanity metrics.</b> Slide 9. Pairs write a definition, then name two vanity metrics from the list. Close with the industry rule.</li>
+  </ol>
+  <div class="say"><b>Say (slide 9):</b> "The industry's own measurement standard, the Barcelona Principles, says we should measure outcomes, not only outputs. Views and likes are not bad. They are just the first step on the ladder, not the top."</div>
+  <div class="key"><b>Answer key · the four levels</b>
+    <table>
+      <tr><th>Level</th><th>Plain words</th><th>Apple examples (# from the list)</th></tr>
+      <tr><td>1 · Outputs</td><td>What we produced and how many people it reached</td><td>1 views · 2 news articles · 3 shares · 4 likes and dislikes</td></tr>
+      <tr><td>2 · Out-takes</td><td>What people noticed, understood, or remembered</td><td>5 remember the ad · 6 understood the message</td></tr>
+      <tr><td>3 · Outcomes</td><td>What people thought or did differently</td><td>7 creatives' feelings about Apple · 8 visited the iPad Pro page · 9 orders · 10 switched to a competitor</td></tr>
+      <tr><td>4 · Impact</td><td>The result for the organization</td><td>11 market share · 12 long-term reputation with creatives</td></tr>
+    </table>
+    <p><b>Accept with a reason:</b> #4 at level 2 (likes show some reaction); #8 at level 2 (interest, not yet action); #9 at level 4 (orders become revenue). The reasoning matters more than the number.</p>
+    <p><b>E vs. P discussion:</b> 1–4 are easy but prove little. Item 9 (orders) is both easy to count and meaningful, which shows the best metrics are both. Items 7 and 12 prove more but need surveys over time.</p>
+    <p><b>Vanity metric (model definition):</b> a number that looks impressive but doesn't show whether the Goal was met. Usual examples: views, likes, shares, followers, impressions.</p>
+  </div>
+  <div class="check"><b>Checkpoint:</b> cold-call three students: "Give me one Level 1 and one Level 3 metric from the list, and explain the difference."</div>
+</section>
+
+<section id="st3">
+  <h2>Stage 3 · Got Milk?: Awareness vs. Behavior <span class="tag study">Study</span></h2>
+  <p class="small">9:45–10:05 · teams of 3 · slides 10–13 · Discover → Name</p>
+  <h4>Steps</h4>
+  <ol>
+    <li><b>9:45 (3 min) · The case.</b> Slide 10. Introduce the campaign. Optional: play the 1993 "Aaron Burr" ad if you previewed it.</li>
+    <li><b>9:48 (3 min) · Predict.</b> Slide 11. Teams vote: success, failure, or it depends on the goal. Ask one team for each option to explain.</li>
+    <li><b>9:51 (5 min) · Reveal.</b> Slide 12. Click the two boxes one at a time: what it achieved, then what happened to milk drinking.</li>
+    <li><b>9:56 (9 min) · Name and think.</b> Teams complete Steps 2 and 3. Slide 13 carries the careful-thinking question. Take two verdict sentences aloud.</li>
+  </ol>
+  <div class="key"><b>Facts for the reveal</b>
+    <ul>
+      <li>The line started in 1993, when the California Milk Processor Board hired the agency Goodby, Silverstein &amp; Partners to reignite interest in milk (CBS News, 2014).</li>
+      <li>The campaign went national and about 300 celebrities appeared in its ads over 20 years (CBS News, 2014).</li>
+      <li><b>Awareness:</b> reports say it reached up to about 90% awareness (Brand Innovators, 2023). Say "reported," because the original survey is not public.</li>
+      <li><b>Behavior:</b> it was not able to stop the long decline in milk drinking in the U.S. (CBS News, 2014). In 2014 it was replaced by a new campaign, "Milk Life," which focused on milk's protein (NPR; Quartz).</li>
+      <li><b>The 2% question:</b> one year after the launch, total milk consumption in California rose to 755 million gallons, about 2% higher. The same writer points out that the very large ad spending at launch may have been a key cause, not just the slogan's creativity (HuffPost, 2014).</li>
+    </ul>
+    <b>Strong verdicts</b>
+    <ul>
+      <li>"Got Milk? was a success at Level 2 (people noticed and remembered it), but it struggled at Level 3 (people didn't drink more milk over time)."</li>
+      <li>"The 2% rise suggests an early effect, but we can't attribute it to the slogan alone, because the spending was huge too."</li>
+      <li>Best answers link back to the G: "If the Goal was fame, it was a triumph. If the Goal was milk sales, it wasn't."</li>
+    </ul>
+  </div>
+  <div class="check"><b>Checkpoint:</b> each team's verdict names two different levels.</div>
+</section>
+
+<section id="st4">
+  <h2>Stage 4 · Pick the Metric <span class="tag activate">Activate</span></h2>
+  <p class="small">10:05–10:40 · teams of 3 · slides 14–16 · Practice</p>
+  <h4>Steps</h4>
+  <ol>
+    <li><b>10:05 (4 min) · Model.</b> Slide 14: model the task with Brightline Transit (Week 7), thinking aloud. Key below.</li>
+    <li><b>10:09 (10 min) · Build.</b> Slide 15. Teams complete the Stage 4 table using their Week 7 scenario card. <span class="timer" data-sec="600"><span class="clock">10:00</span><button type="button">Start</button></span></li>
+    <li><b>10:19 (14 min) · Red Team.</b> Slide 16. Pairings: 1 vs. 5, 2 vs. 6, 3 vs. 7, and 4 vs. 8, with Team 9 joining 8 as a three-way rotation. Team A defends its metric for 60 seconds; Team B attacks with one "But that doesn't prove…"; Team A answers in 30 seconds. Switch. Then teams improve their metric.</li>
+    <li><b>10:33 (7 min) · Debrief.</b> Ask two teams: "What was the best attack you received, and how did you change your metric?"</li>
+  </ol>
+  <div class="key"><b>Model · Brightline Transit (fictional)</b>
+    <ul>
+      <li><b>Goal:</b> late-night riders still get home safely after Route 9 ends.</li>
+      <li><b>Success metric (Level 3):</b> the number of Night Hop trips after 11 p.m., compared with the old Route 9 ridership, plus complaints from late-night riders.</li>
+      <li><b>How:</b> app booking data each week for three months, plus the complaints log.</li>
+      <li><b>Vanity metric refused:</b> app downloads, or the number of news stories. Downloads don't prove anyone got home.</li>
+      <li><b>Likely attack:</b> "Couldn't trips go up just because the shuttle is new?" <b>Answer:</b> "Fair point. That's why we'll track three months, not one week."</li>
+    </ul>
+    <b>Strong team work looks like</b>
+    <ul><li>The metric is at Level 3 or 4 and connects directly to the G.</li><li>There's a time frame and a data source.</li><li>The team changes its metric in response to a good attack, instead of only defending it.</li></ul>
+  </div>
+  <div class="check"><b>Checkpoint:</b> at 10:19, check that no team's main metric is a Level 1 number.</div>
+</section>
+
+<section>
+  <h2>Break · 10:40–11:10 <span class="tag brk">Break</span></h2>
+  <p>Slide 17 has a 30-minute timer and a teaser: "One word in a subject line. Millions of dollars."</p>
+</section>
+
+<section id="st5">
+  <h2>Stage 5 · Obama 2012: Test, Don't Guess <span class="tag study">Study</span></h2>
+  <p class="small">11:10–11:35 · teams of 3 · slides 18–21 · Discover → Name</p>
+  <h4>Steps</h4>
+  <ol>
+    <li><b>11:10 (3 min) · The case.</b> Slide 18. Introduce the emails. Keep it neutral: the case is about measurement, not politics.</li>
+    <li><b>11:13 (7 min) · Predict.</b> Slide 19. Teams answer the four prediction questions on the worksheet. <span class="timer" data-sec="300"><span class="clock">5:00</span><button type="button">Start</button></span></li>
+    <li><b>11:20 (6 min) · Reveal.</b> Slide 20. Click one answer at a time. Award a point for each correct team prediction if you want a light competitive element.</li>
+    <li><b>11:26 (9 min) · Name.</b> Slide 21: A/B testing and "measure the goal itself." Teams complete the After-the-reveal table, then share their one-sentence lessons.</li>
+  </ol>
+  <div class="say"><b>Say (slide 21):</b> "The experts were bad at guessing. So they stopped guessing and tested. And they didn't measure clicks. They measured the one thing that was their Goal: money."</div>
+  <div class="key"><b>Answer key · prediction game</b>
+    <ol>
+      <li><b>"Hey."</b> Email director Toby Fallsgraff said "Hey" was probably the best subject line they had over the campaign. The others ("Join me for dinner?", "It's officially over", "Wow") were also real subject lines (Bloomberg Businessweek, Nov. 2012, via The Week).</li>
+      <li><b>About $2.5 million.</b> On June 26, 2012, the team tested different subject lines for the same email, and "I will be outspent" was estimated to raise $2,540,866 (Businessweek data, reported by the Daily Dot and PR Daily).</li>
+      <li><b>Under $500,000.</b> In one subject-line test, the best version would raise $2.5 million and the worst less than $500,000 (Econsultancy, reporting Amelia Showalter). That's about five times less from the same message.</li>
+      <li><b>No.</b> The director of digital analytics said they were so bad at predicting winners that it only showed they needed to keep testing (Businessweek, via ePolitics).</li>
+    </ol>
+    <b>Background facts if students ask</b>
+    <ul>
+      <li>Most of the $690 million the campaign raised online came from email (Businessweek, via ABC News).</li>
+      <li>The team often tested up to 18 versions of an email before sending the winner to the full list (The Week; Smithsonian).</li>
+      <li>On one day in October, 84 of the 166 email segments sent were A/B tests (MediaPost).</li>
+    </ul>
+    <b>After the reveal · model answers</b>
+    <ul>
+      <li><b>A/B test:</b> send two or more versions to small, similar groups; measure the result; send the winner to everyone.</li>
+      <li><b>Why money, not opens:</b> an email can be opened by many people and still raise little. Money is the Goal itself (Level 4), not a stand-in.</li>
+      <li><b>Why "Hey" worked:</b> supporters were used to casual emails from friends; it felt personal and made people curious. Audience link: it may not work for a bank or a hospital.</li>
+    </ul>
+  </div>
+  <div class="check"><b>Checkpoint:</b> every team can define an A/B test in one sentence.</div>
+</section>
+
+<section id="st6">
+  <h2>Stage 6 · Upgrade the Claim <span class="tag study">Study</span></h2>
+  <p class="small">11:35–11:50 · pairs · slides 22–23 · Notice → Practice</p>
+  <ol>
+    <li><b>11:35 (3 min) · Notice.</b> Slide 22. Read the overclaim and the careful claim aloud. Ask: "What makes the second one stronger?" Listen for "it says what the number does and doesn't show," "however," "alone."</li>
+    <li><b>11:38 (8 min) · Practice.</b> Slide 23 shows the language box. Pairs rewrite the six overclaims. <span class="timer" data-sec="480"><span class="clock">8:00</span><button type="button">Start</button></span></li>
+    <li><b>11:46 (4 min) · Share.</b> Two pairs read one rewritten claim each. Correct form gently.</li>
+  </ol>
+  <div class="key"><b>Model answers</b>
+    <ol>
+      <li>The hashtag trended, which shows people were talking about us; however, it doesn't show whether they supported us.</li>
+      <li>Awareness of "Got Milk?" was reportedly very high, but that doesn't prove people drank more milk. In fact, consumption kept falling.</li>
+      <li>Sales went up after the campaign, but we can't attribute the increase to the campaign alone; prices or the season may also explain it.</li>
+      <li>"Hey" worked well for the Obama campaign's supporters, but that doesn't mean it would work for every audience. It should be tested.</li>
+      <li>Apple apologized, which suggests it saw a problem with its core audience, but there is no public evidence that the ad hurt iPad sales.</li>
+      <li>Website visits doubled, which suggests more interest, but the real test is how many people actually gave blood.</li>
+    </ol>
+    <p><b>Common errors:</b> "attribute the increase <u>to</u>" (not "for"); "rose <u>by</u> 2%" (the size of the change) vs. "rose <u>to</u> 755 million" (the new level); "data" can take a singular or plural verb in American English.</p>
+  </div>
+</section>
+
+<section id="st7">
+  <h2>Stage 7 · Same Message, Different Audience: The Tournament <span class="tag activate">Activate</span></h2>
+  <p class="small">11:50–12:35 · teams in matches · slides 24–27 · Apply → feedback → perform again</p>
+  <h4>Steps</h4>
+  <ol>
+    <li><b>11:50 (4 min) · Set up.</b> Slide 24. Each table gets a deck of Week 7 audience cards and judge slips. Teams use their own scenario and core message from Week 7.</li>
+    <li><b>11:54 (30 min) · Three rounds of 10 minutes.</b> Slide 25 has the round timer and slide 26 the pairings. In each match:
+      <ul>
+        <li>The opposing team draws an audience card and becomes that audience.</li>
+        <li>The spokesperson prepares for 1 minute, then delivers in 45 seconds, ending with "We'll know this worked when…"</li>
+        <li>The audience asks one tough question; the spokesperson answers.</li>
+        <li>The opposing team scores 0–2 on audience fit, metric fit, and under pressure, with a reason for any 0 or 1. Then the teams switch.</li>
+      </ul></li>
+    <li><b>12:24 (8 min) · Final.</b> Slide 27. Teams report their three scores; you add them on the board. The top two teams play one match in front of the class, with audience cards you choose. The class votes. (If there's a tie, use the class vote.)</li>
+    <li><b>12:32 (3 min) · Debrief.</b> "Which audience made it hardest to choose a metric? Why?"</li>
+  </ol>
+  <h4>Pairings (a new opponent every round)</h4>
+  <table>
+    <tr><th>Round</th><th>Table A</th><th>Table B</th><th>Table C</th><th>Table D (three-way)</th></tr>
+    <tr><td>1</td><td>1 vs. 2</td><td>3 vs. 4</td><td>5 vs. 6</td><td>7 → 8 → 9 → 7</td></tr>
+    <tr><td>2</td><td>1 vs. 4</td><td>2 vs. 3</td><td>5 vs. 8</td><td>6 → 7 → 9 → 6</td></tr>
+    <tr><td>3</td><td>1 vs. 6</td><td>2 vs. 5</td><td>3 vs. 8</td><td>4 → 7 → 9 → 4</td></tr>
+  </table>
+  <p class="small">In the three-way rotation, each team performs once and judges once. Those rounds run about 2 minutes longer; let them finish.</p>
+  <div class="say"><b>Say:</b> "Your core message stays the same. Your words change for each audience, and so does your metric. Parents and investors don't measure success the same way."</div>
+  <div class="key"><b>Listen for</b>
+    <ul>
+      <li>The metric changes sensibly with the audience. For the bank closing branches: for older rural customers, the % who successfully use the app or a regional center within three months; for investors, cost savings and the number of customers who stay with the bank.</li>
+      <li>The metric is at Level 3 or 4, not views or likes.</li>
+      <li>"We'll know this worked when…" is followed by something specific and measurable, with a time frame.</li>
+      <li>Judges give reasons, not only numbers.</li>
+    </ul>
+  </div>
+  <div class="check"><b>Checkpoint:</b> record one improvement per team from Round 1 to Round 3 (participation evidence).</div>
+</section>
+
+<section id="st8">
+  <h2>Stage 8 · Exit Ticket</h2>
+  <p class="small">12:35–12:50 · individual · slides 28–29</p>
+  <ol>
+    <li><b>12:35 (8 min).</b> Students answer the three questions on the worksheet.</li>
+    <li><b>12:43 (5 min).</b> Two or three students read their answer to question 2 (old claim vs. new claim).</li>
+    <li><b>12:48 (2 min).</b> Slide 29: preview of Week 9: PR &amp; Buzzwords and the launch of Assignment 4.</li>
+  </ol>
+  <div class="key"><b>Strong exit answers</b>
+    <ul>
+      <li><b>Q1:</b> "Output: I sent our newsletter to 500 people. Outcome: 40 of them signed up for the workshop."</li>
+      <li><b>Q3:</b> names a Level 3 or 4 metric with a time frame, for example "how many people bought the product in the month after the ad."</li>
+    </ul>
+  </div>
+</section>
+
+<section id="diff">
+  <h2>I. Differentiation</h2>
+  <div class="diff">
+    <div><b>Students who need more language support</b>Give them the Language help drawer and the four-level box from slide 7. In Stage 2, let them sort with the physical cards. In the tournament, let them be spokesperson in Round 1 and read the opening line from their Week 7 worksheet.</div>
+    <div><b>Stronger students</b>Stage 3: ask them to design the survey that would prove Got Milk? changed behavior. Stage 4: require two metrics, one for an outcome and one for impact. Stage 5: ask what an A/B test could not tell the campaign.</div>
+    <div><b>Quieter students</b>Give each team member one fixed part in the Red Team defense (metric, data source, why not the vanity metric). They can rehearse it with a partner first.</div>
+    <div><b>Students who dominate</b>Make them judges first in the tournament, and require them to give a reason for every score. They may be spokesperson only in Round 3.</div>
+  </div>
+  <h3>J. Assessment and checkpoints at a glance</h3>
+  <ul>
+    <li>9:20 · Pairs can say that the report measured attention, not the Goal (Stage 1).</li>
+    <li>9:45 · Cold-call: a Level 1 and a Level 3 metric, with the difference (Stage 2).</li>
+    <li>10:05 · Each Got Milk? verdict names two levels (Stage 3).</li>
+    <li>10:19 · No team's main metric is a Level 1 number (Stage 4).</li>
+    <li>11:35 · Every team can define an A/B test (Stage 5).</li>
+    <li>12:35 · One recorded improvement per team from Round 1 to Round 3 (Stage 7).</li>
+  </ul>
+</section>
+
+<section id="print" class="printables">
+  <h2 style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 22px">Printables</h2>
+
+  <div class="page">
+    <h3>Judge scoring slips · Stage 7 (print one page per team · cut into four)</h3>
+    <div class="cards">
+      <div class="slip"><b>Judge slip</b> · Round ___ · We judged Team ___<br>Audience card: ______________________
+        <table><tr><th>Criterion</th><th style="width:22%">0 · 1 · 2</th></tr>
+        <tr><td><b>Audience fit:</b> right register; their concern came first</td><td></td></tr>
+        <tr><td><b>Metric fit:</b> matches the Goal for this audience (Level 3–4)</td><td></td></tr>
+        <tr><td><b>Under pressure:</b> answered the question directly</td><td></td></tr>
+        <tr><td><b>Total /6</b></td><td></td></tr></table>
+        One thing that worked: ______________________<br>One thing to change: ______________________</div>
+      <div class="slip"><b>Judge slip</b> · Round ___ · We judged Team ___<br>Audience card: ______________________
+        <table><tr><th>Criterion</th><th style="width:22%">0 · 1 · 2</th></tr>
+        <tr><td><b>Audience fit:</b> right register; their concern came first</td><td></td></tr>
+        <tr><td><b>Metric fit:</b> matches the Goal for this audience (Level 3–4)</td><td></td></tr>
+        <tr><td><b>Under pressure:</b> answered the question directly</td><td></td></tr>
+        <tr><td><b>Total /6</b></td><td></td></tr></table>
+        One thing that worked: ______________________<br>One thing to change: ______________________</div>
+      <div class="slip"><b>Judge slip</b> · Round ___ · We judged Team ___<br>Audience card: ______________________
+        <table><tr><th>Criterion</th><th style="width:22%">0 · 1 · 2</th></tr>
+        <tr><td><b>Audience fit:</b> right register; their concern came first</td><td></td></tr>
+        <tr><td><b>Metric fit:</b> matches the Goal for this audience (Level 3–4)</td><td></td></tr>
+        <tr><td><b>Under pressure:</b> answered the question directly</td><td></td></tr>
+        <tr><td><b>Total /6</b></td><td></td></tr></table>
+        One thing that worked: ______________________<br>One thing to change: ______________________</div>
+      <div class="slip"><b>Judge slip</b> · Final · We judged Team ___<br>Audience card: ______________________
+        <table><tr><th>Criterion</th><th style="width:22%">0 · 1 · 2</th></tr>
+        <tr><td><b>Audience fit:</b> right register; their concern came first</td><td></td></tr>
+        <tr><td><b>Metric fit:</b> matches the Goal for this audience (Level 3–4)</td><td></td></tr>
+        <tr><td><b>Under pressure:</b> answered the question directly</td><td></td></tr>
+        <tr><td><b>Total /6</b></td><td></td></tr></table>
+        One thing that worked: ______________________<br>One thing to change: ______________________</div>
+    </div>
+  </div>
+
+  <div class="page">
+    <h3>Optional · Apple metric cards · Stage 2 (one set per pair)</h3>
+    <div class="cards">
+      <div class="mc">1 · Number of YouTube views</div>
+      <div class="mc">2 · Number of news articles about the ad</div>
+      <div class="mc">3 · Number of times Tim Cook's post was shared</div>
+      <div class="mc">4 · Likes and dislikes on the video</div>
+      <div class="mc">5 · % of viewers who remember the ad one week later</div>
+      <div class="mc">6 · % of viewers who understood "it all fits in one thin device"</div>
+      <div class="mc">7 · How creative professionals feel about Apple before vs. after</div>
+      <div class="mc">8 · Number of people who visited the iPad Pro page after watching</div>
+      <div class="mc">9 · iPad Pro orders in the first week</div>
+      <div class="mc">10 · Number of creatives who switched to a competitor's tablet</div>
+      <div class="mc">11 · Apple's share of the tablet market one year later</div>
+      <div class="mc">12 · Apple's reputation with creative professionals one year later</div>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <h2>Sources (checked November 2026)</h2>
+  <h3>Measurement framework</h3>
+  <ul>
+    <li>Agility PR / Bulldog Reporter, "The AMEC framework and standardizing PR measurement," April 6, 2017 (the seven steps: objectives, inputs, activity, outputs, out-takes, outcomes, impact) · <a href="https://www.agilitypr.com/pr-news/measurement-data-analysis/the-amec-framework-and-standardizing-pr-measurement/">agilitypr.com</a></li>
+    <li>Government of Canada, Privy Council Office, "Developing your communications strategy with evaluation in mind" (Barcelona Principles; "counting outputs is no longer enough") · <a href="https://www.canada.ca/en/privy-council/services/communications-community-office/articles/developing-your-communications-strategy-evaluation-mind-barcelona-principles.html">canada.ca</a></li>
+    <li>PR News, "Barcelona Principles 2.0" (2010 origin, AMEC) · <a href="https://www.prnewsonline.com/barcelona-principles-2-0/">prnewsonline.com</a></li>
+  </ul>
+  <h3>Got Milk?</h3>
+  <ul>
+    <li>CBS News, "'Got Milk' ad campaign ends after 20 years," 2014 · <a href="https://www.cbsnews.com/news/got-milk-ad-campaign-ends-after-20-years">cbsnews.com</a></li>
+    <li>HuffPost, "Got Milk? Got Fired: 5 Valuable Lessons," 2014 (1994 California figure; spending caveat) · <a href="https://www.huffpost.com/entry/got-milk-got-fired-5-valu_b_4938176">huffpost.com</a></li>
+    <li>Brand Innovators, "Why the awareness of 'Got Milk' wasn't enough to drive consumption," 2023 (reported 90% awareness) · <a href="https://brand-innovators.com/why-the-awareness-of-got-milk-wasnt-enough-to-drive-consumption/">brand-innovators.com</a></li>
+    <li>NPR, "Wipe Off That Mustache, Milk's Got A New Slogan," 2014 · <a href="https://www.npr.org/transcripts/283533665">npr.org</a>; Quartz, 2014 · <a href="https://qz.com/181049/got-milk-is-dead-because-it-wasnt-selling-milk">qz.com</a></li>
+  </ul>
+  <h3>Obama 2012 emails</h3>
+  <ul>
+    <li>Joshua Green, Bloomberg Businessweek, "The Science Behind Those Obama Campaign E-Mails," Nov. 29, 2012 (original reporting; archived)</li>
+    <li>The Week, "Why President Obama's annoying campaign emails worked," 2012 ("Hey," $690 million, up to 18 variations) · <a href="https://theweek.com/articles/469961/why-president-obamas-annoying-campaign-emails-worked">theweek.com</a></li>
+    <li>ABC News, "Odd Obama Email Subject Lines Drew Huge Cash," Nov. 2012 · <a href="https://abcnews.go.com/blogs/politics/2012/11/odd-obama-email-subject-lines-drew-huge-cash">abcnews.go.com</a></li>
+    <li>Daily Dot, 2012 (June 26 test, $2,540,866) · <a href="https://dailydot.com/?p=41708">dailydot.com</a></li>
+    <li>Econsultancy, "Seven lessons Obama's digital team learned from A/B testing emails" (best $2.5m vs. worst under $500,000) · <a href="https://www.econsultancy.com/seven-lessons-obama-s-digital-team-learned-from-a-b-testing-emails/">econsultancy.com</a></li>
+    <li>ePolitics, "Behind Obama's Email Fundraising Success" (Showalter on predicting) · <a href="https://www.epolitics.com/?p=6157">epolitics.com</a></li>
+    <li>MediaPost, "Obama Campaign Email Efforts Marked By Continual Testing" (Oct. 17: 166 segments, 84 A/B tests) · <a href="https://www.mediapost.com/publications/article/189066/">mediapost.com</a></li>
+  </ul>
+  <p class="small">Notes: the full list of subject lines from the June 26 test could not be verified, so the prediction game uses only confirmed facts. The City of Easton blood drive, Brightline Transit and the scenario cards are fictional and labeled as fictional for students. The Obama case is used only to teach measurement; keep the discussion on method, not politics.</p>
+</section>
+
+</div></main>
+
+<script>
+document.querySelectorAll('.timer').forEach(function(t){
+  var total=+t.getAttribute('data-sec'), left=total, iv=null, clk=t.querySelector('.clock'), b=t.querySelector('button');
+  function draw(){ var s=Math.max(0,Math.ceil(left)); clk.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); clk.classList.toggle('done',s===0); }
+  b.onclick=function(){
+    if(iv){ clearInterval(iv); iv=null; b.textContent='Resume'; return; }
+    if(left<=0){ left=total; }
+    var end=Date.now()+left*1000; b.textContent='Pause';
+    iv=setInterval(function(){ left=(end-Date.now())/1000; draw(); if(left<=0){ clearInterval(iv); iv=null; b.textContent='Restart'; } },250);
+  };
+  draw();
+});
+</script>
+</body>
+</html>
