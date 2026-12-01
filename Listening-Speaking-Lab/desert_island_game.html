@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desert Island — Speaking &amp; Listening Lab</title>
+<style>
+  :root{
+    --bg:#06243a;
+    --bg2:#0d3a57;
+    --panel:#0a3048;
+    --card:#124563;
+    --accent:#ffd23f;
+    --accent-2:#ff8a3d;
+    --good:#4fd1a5;
+    --sand:#e8c98a;
+    --text:#f0faff;
+    --muted:#a7cbdd;
+    --line:#1d5a7d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;
+    background:radial-gradient(circle at 50% 0%,var(--bg2),var(--bg));
+    color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden;
+  }
+  button{font-family:inherit;cursor:pointer;border:none;border-radius:10px;font-weight:bold;transition:transform .08s,filter .15s,background .15s;}
+  button:active{transform:scale(.96);}
+  .btn{background:var(--card);color:var(--text);border:1px solid var(--line);padding:11px 20px;font-size:16px;}
+  .btn:hover{filter:brightness(1.18);}
+  .btn-primary{background:var(--accent);color:#2a2400;padding:12px 26px;font-size:17px;}
+
+  .railbar{display:flex;align-items:center;gap:10px;padding:12px 22px;flex-shrink:0;}
+  .brand{font-size:clamp(16px,1.9vw,24px);font-weight:bold;color:var(--accent);letter-spacing:1px;white-space:nowrap;}
+  .brand span{color:var(--accent-2);}
+  .dots{display:flex;gap:7px;flex:1;justify-content:center;flex-wrap:wrap;}
+  .dot{width:13px;height:13px;border-radius:50%;background:var(--line);cursor:pointer;transition:all .15s;}
+  .dot.on{background:var(--accent);transform:scale(1.3);}
+  .counter{font-size:14px;color:var(--muted);white-space:nowrap;}
+
+  .deck{flex:1;position:relative;min-height:0;}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;padding:36px clamp(30px,6vw,90px);overflow-y:auto;}
+  .slide.active{display:flex;animation:fade .4s;}
+  @keyframes fade{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+  .eyebrow{font-size:clamp(14px,1.6vw,19px);text-transform:uppercase;letter-spacing:4px;font-weight:bold;margin-bottom:14px;color:var(--accent);display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .tag{font-size:12px;padding:4px 12px;border-radius:20px;letter-spacing:1px;background:rgba(79,209,165,.18);color:var(--good);border:1px solid var(--good);}
+
+  .slide h1{font-size:clamp(28px,4.4vw,56px);font-weight:bold;line-height:1.12;margin-bottom:18px;}
+  .slide .sub{font-size:clamp(18px,2.2vw,28px);color:var(--muted);line-height:1.5;max-width:1000px;}
+
+  .steps{display:flex;flex-direction:column;gap:13px;margin-top:8px;max-width:1020px;}
+  .step{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 24px;}
+  .step .n{flex-shrink:0;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#2a2400;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:22px;}
+  .step .body{font-size:clamp(17px,2.1vw,25px);line-height:1.35;}
+  .step .body b{color:var(--accent);}
+
+  /* scenario card */
+  .qcard{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;}
+  .qcard .label{font-size:clamp(14px,1.6vw,18px);text-transform:uppercase;letter-spacing:3px;color:var(--accent);font-weight:bold;}
+  .qcard .big-q{font-size:clamp(26px,3.6vw,50px);font-weight:bold;line-height:1.3;max-width:1000px;}
+  .qcard .hint{font-size:clamp(16px,2vw,24px);color:var(--muted);font-style:italic;max-width:900px;}
+  .scenario-box{background:var(--card);border:2px solid var(--accent);border-radius:18px;padding:26px 34px;max-width:1000px;font-size:clamp(19px,2.5vw,32px);line-height:1.4;}
+  .scenario-box b{color:var(--accent);}
+
+  /* item grid */
+  .items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:6px;max-width:1100px;}
+  .item{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px;font-size:clamp(16px,1.9vw,22px);font-weight:bold;display:flex;align-items:center;gap:10px;}
+  .item .mk{flex-shrink:0;width:30px;height:30px;border-radius:7px;background:var(--sand);color:#3a2c00;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:bold;}
+
+  /* frames */
+  .frames{display:flex;flex-direction:column;gap:14px;margin-top:6px;max-width:1000px;}
+  .frame{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 24px;}
+  .frame .lvl{font-size:13px;text-transform:uppercase;letter-spacing:2px;font-weight:bold;margin-bottom:8px;}
+  .frame.a .lvl{color:var(--good);}
+  .frame.b .lvl{color:var(--accent-2);}
+  .frame .txt{font-size:clamp(17px,2.1vw,27px);line-height:1.5;}
+  .frame .txt .blank{color:var(--accent);border-bottom:2px dashed var(--accent);padding:0 16px;}
+
+  .note-band{background:rgba(255,210,63,.1);border-left:4px solid var(--accent);border-radius:8px;padding:14px 20px;margin-top:20px;font-size:clamp(15px,1.8vw,20px);line-height:1.5;color:var(--text);max-width:1020px;}
+  .note-band b{color:var(--accent);}
+
+  .navbar{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;flex-shrink:0;gap:12px;}
+  .navbar .spacer{flex:1;}
+  .kbd-hint{font-size:12px;color:var(--muted);}
+
+  .welcome{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 20%,var(--bg2),var(--bg));display:flex;align-items:center;justify-content:center;padding:30px;transition:opacity .4s;}
+  .welcome.hide{opacity:0;pointer-events:none;}
+  .welcome-card{max-width:710px;text-align:center;background:linear-gradient(160deg,var(--panel),var(--bg2));border:2px solid var(--accent);border-radius:24px;padding:46px 50px;box-shadow:0 24px 70px rgba(0,0,0,.5);}
+  .welcome-card .big-title{font-size:clamp(30px,5vw,54px);font-weight:bold;color:var(--accent);margin-bottom:8px;letter-spacing:1px;}
+  .welcome-card .big-title span{color:var(--accent-2);}
+  .welcome-card .sub{font-size:clamp(17px,2.1vw,23px);color:var(--text);margin-bottom:26px;line-height:1.4;}
+</style>
+</head>
+<body>
+
+<div class="welcome" id="welcome">
+  <div class="welcome-card">
+    <div class="big-title">DESERT <span>ISLAND</span></div>
+    <div class="sub">Your group is stranded on an island. Work together, choose wisely, and survive!</div>
+    <button class="btn-primary" id="startBtn" style="font-size:22px;padding:15px 44px;">Start</button>
+  </div>
+</div>
+
+<div class="railbar">
+  <div class="brand">DESERT <span>ISLAND</span></div>
+  <div class="dots" id="dots"></div>
+  <div class="counter" id="counter"></div>
+</div>
+
+<div class="deck" id="deck">
+
+  <!-- SCENARIO -->
+  <section class="slide">
+    <div class="qcard">
+      <div class="label">The situation</div>
+      <div class="scenario-box">Your ship has sunk. Your group is safe on a small <b>desert island</b> in the middle of the ocean. Help may not come for a long time. You can save only <b>five items</b> from the ship.</div>
+      <div class="hint">Which five will your group choose? You must all agree!</div>
+    </div>
+  </section>
+
+  <!-- HOW TO PLAY -->
+  <section class="slide">
+    <div class="eyebrow">Desert Island &nbsp;·&nbsp; <span class="tag">Group speaking game</span></div>
+    <h1>How to play</h1>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="body">In your group, look at the list of items on the next slide.</div></div>
+      <div class="step"><div class="n">2</div><div class="body">Each person chooses one item they think is important and <b>says why.</b></div></div>
+      <div class="step"><div class="n">3</div><div class="body">As a group, <b>discuss and agree</b> on the best five items. You will not all agree at first — that's the fun part!</div></div>
+      <div class="step"><div class="n">4</div><div class="body">Choose a speaker to present your group's five items and <b>explain your reasons</b> to the class.</div></div>
+    </div>
+  </section>
+
+  <!-- ITEMS -->
+  <section class="slide">
+    <div class="eyebrow">Desert Island &nbsp;·&nbsp; <span class="tag">The items</span></div>
+    <h1>Choose only five</h1>
+    <div class="items">
+      <div class="item"><span class="mk">A</span>A knife</div>
+      <div class="item"><span class="mk">B</span>A box of matches</div>
+      <div class="item"><span class="mk">C</span>A large bottle of water</div>
+      <div class="item"><span class="mk">D</span>A first-aid kit</div>
+      <div class="item"><span class="mk">E</span>A fishing net</div>
+      <div class="item"><span class="mk">F</span>A rope</div>
+      <div class="item"><span class="mk">G</span>A blanket</div>
+      <div class="item"><span class="mk">H</span>A map of the stars</div>
+      <div class="item"><span class="mk">I</span>A mirror</div>
+      <div class="item"><span class="mk">J</span>A radio (no batteries)</div>
+      <div class="item"><span class="mk">K</span>Seeds to grow food</div>
+      <div class="item"><span class="mk">L</span>A big umbrella</div>
+      <div class="item"><span class="mk">M</span>A pot for cooking</div>
+      <div class="item"><span class="mk">N</span>A flashlight</div>
+      <div class="item"><span class="mk">O</span>A book about survival</div>
+      <div class="item"><span class="mk">P</span>A guitar</div>
+    </div>
+  </section>
+
+  <!-- LANGUAGE FRAMES -->
+  <section class="slide">
+    <div class="eyebrow">Desert Island &nbsp;·&nbsp; <span class="tag">Useful language</span></div>
+    <h1>Words to help you discuss</h1>
+    <div class="frames">
+      <div class="frame a">
+        <div class="lvl">Give your opinion</div>
+        <div class="txt">I think we should take <span class="blank">&nbsp;</span> because <span class="blank">&nbsp;</span>.</div>
+      </div>
+      <div class="frame a">
+        <div class="lvl">Agree</div>
+        <div class="txt">That's a good idea. &nbsp;/&nbsp; I agree with you. &nbsp;/&nbsp; You're right.</div>
+      </div>
+      <div class="frame b">
+        <div class="lvl">Disagree politely</div>
+        <div class="txt">I see your point, but <span class="blank">&nbsp;</span>. &nbsp;/&nbsp; I'm not sure, because <span class="blank">&nbsp;</span>.</div>
+      </div>
+      <div class="frame b">
+        <div class="lvl">Decide together</div>
+        <div class="txt">So, can we agree on <span class="blank">&nbsp;</span>? &nbsp;/&nbsp; Let's choose <span class="blank">&nbsp;</span> instead.</div>
+      </div>
+    </div>
+    <div class="note-band"><b>Mixed levels:</b> green frames are simple; orange frames help you push back and negotiate. Use whichever feels right.</div>
+  </section>
+
+  <!-- PRESENT -->
+  <section class="slide">
+    <div class="qcard">
+      <div class="label">Share time</div>
+      <div class="big-q">Present your five items to the class!</div>
+      <div class="hint">Your speaker explains: What did you choose? Why? What did you leave behind, and why not?</div>
+    </div>
+  </section>
+
+  <!-- TWIST / EXTENSION -->
+  <section class="slide">
+    <div class="eyebrow">Desert Island &nbsp;·&nbsp; <span class="tag">Extra round</span></div>
+    <h1>A twist! (optional)</h1>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="body"><b>Storm!</b> A big wave takes away one of your five items. Which one can you lose most easily — and how will you survive without it?</div></div>
+      <div class="step"><div class="n">2</div><div class="body"><b>One luxury:</b> you may add ONE item just for happiness, not survival. What do you choose, and why does it matter?</div></div>
+      <div class="step"><div class="n">3</div><div class="body"><b>Rescue:</b> you can send one short message to the world. What do you say?</div></div>
+    </div>
+  </section>
+
+  <!-- WRAP UP -->
+  <section class="slide">
+    <div class="qcard">
+      <div class="big-q">Great teamwork, everyone!</div>
+      <div class="hint">Which group made the smartest choices? Which was the most creative? You survived — well done!</div>
+    </div>
+  </section>
+
+</div>
+
+<div class="navbar">
+  <button class="btn" id="prevBtn">&larr; Back</button>
+  <div class="spacer"></div>
+  <span class="kbd-hint">Tip: use the arrow keys to move &middot; press F for fullscreen</span>
+  <div class="spacer"></div>
+  <button class="btn-primary" id="nextBtn">Next &rarr;</button>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+
+const dotsBox=$('dots');
+slides.forEach((s,i)=>{
+  const d=document.createElement('div');
+  d.className='dot';
+  d.addEventListener('click',()=>go(i));
+  dotsBox.appendChild(d);
+});
+function go(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,idx)=>s.classList.toggle('active',idx===cur));
+  [...dotsBox.children].forEach((d,idx)=>d.classList.toggle('on',idx===cur));
+  $('counter').textContent=(cur+1)+' / '+slides.length;
+  $('prevBtn').style.visibility=cur===0?'hidden':'visible';
+  $('nextBtn').textContent=cur===slides.length-1?'Restart':'Next →';
+}
+function next(){ if(cur===slides.length-1){go(0);}else{go(cur+1);} }
+function prev(){ go(cur-1); }
+$('nextBtn').addEventListener('click',next);
+$('prevBtn').addEventListener('click',prev);
+$('startBtn').addEventListener('click',()=>{ const w=$('welcome'); w.classList.add('hide'); setTimeout(()=>{w.style.display='none';},400); });
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){ next(); e.preventDefault(); }
+  else if(e.key==='ArrowLeft'){ prev(); }
+  else if(e.key==='f'||e.key==='F'){ if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}else{document.exitFullscreen&&document.exitFullscreen();} }
+});
+
+go(0);
+</script>
+</body>
+</html>
