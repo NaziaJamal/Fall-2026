@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Note · The Measurement Ladder</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0c2340;--blue:#1c4f8f;--gold:#d39f10;--gold-dark:#8c7535;--sky:#edf2f9;--sky-2:#e1e8f2;--warm:#efe9d9;--ink:#1d2b44;--muted:#4f5f78;--line:#cfd9e6;
+  --tnote:#fff6dc;--serif:'Libre Baskerville',Georgia,serif;--sans:'Public Sans',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.mast{background:var(--navy);color:var(--sky);border-bottom:6px solid var(--gold)}
+header.mast .wrap{display:flex;gap:20px;align-items:center;padding:24px 20px}
+header.mast img{width:72px;height:72px;border-radius:6px;flex:none}
+.eyebrow{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{margin:0;font:700 30px/1.2 var(--serif);color:#f6f2e7}
+header.mast p.sub{margin:6px 0 0;color:#c1cddd}
+.bar{background:#143865;padding:8px 0}
+.bar .wrap{display:flex;gap:10px;justify-content:flex-end}
+.bar button{font:600 14px var(--sans);background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:7px 14px;cursor:pointer}
+main{padding:22px 0 50px}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:16px}
+h2{margin:0 0 10px;font:700 21px var(--serif);color:var(--navy);display:flex;gap:12px;align-items:center}
+h2 .n{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+h3{margin:16px 0 6px;font:700 13px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--blue)}
+p{margin:8px 0}
+.big{font:700 19px/1.4 var(--serif);color:var(--navy);border-left:6px solid var(--gold);padding:4px 0 4px 16px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px}
+td{border:1px solid var(--line);padding:8px;vertical-align:top}
+td.k{background:var(--sky);font-weight:600}
+.layer{border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:10px;padding:12px 16px;margin:12px 0;background:#fbfcfe}
+.layer.t{border-left-color:var(--gold);background:#fffdf6}
+.layer h4{margin:0 0 4px;font:700 18px var(--serif);color:var(--navy)}
+.layer .q{font-weight:700;color:var(--blue)}
+.layer ul{margin:6px 0;padding-left:20px}
+.ex{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.ex div{background:var(--sky);border-radius:8px;padding:8px 10px;font-size:14.5px}
+.ex b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-dark)}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+.rings{display:flex;justify-content:center;margin:10px 0}
+.err td:first-child{color:#a03a17}
+.err td:nth-child(2){color:#2f7a45}
+.tnote{background:var(--tnote);border:1px solid #ecd9a0;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px}
+.tnote>b:first-child{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:4px}
+.tnote ul{margin:4px 0;padding-left:20px}
+details{margin:6px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:600}
+.small{font-size:13.5px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);text-align:center;padding:18px}
+@media print{
+  .bar{display:none}
+  body{background:#fff;font-size:12.5px}
+  header.mast{background:#fff;color:#000;border-bottom:3px solid #000}
+  header.mast img{display:none} h1{color:#000} .eyebrow{color:#000} header.mast p.sub{color:#333}
+  section{border:1px solid #bbb;break-inside:auto}
+  .layer,.tnote{break-inside:avoid}
+  th{background:#ddd;color:#000}
+  h2 .n{background:#000;color:#fff}
+  details{display:block} details>*{display:block}
+}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <img src="data:image/jpeg;base64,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" alt="Approach International Student Center logo">
+  <div><p class="eyebrow">Strategic Communication · Week 8 · Study note</p>
+  <h1>The Measurement Ladder</h1>
+  <p class="sub">How to tell whether a message really worked</p></div>
+</div></header>
+<div class="bar"><div class="wrap"><button type="button" onclick="window.print()">Print / PDF</button></div></div>
+
+<main><div class="wrap">
+
+
+
+<section>
+  <h2><span class="n">1</span>The big idea</h2>
+  <p>A message can get enormous attention and still fail. In Stage 1, the "Give Hope" campaign got 2.1 million views, and fewer people gave blood. The numbers were real. They just measured the wrong thing.</p>
+  <p class="big">A good metric measures the Goal, not just the attention.</p>
+  <p>Before you choose any number, go back to the G in GAME and ask:</p>
+  <ol>
+    <li><b>What must change</b> for this message to succeed? (What people know, feel, or do?)</li>
+    <li><b>Which number would show that change</b>, and when could we measure it?</li>
+  </ol>
+  <p class="small">The "Give Hope" campaign and the City of Easton are fictional, created for practice.</p>
+</section>
+
+<section>
+  <h2><span class="n">2</span>The four levels</h2>
+  <p>Professional communicators use a ladder like this one. It is a simplified version of the model used by AMEC, the international association for measuring communication. Each level is harder to measure, and closer to the Goal.</p>
+
+  <div class="layer">
+    <h4>Level 1 · Outputs</h4>
+    <p><span class="q">Ask: What did we produce, and how many people did it reach?</span></p>
+    <div class="ex"><div><b>Examples</b>views · likes · shares · followers · news articles · impressions</div><div><b>Apple "Crush!"</b>More than a million YouTube views; huge news coverage</div><div><b>Easy to count?</b>Very. It doesn't tell you what people thought or did.</div></div>
+  </div>
+
+  <div class="layer">
+    <h4>Level 2 · Out-takes</h4>
+    <p><span class="q">Ask: What did people notice, understand, or remember?</span></p>
+    <div class="ex"><div><b>Examples</b>awareness · recall ("I remember the ad") · understanding of the message</div><div><b>Got Milk?</b>Reported awareness of up to about 90%</div><div><b>Easy to count?</b>Needs a survey.</div></div>
+  </div>
+
+  <div class="layer">
+    <h4>Level 3 · Outcomes</h4>
+    <p><span class="q">Ask: What did people think, feel, or do differently?</span></p>
+    <div class="ex"><div><b>Examples</b>attitude change · trust · sign-ups · donations · purchases · switching brands</div><div><b>Obama 2012</b>How much money each email version raised</div><div><b>Easy to count?</b>Sometimes (orders, sign-ups); sometimes it needs a before-and-after survey (attitudes).</div></div>
+  </div>
+
+  <div class="layer t">
+    <h4>Level 4 · Impact</h4>
+    <p><span class="q">Ask: What changed for the organization or for society?</span></p>
+    <div class="ex"><div><b>Examples</b>sales · market share · total donations · reputation over time · a policy change</div><div><b>Got Milk?</b>Did milk drinking go up over the years? (It kept falling.)</div><div><b>Easy to count?</b>Often, but the hardest to connect to one message.</div></div>
+  </div>
+
+  <h3>Vanity metrics</h3>
+  <p>A <b>vanity metric</b> is a number that looks impressive but doesn't show whether the Goal was met. Most vanity metrics are Level 1 outputs. Outputs are not useless: you can't change behavior if nobody sees the message. They are the bottom of the ladder, not the top.</p>
+  <p class="big">The best metrics are easy to count and prove the Goal was met, like online orders or money raised per email.</p>
+
+
+</section>
+
+<section>
+  <h2><span class="n">3</span>Choosing a metric: four steps</h2>
+  <table>
+    <tr><th style="width:8%">#</th><th style="width:32%">Step</th><th>Brightline Transit example (Week 7, fictional)</th></tr>
+    <tr><td>1</td><td class="k">State the Goal as a change</td><td>Late-night riders still get home safely after Route 9 ends.</td></tr>
+    <tr><td>2</td><td class="k">Choose a Level 3 or 4 metric that shows that change</td><td>Night Hop trips after 11 p.m., compared with the old Route 9 ridership</td></tr>
+    <tr><td>3</td><td class="k">Say how and when you will collect it</td><td>Weekly app data for three months, plus late-night complaints</td></tr>
+    <tr><td>4</td><td class="k">Name the vanity metric you will not use</td><td>App downloads (a download doesn't get anyone home)</td></tr>
+  </table>
+  <h3>The metric can change with the audience</h3>
+  <p>The core message stays the same, but different audiences measure success differently. For a bank closing rural branches, success for older customers might be the % who can still do their banking three months later. For investors, it might be cost savings and how many customers stay.</p>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Three lessons from real cases</h2>
+
+  <div class="layer">
+    <h4>Awareness is not behavior · Got Milk? (1993 onward)</h4>
+    <p>California's milk processors hired the agency Goodby, Silverstein &amp; Partners in 1993. "Got Milk?" became one of the most famous slogans in American advertising and ran for about 20 years. Reported awareness reached up to about 90%. But the campaign could not stop the long decline in milk drinking in the U.S., and it was replaced in 2014.</p>
+    <p><b>Lesson:</b> success at Level 2 does not guarantee success at Level 3. People can know a message well and still not change what they do.</p>
+  </div>
+
+  <div class="layer">
+    <h4>Test, don't guess · Obama 2012 emails</h4>
+    <p>Most of the $690 million the campaign raised online came from email. The team often tested many versions of an email (sometimes up to 18) on small groups, then sent the winner to everyone. In one test, the winning subject line, "I will be outspent," was estimated to raise about $2.5 million; the worst version of the same message would have raised less than $500,000. Staff admitted they were bad at predicting the winners.</p>
+    <p><b>Lesson:</b> measure the Goal itself (money raised), not a stand-in (emails opened), and test instead of trusting your instinct. This is called an <b>A/B test</b>.</p>
+  </div>
+
+  <div class="layer t">
+    <h4>Correlation is not causation · Got Milk? again</h4>
+    <p>One year after the launch, milk drinking in California rose about 2%. It is tempting to say the slogan caused it. But the campaign launched with a very large advertising budget, and other things can change sales too: prices, the season, competitors.</p>
+    <p><b>Lesson:</b> when a number goes up after a campaign, ask what else could explain it before you give the campaign the credit.</p>
+  </div>
+
+
+</section>
+
+<section>
+  <h2><span class="n">5</span>Language for talking about results</h2>
+  <h3>Describing data</h3>
+  <table>
+    <tr><th style="width:36%">Expression</th><th>Example</th></tr>
+    <tr><td class="k">rise / fall <b>by</b> (the size of the change)</td><td>Milk drinking in California rose by about 2%.</td></tr>
+    <tr><td class="k">rise / fall <b>to</b> (the new level)</td><td>Consumption rose to 755 million gallons.</td></tr>
+    <tr><td class="k">reach</td><td>Awareness reportedly reached about 90%.</td></tr>
+    <tr><td class="k">the bulk of / most of</td><td>The bulk of the money came from email.</td></tr>
+    <tr><td class="k">about five times as much as</td><td>The best subject line raised about five times as much as the worst.</td></tr>
+    <tr><td class="k">a slight / sharp increase in</td><td>There was a sharp increase in website visits.</td></tr>
+  </table>
+  <h3>Qualifying a claim (saying what the data does and doesn't show)</h3>
+  <ul>
+    <li>This suggests that…, but it doesn't prove…</li>
+    <li>We can't attribute the increase to the campaign alone.</li>
+    <li>Sales rose after the campaign, but not necessarily because of it.</li>
+    <li>Views tell us how many people saw it, not what they did.</li>
+  </ul>
+  <h3>Choosing, defending and challenging a metric</h3>
+  <ul>
+    <li>The real test is whether… · A stronger indicator would be… · We'll know this worked when…</li>
+    <li>We chose this metric because it measures our Goal directly.</li>
+    <li>But that doesn't prove… · Couldn't that number go up for other reasons? · That's easy to count, but does it measure your Goal?</li>
+  </ul>
+  <h3>Overclaim → careful claim</h3>
+  <table>
+    <tr><th>Overclaim</th><th>Careful claim</th></tr>
+    <tr><td>The ad got a million views, so it worked.</td><td>The ad reached a large audience; however, views alone don't show that it changed what people did.</td></tr>
+    <tr><td>Everyone knew the slogan, so people drank more milk.</td><td>Awareness was reportedly very high, but that doesn't prove people drank more milk.</td></tr>
+  </table>
+  <h3>Common mistakes</h3>
+  <table class="err">
+    <tr><th>Avoid</th><th>Say instead</th><th>Why</th></tr>
+    <tr><td>Sales increased of 2%.</td><td>Sales increased by 2%.</td><td>Use "by" for the size of a change. ("An increase <i>of</i> 2%" is fine with the noun.)</td></tr>
+    <tr><td>We can't attribute the increase for the campaign.</td><td>We can't attribute the increase to the campaign.</td><td>attribute X <b>to</b> Y</td></tr>
+    <tr><td>The campaign raised the awareness.</td><td>The campaign raised awareness.</td><td>"Awareness" in general takes no article.</td></tr>
+    <tr><td>The metrics shows…</td><td>The metric shows… / The metrics show…</td><td>Match the verb to singular or plural.</td></tr>
+    <tr><td>This proves that the ad worked.</td><td>This suggests that the ad worked.</td><td>"Prove" is too strong for most data.</td></tr>
+  </table>
+  <h3>Pronunciation</h3>
+  <p><b>MET</b>-ric · <b>OUT</b>-put · <b>OUT</b>-come · <b>IM</b>-pact (noun) · a-<b>WARE</b>-ness · a-<b>TRIB</b>-ute (verb) · cor-re-<b>LA</b>-tion · cau-<b>SA</b>-tion · <b>IN</b>-di-ca-tor</p>
+
+</section>
+
+<section>
+  <h2><span class="n">6</span>Check yourself</h2>
+  <p>Which level is each metric? Write 1 (output), 2 (out-take), 3 (outcome) or 4 (impact). All situations are invented for practice.</p>
+  <table>
+    <tr><th style="width:6%">#</th><th>Metric</th><th style="width:28%">Level</th></tr>
+    <tr><td>1</td><td>A gym's new ad got 500,000 views in a week.</td><td><details><summary>Answer</summary>1 · Output</details></td></tr>
+    <tr><td>2</td><td>A survey shows 40% of residents remember the city's recycling ad.</td><td><details><summary>Answer</summary>2 · Out-take</details></td></tr>
+    <tr><td>3</td><td>A charity's email led 1,200 people to donate.</td><td><details><summary>Answer</summary>3 · Outcome</details></td></tr>
+    <tr><td>4</td><td>A restaurant chain's market share grew over the year.</td><td><details><summary>Answer</summary>4 · Impact</details></td></tr>
+    <tr><td>5</td><td>After a safety campaign, more parents say they trust the school bus service.</td><td><details><summary>Answer</summary>3 · Outcome (attitude change)</details></td></tr>
+    <tr><td>6</td><td>A press release was published by 25 news websites.</td><td><details><summary>Answer</summary>1 · Output</details></td></tr>
+    <tr><td>7</td><td>Most survey respondents correctly explain the new parking rule.</td><td><details><summary>Answer</summary>2 · Out-take (understanding)</details></td></tr>
+    <tr><td>8</td><td>A hospital's flu-shot campaign: vaccinations rose 15% compared with last year.</td><td><details><summary>Answer</summary>3 · Outcome (but check what else changed)</details></td></tr>
+  </table>
+  <h3>Think further</h3>
+  <ol>
+    <li>Think of a message from your work or studies. What was its Goal? Name one output and one outcome you could measure.</li>
+    <li>Find one big number in the news this week. Which level of the ladder is it on? What would a careful claim about it sound like?</li>
+  </ol>
+
+</section>
+
+<section class="small">
+  <b>Sources for the real cases:</b> Agility PR (2017) on the AMEC Integrated Evaluation Framework; Government of Canada, Privy Council Office, on the Barcelona Principles; CBS News (2014), NPR (2014), HuffPost (2014) and Brand Innovators (2023) on "Got Milk?"; Bloomberg Businessweek (Nov. 2012, as reported by The Week, ABC News and the Daily Dot), Econsultancy and ePolitics on the Obama 2012 emails; Digital Trends (2024) on Apple's "Crush!" views. The "Give Hope" campaign, Brightline Transit and all "Check yourself" situations are invented for practice.
+</section>
+
+</div></main>
+<footer>Approach International Student Center · Strategic Communication · Week 8 study note</footer>
+</body>
+</html>

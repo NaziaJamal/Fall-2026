@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 8 · Did It Work? · Slides</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0c2340;--blue:#1c4f8f;--gold:#d39f10;--gold-dark:#8c7535;--sky:#edf2f9;--sky-2:#e1e8f2;--sky-3:#b9c8dc;--warm:#efe9d9;--ink:#1d2b44;--muted:#4f5f78;
+  --engage:#b0451a;--study:#1c4f8f;--activate:#2f7a45;--serif:'Libre Baskerville',Georgia,serif;--sans:'Public Sans',Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050d18;overflow:hidden;font-family:var(--sans)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:var(--sky);color:var(--ink);padding:80px 110px 90px;display:none;flex-direction:column}
+.slide.on{display:flex}
+.slide.dark{background:var(--navy);color:#f6f2e7}
+.eyebrow{font:700 24px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dark);margin:0 0 10px}
+.dark .eyebrow{color:var(--gold)}
+h1{font:700 96px/1.1 var(--serif);margin:0;color:#f6f2e7}
+h2{font:700 62px/1.15 var(--serif);margin:0 0 30px;color:var(--navy)}
+.dark h2{color:#f6f2e7}
+p,li{font-size:34px;line-height:1.45}
+ul,ol{margin:0;padding-left:44px}
+li{margin:10px 0}
+.lead{font-size:40px;line-height:1.4}
+.foot{position:absolute;left:110px;right:110px;bottom:34px;display:flex;justify-content:space-between;align-items:center;font-size:22px;color:var(--muted)}
+.dark .foot{color:#9fb0c8}
+.pull{font:700 54px/1.3 var(--serif);color:var(--navy);border-left:12px solid var(--gold);padding:10px 0 10px 34px;margin:10px 0 30px}
+.dark .pull{color:#f6f2e7}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.box{background:#fff;border-radius:18px;padding:28px 34px;border-top:10px solid var(--gold)}
+.box h3{font:700 36px var(--serif);color:var(--navy);margin:0 0 12px}
+.box p,.box li{font-size:29px}
+.dark .box{color:var(--ink)}
+.tag{display:inline-block;font:700 20px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#fff;padding:5px 16px;border-radius:30px;margin-right:10px}
+.tag.e{background:var(--engage)}.tag.s{background:var(--study)}.tag.a{background:var(--activate)}
+.btn{display:inline-block;font:700 30px var(--sans);background:var(--gold);color:var(--navy);text-decoration:none;padding:18px 34px;border-radius:14px;border:none;cursor:pointer}
+.small{font-size:24px;color:var(--muted)}
+.dark .small{color:#b9c6d8}
+.stimer{display:inline-flex;align-items:center;gap:20px;background:var(--navy);color:#fff;border-radius:16px;padding:12px 24px}
+.dark .stimer{background:#143865}
+.stimer .clock{font:700 64px var(--sans);color:var(--gold);min-width:190px;text-align:center}
+.stimer .clock.done{color:#ff8a6b}
+.stimer button{font:700 24px var(--sans);background:var(--gold);color:var(--navy);border:none;border-radius:10px;padding:10px 18px;cursor:pointer}
+.stimer span.l{font-size:22px;color:#c1cddd}
+.rev{cursor:pointer;position:relative}
+.rev .ans{visibility:hidden}
+.rev.shown .ans{visibility:visible}
+.rev::after{content:'click to reveal';position:absolute;right:16px;top:12px;font:600 17px var(--sans);color:var(--muted)}
+.rev.shown::after{content:''}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:20px}
+.choices div{background:#fff;border-radius:18px;padding:34px;font:700 42px var(--serif);color:var(--navy);border-left:12px solid var(--blue)}
+.choices div span{display:block;font:600 24px var(--sans);color:var(--muted);margin-top:6px}
+.flowgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.flowgrid a{display:block;background:#fff;border-radius:16px;padding:24px 26px;text-decoration:none;color:var(--ink);border-top:10px solid var(--study)}
+.flowgrid a.e{border-color:var(--engage)}.flowgrid a.a{border-color:var(--activate)}.flowgrid a.b{border-color:var(--gold);background:var(--warm)}
+.flowgrid b{display:block;font:700 22px var(--sans);color:var(--muted);letter-spacing:.06em}
+.flowgrid span{display:block;font:700 32px/1.25 var(--serif);color:var(--navy);margin-top:6px}
+.flowgrid small{display:block;font-size:21px;color:var(--muted);margin-top:8px}
+.layers{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.layers .rev{background:#fff;border-radius:14px;padding:18px 26px;min-height:120px}
+.layers b{font:700 30px var(--serif);color:var(--navy);display:block}
+.layers .ans{font-size:27px;line-height:1.35;display:block;margin-top:6px}
+.walls{display:grid;grid-template-columns:1fr 1.3fr 1fr;grid-template-rows:1fr 1fr;gap:22px;height:520px}
+.walls div{border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+.walls b{font:700 70px var(--serif)}
+.walls span{font-size:27px}
+.walls .w{background:var(--navy);color:#fff}
+.walls .mid{grid-row:1 / span 2;grid-column:2;background:#fff;color:var(--navy);border:4px dashed var(--sky-3);font-size:30px}
+.dial{width:100%;border-collapse:collapse;font-size:25px;background:#fff}
+.dial th{background:var(--navy);color:#fff;padding:12px;text-align:left;font-size:26px}
+.dial td{border:2px solid var(--sky-2);padding:12px;vertical-align:top}
+.dial td.k{background:var(--sky-2);font-weight:700;width:18%}
+.dial tr.rev td .ans{visibility:hidden}
+.dial tr.rev.shown td .ans{visibility:visible}
+.dial tr.rev::after{content:''}
+.swap{display:grid;grid-template-columns:1fr 70px 1fr;gap:14px 10px;align-items:center}
+.swap div{background:#fff;border-radius:12px;padding:16px 22px;font-size:30px}
+.swap .ar{background:none;text-align:center;font-size:40px;color:var(--gold-dark);padding:0}
+.swap .f{border-left:8px solid var(--navy)}
+.swap .i{border-left:8px solid var(--engage)}
+.matrix{display:grid;grid-template-columns:90px 1fr 1fr;grid-template-rows:1fr 1fr 70px;gap:16px;height:600px}
+.matrix .ax{display:flex;align-items:center;justify-content:center;font:700 24px var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.matrix .ax.v{writing-mode:vertical-rl;transform:rotate(180deg)}
+.matrix .q{background:#fff;border-radius:16px;padding:20px 26px}
+.matrix .q b{font:700 26px var(--sans);color:var(--blue);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.matrix .q .ans{font-size:28px;line-height:1.35}
+.matrix .ax.h{grid-column:2 / span 2;justify-content:space-around}
+.evrow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.evrow .rev{background:#fff;border-radius:16px;padding:22px 24px;min-height:330px;border-top:10px solid var(--blue)}
+.evrow b{font:700 30px var(--serif);color:var(--navy);display:block;margin-bottom:8px}
+.evrow .ans{font-size:26px;line-height:1.35}
+.cardgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cardgrid div{background:#fff;border-radius:14px;padding:20px;font:700 28px var(--serif);color:var(--navy);border-left:8px solid var(--blue)}
+.cardgrid div.h{border-color:var(--engage)}
+.slide aside.n{display:none}
+.walls .mid b{font-size:34px;display:inline}
+.logo{width:150px;height:150px;border-radius:12px}
+/* chrome */
+#notes{position:fixed;left:0;right:0;bottom:56px;background:rgba(12,35,64,.96);color:#e8eef7;font:16px/1.5 var(--sans);padding:14px 24px;max-height:34vh;overflow:auto;display:none;z-index:10;border-top:3px solid var(--gold)}
+#notes.on{display:block}
+#notes b{color:var(--gold)}
+#bar{position:fixed;left:0;right:0;bottom:0;height:56px;background:rgba(5,13,24,.92);display:flex;gap:10px;align-items:center;justify-content:center;z-index:11;opacity:.25;transition:opacity .2s}
+#bar:hover{opacity:1}
+#bar button{font:600 15px var(--sans);background:#1c3a63;color:#fff;border:none;border-radius:8px;padding:8px 14px;cursor:pointer}
+#count{color:#c1cddd;font:600 15px var(--sans);min-width:70px;text-align:center}
+.ladder .box{padding:14px 26px}
+.ladder .box h3{font-size:30px;margin:0 0 4px}
+.ladder .box p{font-size:26px;margin:0}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide dark">
+  <div style="display:flex;gap:50px;align-items:center;margin-top:120px">
+    <img class="logo" src="data:image/jpeg;base64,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" alt="Approach logo">
+    <div>
+      <p class="eyebrow">Strategic Communication · Week 8</p>
+      <h1>Did It Work?</h1>
+      <p class="lead" style="color:#c1cddd;margin-top:24px">Measuring what matters: from attention to real results</p>
+    </div>
+  </div>
+  <div class="foot"><span>Approach International Student Center</span><span class="pg"></span></div>
+  <aside class="n">Students sit in their Week 7 teams with their scenario cards. Open the Week 8 worksheet link.</aside>
+</section>
+
+<!-- 2 FLOW -->
+<section class="slide">
+  <p class="eyebrow">Today's flow</p>
+  <h2>Today you are a measurement team</h2>
+  <div class="flowgrid" style="grid-template-columns:repeat(5,1fr)">
+    <a class="e" href="#3"><b>9:00 · ENGAGE</b><span>1 · Great Numbers, Wrong Result</span></a>
+    <a href="#6"><b>9:20 · STUDY</b><span>2 · The Measurement Ladder</span></a>
+    <a href="#10"><b>9:45 · STUDY</b><span>3 · Got Milk?</span></a>
+    <a class="a" href="#14"><b>10:05 · ACTIVATE</b><span>4 · Pick the Metric</span></a>
+    <a class="b" href="#17"><b>10:40</b><span>Break</span></a>
+    <a href="#18"><b>11:10 · STUDY</b><span>5 · Obama 2012</span></a>
+    <a href="#22"><b>11:35 · STUDY</b><span>6 · Upgrade the Claim</span></a>
+    <a class="a" href="#24"><b>11:50 · ACTIVATE</b><span>7 · The Tournament</span></a>
+    <a href="#28"><b>12:35 · REFLECT</b><span>8 · Exit Ticket</span></a>
+  </div>
+  <div class="foot"><span>Click any stage to jump to it</span><span class="pg"></span></div>
+  <aside class="n">30 seconds. "Last week: who is really listening? This week: how do we know if it worked?"</aside>
+</section>
+
+<!-- 3 RECALL -->
+<section class="slide dark">
+  <p class="eyebrow">Stage 1 · Last week's question</p>
+  <h2>Apple's "Crush!" ad passed a million views. Did it work?</h2>
+  <p class="lead" style="color:#c1cddd">How would you know? What would you measure?</p>
+  <div class="pull" style="margin-top:50px">Big numbers are not always good news.</div>
+  <div class="foot"><span>Your Week 7 exit ticket, question 4</span><span class="pg"></span></div>
+  <aside class="n">3 minutes. Take two answers from the Week 7 exit ticket. Don't evaluate them yet; you'll come back to them in Stage 2.</aside>
+</section>
+
+<!-- 4 REPORT -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag e">Engage</span> Stage 1 · Your boss asks: "Did it work?"</p>
+  <h2 style="margin-bottom:20px">City of Easton · "Give Hope" blood-drive campaign · one month</h2>
+  <div class="four" style="grid-template-columns:repeat(5,1fr)">
+    <div class="box"><h3>2.1M</h3><p>video views</p></div>
+    <div class="box"><h3>48,000</h3><p>likes and shares</p></div>
+    <div class="box"><h3>37</h3><p>news stories</p></div>
+    <div class="box"><h3>2 days</h3><p>#GiveHopeEaston trending</p></div>
+    <div class="box"><h3>310,000</h3><p>website visits</p></div>
+  </div>
+  <p style="margin-top:34px"><b>Pairs:</b> Yes, it worked? No? Can't tell? Give one reason.</p>
+  <div class="foot"><span class="stimer" data-sec="180"><span class="l">Pairs</span><span class="clock">3:00</span><button type="button">Start</button></span><span>Fictional campaign, created for practice</span></div>
+  <aside class="n">3 minutes, then a hand vote: yes / no / can't tell. Ask one pair from each group for its reason. Don't comment yet.</aside>
+</section>
+
+<!-- 5 REVEAL -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag e">Engage</span> Stage 1 · The reveal</p>
+  <h2>The Goal was more blood donors.</h2>
+  <div class="three">
+    <div class="box rev" onclick="this.classList.add('shown')"><h3>The Goal</h3><p class="ans">20% more donors than the same month last year, especially first-time donors.</p></div>
+    <div class="box rev" onclick="this.classList.add('shown')" style="border-top-color:var(--engage)"><h3>Donor appointments</h3><p class="ans"><b>1,420</b>, down from 1,610 last year (about 12% fewer).</p></div>
+    <div class="box rev" onclick="this.classList.add('shown')" style="border-top-color:var(--engage)"><h3>First-time donors</h3><p class="ans"><b>180</b>, down from 240.</p></div>
+  </div>
+  <div class="pull" style="margin-top:40px;font-size:46px">Two million views. Fewer donors. What did the team miss?</div>
+  <div class="foot"><span>Fictional campaign · worksheet Stage 1, Step 2</span><span class="pg"></span></div>
+  <aside class="n">8 minutes. Click the three boxes, then pairs complete Step 2. Listen for: "They measured attention, not the Goal." Bonus audience point: many viewers may not live in Easton.</aside>
+</section>
+
+<!-- 6 SORT 1 -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag s">Study</span> Stage 2 · Sort 1</p>
+  <h2>Twelve things Apple could measure about "Crush!"</h2>
+  <div class="twocol">
+    <ol style="font-size:28px"><li>YouTube views</li><li>News articles</li><li>Shares of Tim Cook's post</li><li>Likes and dislikes</li><li>% who remember the ad a week later</li><li>% who understood the message</li></ol>
+    <ol start="7" style="font-size:28px"><li>How creatives feel about Apple, before vs. after</li><li>Visits to the iPad Pro page</li><li>iPad Pro orders in the first week</li><li>Creatives who switched to a competitor</li><li>Market share one year later</li><li>Reputation with creatives one year later</li></ol>
+  </div>
+  <p style="margin-top:16px"><b>Mark each one:</b> E = easy to count · P = proves the goal was met</p>
+  <div class="foot"><span class="stimer" data-sec="480"><span class="l">Pairs</span><span class="clock">8:00</span><button type="button">Start</button></span><span class="pg"></span></div>
+  <aside class="n">8 minutes. Some metrics are both E and P; let pairs argue. Don't name the levels yet.</aside>
+</section>
+
+<!-- 7 LADDER -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag s">Study</span> Stage 2 · Name it</p>
+  <h2 style="margin-bottom:20px">The measurement ladder</h2>
+  <div class="ladder" style="display:flex;flex-direction:column-reverse;gap:10px">
+    <div class="box rev" onclick="this.classList.add('shown')" style="border-top:none;border-left:12px solid #9aa6b8;margin-right:600px"><h3>1 · Outputs</h3><p class="ans">What we produced and how many people it reached</p></div>
+    <div class="box rev" onclick="this.classList.add('shown')" style="border-top:none;border-left:12px solid var(--blue);margin-left:150px;margin-right:450px"><h3>2 · Out-takes</h3><p class="ans">What people noticed, understood, or remembered</p></div>
+    <div class="box rev" onclick="this.classList.add('shown')" style="border-top:none;border-left:12px solid var(--activate);margin-left:300px;margin-right:300px"><h3>3 · Outcomes</h3><p class="ans">What people thought or did differently</p></div>
+    <div class="box rev" onclick="this.classList.add('shown')" style="border-top:none;border-left:12px solid var(--gold);margin-left:450px;margin-right:150px"><h3>4 · Impact</h3><p class="ans">The result for the organization: sales, donations, reputation</p></div>
+  </div>
+  <div class="foot"><span>Simplified from the AMEC Integrated Evaluation Framework, the PR measurement industry's model</span><span class="pg"></span></div>
+  <aside class="n">4 minutes. Click from the bottom up. Students copy the names into the worksheet boxes. Then pairs do Sort 2 (8 minutes): a level 1–4 for every metric.</aside>
+</section>
+
+<!-- 8 SORT 2 KEY -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag s">Study</span> Stage 2 · Check Sort 2</p>
+  <h2 style="margin-bottom:16px">Where does each metric belong?</h2>
+  <table class="dial">
+    <tr><th style="width:22%">Level</th><th>Apple metrics</th></tr>
+    <tr class="rev" onclick="this.classList.add('shown')"><td class="k">1 · Outputs</td><td><span class="ans">1 views · 2 news articles · 3 shares · 4 likes and dislikes</span></td></tr>
+    <tr class="rev" onclick="this.classList.add('shown')"><td class="k">2 · Out-takes</td><td><span class="ans">5 remember the ad · 6 understood the message</span></td></tr>
+    <tr class="rev" onclick="this.classList.add('shown')"><td class="k">3 · Outcomes</td><td><span class="ans">7 feelings about Apple · 8 visits to the iPad Pro page · 9 orders · 10 switched to a competitor</span></td></tr>
+    <tr class="rev" onclick="this.classList.add('shown')"><td class="k">4 · Impact</td><td><span class="ans">11 market share · 12 long-term reputation with creatives</span></td></tr>
+  </table>
+  <p style="margin-top:24px">Notice: #9 (orders) is <b>easy to count</b> and <b>proves something</b>. The best metrics are both.</p>
+  <div class="foot"><span>Accept other answers with a good reason</span><span class="pg"></span></div>
+  <aside class="n">Ask pairs before clicking each row. Accept #4 at level 2, #8 at level 2, #9 at level 4 with a reason.</aside>
+</section>
+
+<!-- 9 VANITY -->
+<section class="slide dark">
+  <p class="eyebrow">Stage 2 · Vanity metrics</p>
+  <h2>A vanity metric looks impressive but doesn't show whether the Goal was met.</h2>
+  <p class="lead" style="color:#c1cddd">Views · likes · shares · followers · impressions</p>
+  <div class="pull" style="margin-top:50px">Measure outcomes, not only outputs.</div>
+  <p class="small">The main idea of the Barcelona Principles, the PR measurement industry's global standard (AMEC, first agreed in 2010)</p>
+  <div class="foot"><span>Outputs aren't useless. They're the bottom of the ladder, not the top.</span><span class="pg"></span></div>
+  <aside class="n">5 minutes. Pairs write a definition and name two vanity metrics from the list. Then read the principle.</aside>
+</section>
+
+<!-- 10 GOT MILK CASE -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag s">Study</span> Stage 3 · Got Milk?</p>
+  <h2>1993: California's milk producers hired an ad agency to make people interested in milk again.</h2>
+  <div class="three">
+    <div class="box"><h3>The slogan</h3><p>"Got Milk?", created by Goodby, Silverstein &amp; Partners</p></div>
+    <div class="box"><h3>The first ad</h3><p>A man with a mouth full of peanut butter can't answer a radio quiz question, because he has no milk.</p></div>
+    <div class="box"><h3>The run</h3><p>About 20 years, nationwide, with around 300 celebrities in milk mustaches</p></div>
+  </div>
+  <div class="foot"><span>Source: CBS News, 2014</span><span class="pg"></span></div>
+  <aside class="n">3 minutes. Optional: play the 1993 "Aaron Burr" ad if you previewed it on YouTube. Many students will know the milk mustache.</aside>
+</section>
+
+<!-- 11 PREDICT -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag s">Study</span> Stage 3 · Predict</p>
+  <h2>Was "Got Milk?" a success?</h2>
+  <div class="three" style="margin-top:20px">
+    <div class="box"><h3>Big success</h3></div>
+    <div class="box" style="border-top-color:var(--engage)"><h3>Failure</h3></div>
+    <div class="box" style="border-top-color:var(--blue)"><h3>It depends on the goal</h3></div>
+  </div>
+  <p style="margin-top:34px">Teams: vote, then give one reason.</p>
+  <div class="foot"><span class="stimer" data-sec="180"><span class="l">Teams</span><span class="clock">3:00</span><button type="button">Start</button></span><span class="pg"></span></div>
+  <aside class="n">3 minutes. Ask one team for each option to explain.</aside>
+</section>
+
+<!-- 12 REVEAL -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag s">Study</span> Stage 3 · The reveal</p>
+  <h2>Everyone knew it. Did anyone drink more?</h2>
+  <div class="twocol">
+    <div class="box rev" onclick="this.classList.add('shown')"><h3>What it achieved</h3><p class="ans">Reported awareness of up to about <b>90%</b>. One of the most famous slogans in American advertising.</p></div>
+    <div class="box rev" onclick="this.classList.add('shown')" style="border-top-color:var(--engage)"><h3>What happened to milk</h3><p class="ans">It could not stop the <b>long decline</b> in U.S. milk drinking. In 2014 it was replaced by a new campaign, "Milk Life."</p></div>
+  </div>
+  <div class="pull" style="margin-top:40px;font-size:44px">A success at Level 2. A struggle at Level 3.</div>
+  <div class="foot"><span>Sources: Brand Innovators, 2023; CBS News, 2014; NPR, 2014</span><span class="pg"></span></div>
+  <aside class="n">5 minutes. Click each box. Say "reported" for the 90%, because the original survey isn't public. Then teams complete Step 2 on the worksheet.</aside>
+</section>
+
+<!-- 13 CAREFUL -->
+<section class="slide dark">
+  <p class="eyebrow">Stage 3 · Careful thinking</p>
+  <h2>One year after the launch, milk drinking in California rose about 2%.</h2>
+  <p class="lead" style="color:#c1cddd">Did the slogan cause that? What else could explain it?</p>
+  <p class="small" style="margin-top:20px">Hint: the campaign launched with a very large advertising budget.</p>
+  <div class="pull" style="margin-top:40px">Your verdict: "Got Milk? was a success at… but…"</div>
+  <div class="foot"><span class="stimer" data-sec="420"><span class="l">Teams</span><span class="clock">7:00</span><button type="button">Start</button></span><span>Source: HuffPost, 2014</span></div>
+  <aside class="n">9 minutes. The writer who reported the 2% points out that the huge launch spending may have been a key cause, not only the slogan. Take two verdict sentences aloud. Best answers link to the G: if the goal was fame, a triumph; if it was milk sales, not.</aside>
+</section>
+
+<!-- 14 MODEL -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag a">Activate</span> Stage 4 · Model: Brightline Transit (Week 7)</p>
+  <h2 style="margin-bottom:20px">Pick the one number that proves it worked</h2>
+  <div class="twocol">
+    <div class="box"><h3>Goal and metric</h3><ul><li><b>G:</b> late-night riders still get home safely</li><li><b>Metric (Level 3):</b> Night Hop trips after 11 p.m. vs. old Route 9 ridership, plus late-night complaints</li><li><b>How:</b> weekly app data for three months</li></ul></div>
+    <div class="box" style="border-top-color:var(--engage)"><h3>Vanity metric we refuse</h3><ul><li>App downloads</li><li>News stories about the change</li></ul><p class="small">Downloads don't prove anyone got home.</p></div>
+  </div>
+  <div class="foot"><span>Brightline Transit is fictional</span><span class="pg"></span></div>
+  <aside class="n">4 minutes. Think aloud. Model an attack and answer: "Couldn't trips go up just because the shuttle is new?" "Fair point. That's why we'll track three months, not one week."</aside>
+</section>
+
+<!-- 15 BUILD -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag a">Activate</span> Stage 4 · Pick the Metric</p>
+  <h2>Your Week 7 scenario. One number that proves success.</h2>
+  <div class="four">
+    <div class="box"><h3>G</h3><p>What must change?</p></div>
+    <div class="box"><h3>Metric</h3><p>Level 3 or 4 only</p></div>
+    <div class="box"><h3>How</h3><p>Data source and time frame</p></div>
+    <div class="box" style="border-top-color:var(--engage)"><h3>Refuse</h3><p>One vanity metric, and why</p></div>
+  </div>
+  <div class="foot"><span class="stimer" data-sec="600"><span class="l">Build</span><span class="clock">10:00</span><button type="button">Start</button></span><span class="pg"></span></div>
+  <aside class="n">10 minutes. Walk around. If a team's metric is a Level 1 number, ask: "Which level is that on?"</aside>
+</section>
+
+<!-- 16 RED TEAM -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag a">Activate</span> Stage 4 · Red Team</p>
+  <h2 style="margin-bottom:18px">1 vs. 5 · 2 vs. 6 · 3 vs. 7 · 4 vs. 8 + 9</h2>
+  <div class="twocol">
+    <div class="box"><h3>Format</h3><ol><li>Team A defends its metric: 60 seconds</li><li>Team B attacks: "But that doesn't prove…"</li><li>Team A answers: 30 seconds</li><li>Switch</li><li>Improve your metric</li></ol></div>
+    <div class="box"><h3>Language</h3><ul><li>We chose this metric because it measures our Goal directly.</li><li>Couldn't that number go up for other reasons?</li><li>That's easy to count, but does it measure your Goal?</li><li>That's a fair point. To address it, we would…</li></ul></div>
+  </div>
+  <div class="foot"><span class="stimer" data-sec="840"><span class="l">Red Team</span><span class="clock">14:00</span><button type="button">Start</button></span><span class="pg"></span></div>
+  <aside class="n">14 minutes, including time to improve the metric. Team 9 joins 8 for a three-way rotation. Then a 7-minute debrief: "What was the best attack you received, and how did you change your metric?"</aside>
+</section>
+
+<!-- 17 BREAK -->
+<section class="slide dark">
+  <p class="eyebrow">Break · 10:40–11:10</p>
+  <h2>30-minute break</h2>
+  <div style="margin:30px 0"><span class="stimer" data-sec="1800"><span class="l">Back at 11:10</span><span class="clock">30:00</span><button type="button">Start</button></span></div>
+  <p class="lead" style="color:#c1cddd">After the break: one word in an email subject line. Millions of dollars.</p>
+  <div class="foot"><span></span><span class="pg"></span></div>
+  <aside class="n">Start the timer as students leave.</aside>
+</section>
+
+<!-- 18 OBAMA CASE -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag s">Study</span> Stage 5 · Obama 2012</p>
+  <h2>A re-election campaign sent fundraising emails almost every day to millions of supporters.</h2>
+  <div class="twocol">
+    <div class="box"><h3>The Goal</h3><p>Donations</p></div>
+    <div class="box"><h3>The advantage</h3><p>The team could measure exactly how much money each email raised.</p></div>
+  </div>
+  <div class="pull" style="margin-top:40px;font-size:44px">Most of the $690 million raised online came from email.</div>
+  <div class="foot"><span>Source: Bloomberg Businessweek, Nov. 2012 (via ABC News and The Week)</span><span class="pg"></span></div>
+  <aside class="n">3 minutes. Keep it neutral: this case is about how to measure, not about politics.</aside>
+</section>
+
+<!-- 19 PREDICT -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag s">Study</span> Stage 5 · The prediction game</p>
+  <h2 style="margin-bottom:16px">Decide as a team</h2>
+  <ol style="font-size:30px">
+    <li>Which real subject line was "probably the best one"?<br><span class="small">"Join me for dinner?" · "It's officially over" · "Wow" · "Hey"</span></li>
+    <li>On June 26, 2012, "I will be outspent" was the winner. About how much did it raise?<br><span class="small">$250,000 · $900,000 · $2.5 million · $10 million</span></li>
+    <li>In their tests, how much did the worst subject line raise, compared with the best?</li>
+    <li>Were the staff good at predicting the winners?</li>
+  </ol>
+  <div class="foot"><span class="stimer" data-sec="300"><span class="l">Teams</span><span class="clock">5:00</span><button type="button">Start</button></span><span class="pg"></span></div>
+  <aside class="n">5–7 minutes. Teams write answers on the worksheet. Optional: one point per correct prediction.</aside>
+</section>
+
+<!-- 20 REVEAL -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag s">Study</span> Stage 5 · The reveal</p>
+  <h2 style="margin-bottom:20px">Test, don't guess</h2>
+  <div class="evrow">
+    <div class="rev" onclick="this.classList.add('shown')"><b>1</b><span class="ans">"Hey." The email director called it probably the best subject line they had.</span></div>
+    <div class="rev" onclick="this.classList.add('shown')"><b>2</b><span class="ans">About $2.5 million: an estimated $2,540,866 from one email.</span></div>
+    <div class="rev" onclick="this.classList.add('shown')"><b>3</b><span class="ans">Less than $500,000. Same message, different subject line: about five times less.</span></div>
+    <div class="rev" onclick="this.classList.add('shown')"><b>4</b><span class="ans">No. The analytics director said they were so bad at predicting that they had to keep testing.</span></div>
+  </div>
+  <div class="foot"><span>Sources: Businessweek via The Week, Daily Dot, Econsultancy, ePolitics (2012–2013)</span><span class="pg"></span></div>
+  <aside class="n">6 minutes. Click one at a time, asking teams first. The team often tested up to 18 versions of an email before sending the winner to everyone.</aside>
+</section>
+
+<!-- 21 NAME -->
+<section class="slide dark">
+  <p class="eyebrow">Stage 5 · Name it</p>
+  <h2>A/B test: send two or more versions to small, similar groups. Measure. Send the winner to everyone.</h2>
+  <div class="twocol" style="margin-top:20px">
+    <div class="box"><h3>They didn't measure</h3><p>How many people opened the email (Level 1–2)</p></div>
+    <div class="box" style="border-top-color:var(--activate)"><h3>They measured</h3><p>How much money each version raised: the Goal itself (Level 4)</p></div>
+  </div>
+  <p class="lead" style="margin-top:30px;color:#c1cddd">Your team's lesson in one sentence?</p>
+  <div class="foot"><span>Worksheet Stage 5: After the reveal</span><span class="pg"></span></div>
+  <aside class="n">9 minutes. Teams complete the After-the-reveal table, then share one-sentence lessons. Audience link: "Hey" worked for supporters used to casual emails; would it work for a bank or a hospital?</aside>
+</section>
+
+<!-- 22 OVERCLAIM -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag s">Study</span> Stage 6 · Upgrade the Claim</p>
+  <h2>Which claim is stronger, and why?</h2>
+  <div class="box" style="border-top-color:var(--engage)"><h3>Overclaim</h3><p style="font-size:36px">"The ad got a million views, so it worked."</p></div>
+  <div class="box" style="margin-top:24px;border-top-color:var(--activate)"><h3>Careful claim</h3><p style="font-size:36px">"The ad reached a large audience; <b>however</b>, views <b>alone</b> don't show that it changed what people did."</p></div>
+  <div class="foot"><span>What does the careful claim do that the overclaim doesn't?</span><span class="pg"></span></div>
+  <aside class="n">3 minutes. Listen for: it says what the number shows and what it doesn't; it uses "however" and "alone"; it's harder to attack.</aside>
+</section>
+
+<!-- 23 LANGUAGE -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag s">Study</span> Stage 6 · Rewrite six overclaims</p>
+  <h2 style="margin-bottom:20px">Language for careful claims</h2>
+  <div class="three">
+    <div class="box"><h3>Describing data</h3><ul><li>rose / fell <b>by</b> 2%</li><li>rose <b>to</b> 755 million</li><li>the bulk of</li><li>about five times as much as</li></ul></div>
+    <div class="box"><h3>Qualifying</h3><ul><li>This suggests…, but it doesn't prove…</li><li>We can't attribute X <b>to</b> Y.</li><li>…, but not necessarily because of it.</li></ul></div>
+    <div class="box"><h3>A better measure</h3><ul><li>A stronger indicator would be…</li><li>To be sure, we'd need to measure…</li><li>The real test is whether…</li></ul></div>
+  </div>
+  <div class="foot"><span class="stimer" data-sec="480"><span class="l">Pairs</span><span class="clock">8:00</span><button type="button">Start</button></span><span class="pg"></span></div>
+  <aside class="n">8 minutes, then two pairs read one claim each. Point out "rose by" (the size of the change) vs. "rose to" (the new level), and "attribute to."</aside>
+</section>
+
+<!-- 24 TOURNAMENT SETUP -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag a">Activate</span> Stage 7 · The Tournament</p>
+  <h2 style="margin-bottom:20px">Same message, different audience, and a metric for each</h2>
+  <div class="twocol">
+    <div class="box"><h3>One match (about 10 minutes)</h3><ol><li>The other team draws your audience card and becomes that audience.</li><li>Prepare: 1 minute.</li><li>Deliver: 45 seconds, ending with "We'll know this worked when…"</li><li>One tough question. Answer it.</li><li>The other team scores you. Switch.</li></ol></div>
+    <div class="box"><h3>Score: 0 · 1 · 2</h3><ul><li><b>Audience fit:</b> register; their concern first</li><li><b>Metric fit:</b> matches the Goal for this audience (Level 3–4)</li><li><b>Under pressure:</b> a direct answer</li></ul><p class="small">A new spokesperson every round.</p></div>
+  </div>
+  <div class="foot"><span>Three rounds, then the final</span><span class="pg"></span></div>
+  <aside class="n">4 minutes to set up. Each table gets a deck of Week 7 audience cards and judge slips. Teams use their own Week 7 scenario and core message.</aside>
+</section>
+
+<!-- 25 ROUND TIMER -->
+<section class="slide dark">
+  <p class="eyebrow">Stage 7 · Rounds</p>
+  <h2>Round <span id="roundNo">1</span> of 3</h2>
+  <div style="display:flex;gap:30px;align-items:center;margin:20px 0 34px">
+    <span class="stimer" data-sec="600"><span class="l">Round</span><span class="clock">10:00</span><button type="button">Start</button></span>
+    <button type="button" class="btn" id="nextRound">Next round</button>
+  </div>
+  <p class="lead" id="roundTip">Round 1. Find out what this audience cares about. End with: "We'll know this worked when…"</p>
+  <div class="foot"><span>Switch teams at about 5 minutes</span><span class="pg"></span></div>
+  <aside class="n">30 minutes in total. Press "Next round" to change the round number and tip; it also resets the timer. The three-way table runs about 2 minutes longer.</aside>
+</section>
+
+<!-- 26 PAIRINGS -->
+<section class="slide">
+  <p class="eyebrow"><span class="tag a">Activate</span> Stage 7 · Pairings</p>
+  <h2 style="margin-bottom:16px">A new opponent every round</h2>
+  <table class="dial">
+    <tr><th>Round</th><th>Table A</th><th>Table B</th><th>Table C</th><th>Table D (three-way)</th></tr>
+    <tr><td class="k">1</td><td>1 vs. 2</td><td>3 vs. 4</td><td>5 vs. 6</td><td>7 → 8 → 9 → 7</td></tr>
+    <tr><td class="k">2</td><td>1 vs. 4</td><td>2 vs. 3</td><td>5 vs. 8</td><td>6 → 7 → 9 → 6</td></tr>
+    <tr><td class="k">3</td><td>1 vs. 6</td><td>2 vs. 5</td><td>3 vs. 8</td><td>4 → 7 → 9 → 4</td></tr>
+  </table>
+  <p style="margin-top:24px">Three-way tables: each team performs once and judges once.</p>
+  <div class="foot"><span>Write your score after every round</span><span class="pg"></span></div>
+  <aside class="n">Leave this up between rounds so teams can find their next table.</aside>
+</section>
+
+<!-- 27 FINAL -->
+<section class="slide dark">
+  <p class="eyebrow">Stage 7 · The final</p>
+  <h2>The top two teams. One audience. The class decides.</h2>
+  <p class="lead" style="color:#c1cddd">Audience fit · Metric fit · Under pressure</p>
+  <div style="margin-top:40px"><span class="stimer" data-sec="480"><span class="l">Final</span><span class="clock">8:00</span><button type="button">Start</button></span></div>
+  <div class="foot"><span>Debrief: which audience made it hardest to choose a metric?</span><span class="pg"></span></div>
+  <aside class="n">8 minutes. Add up the scores on the board. Choose an audience card for both finalists. The class votes; a tie is decided by the vote. Then a 3-minute debrief.</aside>
+</section>
+
+<!-- 28 EXIT -->
+<section class="slide">
+  <p class="eyebrow">Stage 8 · Exit ticket</p>
+  <h2>On your own · 8 minutes</h2>
+  <ol>
+    <li>Give one <b>output</b> and one <b>outcome</b> from your own work, studies, or life.</li>
+    <li>Write one claim you would now say more carefully: the old version and the new version.</li>
+    <li>Think of an ad you saw this week. What metric would prove that it really worked?</li>
+  </ol>
+  <div class="foot"><span class="stimer" data-sec="480"><span class="l">Individual</span><span class="clock">8:00</span><button type="button">Start</button></span><span class="pg"></span></div>
+  <aside class="n">8 minutes, then two or three students read their answer to question 2.</aside>
+</section>
+
+<!-- 29 PREVIEW -->
+<section class="slide dark">
+  <p class="eyebrow">Next week · Week 9</p>
+  <h2>PR &amp; Buzzwords</h2>
+  <p class="lead" style="color:#c1cddd">Loaded language, framing, spin. We launch Assignment 4.</p>
+  <div class="pull" style="margin-top:40px;font-size:44px">This week: notice one big number in the news. Ask: which level of the ladder is it?</div>
+  <div class="foot"><span>No writing needed. Just be ready to talk about it.</span><span class="pg"></span></div>
+  <aside class="n">2 minutes. No homework, only noticing.</aside>
+</section>
+
+<!-- 30 SOURCES -->
+<section class="slide">
+  <p class="eyebrow">Sources</p>
+  <h2 style="font-size:46px">Where today's facts come from</h2>
+  <ul style="font-size:22px;line-height:1.45">
+    <li style="font-size:22px">Agility PR, "The AMEC framework and standardizing PR measurement," April 2017</li>
+    <li style="font-size:22px">Government of Canada, Privy Council Office, "Developing your communications strategy with evaluation in mind" (Barcelona Principles)</li>
+    <li style="font-size:22px">CBS News, "'Got Milk' ad campaign ends after 20 years," 2014 · NPR and Quartz, 2014</li>
+    <li style="font-size:22px">Brand Innovators, "Why the awareness of 'Got Milk' wasn't enough to drive consumption," 2023</li>
+    <li style="font-size:22px">HuffPost, "Got Milk? Got Fired: 5 Valuable Lessons," 2014</li>
+    <li style="font-size:22px">Bloomberg Businessweek, "The Science Behind Those Obama Campaign E-Mails," Nov. 29, 2012, as reported by The Week, ABC News and the Daily Dot</li>
+    <li style="font-size:22px">Econsultancy, "Seven lessons Obama's digital team learned from A/B testing emails" · ePolitics, 2012</li>
+    <li style="font-size:22px">Apple "Crush!" sources: see Week 7</li>
+    <li style="font-size:22px">The City of Easton blood drive and Brightline Transit are fictional, created for practice.</li>
+  </ul>
+  <div class="foot"><span>Links were checked in November 2026</span><span class="pg"></span></div>
+  <aside class="n">Reference only.</aside>
+</section>
+
+</div></div>
+
+<div id="notes"><b>Speaker notes · </b><span id="notetext"></span></div>
+<div id="bar"><span id="count">1 / 30</span><button type="button" id="bPrev">◀ Prev</button><button type="button" id="bNext">Next ▶</button><button type="button" id="bNotes">Notes (N)</button><button type="button" id="bFull">Fullscreen (F)</button></div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage'), slides=[].slice.call(document.querySelectorAll('.slide')), cur=0;
+  function fit(){ var s=Math.min(window.innerWidth/1920, window.innerHeight/1080); stage.style.transform='scale('+s+')'; }
+  window.addEventListener('resize',fit); fit();
+  slides.forEach(function(sl,k){ var pg=sl.querySelector('.pg'); if(pg) pg.textContent=k+1; });
+  var notesOn=false;
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,k){ s.classList.toggle('on',k===cur); });
+    document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+    var n=slides[cur].querySelector('aside.n'); document.getElementById('notetext').textContent=n?n.textContent:'';
+    try{ history.replaceState(null,'','#'+(cur+1)); }catch(e){}
+  }
+  function fromHash(){ var h=parseInt((location.hash||'').slice(1),10); show(isNaN(h)?0:h-1); }
+  fromHash(); window.addEventListener('hashchange',fromHash);
+  document.querySelectorAll('.flowgrid a').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); show(parseInt(a.getAttribute('href').slice(1),10)-1); }); });
+  function toggleNotes(){ notesOn=!notesOn; document.getElementById('notes').classList.toggle('on',notesOn); }
+  function full(){ if(!document.fullscreenElement){ document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); } else { document.exitFullscreen&&document.exitFullscreen(); } }
+  function typing(e){ var t=e.target; return t && (t.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(t.tagName)); }
+  document.addEventListener('keydown',function(e){
+    if(typing(e)) return;
+    if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1){ e.preventDefault(); show(cur+1); }
+    else if(['ArrowLeft','PageUp'].indexOf(e.key)>-1){ e.preventDefault(); show(cur-1); }
+    else if(e.key==='n'||e.key==='N') toggleNotes();
+    else if(e.key==='f'||e.key==='F') full();
+    else if(e.key==='Home') show(0); else if(e.key==='End') show(slides.length-1);
+  });
+  document.getElementById('bPrev').onclick=function(){ show(cur-1); };
+  document.getElementById('bNext').onclick=function(){ show(cur+1); };
+  document.getElementById('bNotes').onclick=toggleNotes;
+  document.getElementById('bFull').onclick=full;
+
+  document.querySelectorAll('.stimer').forEach(function(t){
+    var total=+t.getAttribute('data-sec'), left=total, iv=null, clk=t.querySelector('.clock'), btn=t.querySelector('button');
+    function draw(){ var s=Math.max(0,Math.ceil(left)); clk.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); clk.classList.toggle('done',s===0); }
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(iv){ clearInterval(iv); iv=null; btn.textContent='Resume'; return; }
+      if(left<=0) left=total;
+      var end=Date.now()+left*1000; btn.textContent='Pause';
+      iv=setInterval(function(){ left=(end-Date.now())/1000; draw(); if(left<=0){ clearInterval(iv); iv=null; btn.textContent='Restart'; } },250);
+    });
+    t.resetTimer=function(){ clearInterval(iv); iv=null; left=total; btn.textContent='Start'; draw(); };
+    draw();
+  });
+
+  var tips=['Round 1. Find out what this audience cares about. End with: \u201cWe\u2019ll know this worked when\u2026\u201d',
+            'Round 2. New opponent, new spokesperson. Use your Round 1 feedback.',
+            'Round 3. Make your metric specific: a number, a source, a time frame.'];
+  var r=0;
+  document.getElementById('nextRound').addEventListener('click',function(){
+    r=(r+1)%3; document.getElementById('roundNo').textContent=r+1; document.getElementById('roundTip').textContent=tips[r];
+    var t=this.parentNode.querySelector('.stimer'); if(t&&t.resetTimer) t.resetTimer();
+  });
+})();
+</script>
+</body>
+</html>
