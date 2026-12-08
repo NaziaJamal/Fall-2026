@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 9 Worksheet · Words That Work</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0c2340;--blue:#1c4f8f;--gold:#d39f10;--gold-dark:#8c7535;--sky:#edf2f9;--sky-2:#e1e8f2;--warm:#efe9d9;--ink:#1d2b44;--muted:#4f5f78;--line:#cfd9e6;
+  --engage:#b0451a;--study:#1c4f8f;--activate:#2f7a45;--serif:'Libre Baskerville',Georgia,serif;--sans:'Public Sans',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header.mast{background:var(--navy);color:var(--sky);border-bottom:6px solid var(--gold)}
+header.mast .wrap{display:flex;gap:20px;align-items:center;padding:22px 18px}
+header.mast img{width:76px;height:76px;border-radius:6px;flex:none}
+.eyebrow{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{margin:0;font:700 29px/1.2 var(--serif);color:#f6f2e7}
+header.mast p.sub{margin:6px 0 0;color:#c1cddd}
+.bar{background:#143865;padding:8px 0;position:sticky;top:0;z-index:5}
+.bar .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar .who{display:flex;gap:8px;align-items:center;color:#fff;font-size:14px;flex:1;min-width:240px}
+.bar .who input{flex:1;padding:6px 8px;border-radius:6px;border:none;font:14px var(--sans)}
+.bar button{font:600 14px var(--sans);background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:7px 14px;cursor:pointer}
+.bar button.ghost{background:transparent;color:#fff;border:1px solid #6d86a8}
+#saved{color:#9fd3a9;font-size:13px;min-width:60px}
+main{padding:20px 0 60px}
+.intro{background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:12px;padding:16px 20px;margin-bottom:16px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.flow a{display:block;text-decoration:none;color:var(--ink);background:var(--sky);border-radius:8px;padding:8px 10px;font-size:13.5px;border-left:5px solid var(--study)}
+.flow a b{display:block;font-size:12px;color:var(--muted)}
+.flow a.e{border-color:var(--engage)}.flow a.a{border-color:var(--activate)}.flow a.br{border-color:var(--gold);background:var(--warm)}
+section.box{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:18px;overflow:hidden}
+section.box>header{display:flex;gap:14px;align-items:center;padding:14px 20px;background:var(--sky-2);border-bottom:1px solid var(--line)}
+.bn{width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font:700 18px var(--serif);flex:none}
+h2{margin:0;font:700 20px/1.25 var(--serif);color:var(--navy)}
+.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;padding:2px 8px;border-radius:20px}
+.tag.engage{background:var(--engage)}.tag.study{background:var(--study)}.tag.activate{background:var(--activate)}
+.inner{padding:16px 20px}
+.todo{background:var(--warm);border-radius:10px;padding:12px 16px;margin-bottom:14px}
+.todo ol,.todo ul{margin:6px 0 0;padding-left:22px}
+.sub{font:700 15px var(--sans);color:var(--blue);margin:16px 0 6px;text-transform:uppercase;letter-spacing:.05em;font-size:13px}
+textarea,input[type=text]{width:100%;font:15px/1.45 var(--sans);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fbfcfe}
+textarea{min-height:64px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.scroll{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;margin:6px 0}
+.tbl th{background:var(--navy);color:#fff;text-align:left;font-size:13.5px;padding:8px}
+.tbl td{border:1px solid var(--line);padding:6px;vertical-align:top}
+.tbl td.q{background:var(--sky);font-weight:600;font-size:14.5px;width:30%}
+.tbl textarea{min-height:52px;border:none;background:transparent;padding:4px}
+.choice{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.choice label{display:flex;gap:6px;align-items:center;background:var(--sky);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14.5px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;background:#fbfcfe}
+.card h3{margin:0 0 6px;font:700 16px var(--serif);color:var(--navy)}
+.card .lab{font:700 12px var(--sans);letter-spacing:.1em;color:var(--gold-dark);text-transform:uppercase}
+.card p{margin:6px 0}
+.fict{font-size:12.5px;color:var(--muted);font-style:italic}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;margin:8px 0}
+.terms div{background:var(--sky);border-radius:8px;padding:8px 12px;font-size:14.5px}
+.terms b{color:var(--navy)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 .cell{border:1px solid var(--line);border-radius:10px;padding:8px}
+.grid2 .cell b{display:block;font-size:13px;color:var(--blue);margin-bottom:4px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.note{font-size:13.5px;color:var(--muted)}
+.check label{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+/* language drawer */
+#langBtn{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--navy);color:var(--gold);border:2px solid var(--gold);border-radius:30px;padding:10px 18px;font:700 15px var(--sans);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(430px,92vw);background:#fff;box-shadow:-6px 0 22px rgba(0,0,0,.2);transform:translateX(105%);transition:transform .25s;z-index:30;overflow-y:auto;padding:18px 20px 40px}
+#drawer.on{transform:none}
+#drawer h2{display:flex;justify-content:space-between;align-items:center}
+#drawer h3{font:700 14px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:16px 0 4px}
+#drawer ul{margin:4px 0;padding-left:18px}
+#drawer li{margin:3px 0;font-size:15px}
+#drawer button.x{background:none;border:none;font-size:26px;cursor:pointer;color:var(--navy)}
+footer{font-size:13px;color:var(--muted);text-align:center;padding:20px}
+@media print{
+  .bar,#langBtn,#drawer,.flow{display:none!important}
+  body{background:#fff;font-size:12.5px}
+  header.mast{background:#fff;color:#000;border-bottom:3px solid #000}
+  header.mast img{display:none}
+  h1{color:#000}.eyebrow{color:#000}header.mast p.sub{color:#333}
+  section.box{break-inside:avoid-page;border:1px solid #999}
+  section.box>header{background:#eee}
+  .bn{background:#000;color:#fff}
+  .tag{color:#000;border:1px solid #000;background:none!important}
+  .tbl th{background:#ddd;color:#000}
+  textarea,input[type=text]{border:1px solid #aaa;background:#fff;min-height:48px}
+  .todo,.terms div,.card,.tbl td.q{background:#fff}
+}
+.bingo{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.bingo button{min-height:74px;border:2px solid var(--line);border-radius:8px;background:#fff;font:600 13.5px var(--sans);color:var(--ink);cursor:pointer;padding:4px}
+.bingo button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bingo button.free{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.links{margin:8px 0;padding-left:20px}.links li{margin:6px 0}
+.links a{color:var(--blue);font-weight:600}
+@media(max-width:560px){.bingo button{min-height:58px;font-size:11.5px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <img src="data:image/jpeg;base64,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" alt="Approach International Student Center logo">
+  <div><p class="eyebrow">Strategic Communication · Week 9</p>
+  <h1>Words That Work</h1>
+  <p class="sub">Loaded language, framing and the PR toolkit · Assignment 4 launch</p></div>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <div class="who">Name <input type="text" data-f="name" aria-label="Your name"> Team <input type="text" data-f="team" aria-label="Your team" style="max-width:110px"></div>
+  <span id="saved"></span>
+  <button type="button" id="printBtn">Print / PDF</button>
+  <button type="button" class="ghost" id="clearBtn">Clear all</button>
+</div></div>
+
+<main><div class="wrap">
+
+<div class="intro">
+  <b>Today you are media analysts.</b> You will find the words that do the persuading, name the PR moves professionals use, and start Assignment 4. Your answers save automatically in this browser.
+  <div class="flow">
+    <a class="e" href="#s1"><b>9:00 · Engage</b>1 · Same Story, Two Headlines</a>
+    <a href="#s2"><b>9:20 · Study</b>2 · Name the Moves</a>
+    <a class="a" href="#s3"><b>9:45 · Activate</b>3 · Reframe the Story</a>
+    <a href="#s4"><b>10:15 · Study</b>4 · PR Vocabulary Bingo</a>
+    <a class="br" href="#"><b>10:40</b>Break</a>
+    <a href="#s5"><b>11:10 · Study</b>5 · The PR Toolkit Gallery</a>
+    <a class="a" href="#s6"><b>11:45 · Activate</b>6 · Assignment 4 Lab</a>
+    <a href="#s7"><b>12:35 · Reflect</b>7 · Exit Ticket</a>
+  </div>
+</div>
+
+<!-- STAGE 1 -->
+<section class="box" id="s1">
+  <header><div class="bn">1</div><div><h2>Same Story, Two Headlines</h2><div class="meta"><span class="tag engage">Engage · Discover → React</span> · 9:00–9:20 · pairs</div></div></header>
+  <div class="inner">
+    <div class="todo"><b>Each pair of headlines reports the same event.</b> For each pair: circle the words that do the persuading, decide how each headline wants you to feel, and guess who might have written it.</div>
+    <p class="fict">These headlines are invented for practice.</p>
+    <div class="scroll"><table class="tbl">
+      <tr><th style="width:36%">Headlines</th><th>The persuading words</th><th>How should I feel?</th><th>Who wrote it?</th></tr>
+      <tr><td class="q">1A · "Protesters gather downtown to oppose new tax"<br>1B · "Mob storms downtown over new tax"</td><td><textarea data-f="h1w" aria-label="Pair 1 words"></textarea></td><td><textarea data-f="h1f" aria-label="Pair 1 feeling"></textarea></td><td><textarea data-f="h1o" aria-label="Pair 1 writer"></textarea></td></tr>
+      <tr><td class="q">2A · "Company announces restructuring to focus on growth"<br>2B · "Company fires 2,000 workers"</td><td><textarea data-f="h2w" aria-label="Pair 2 words"></textarea></td><td><textarea data-f="h2f" aria-label="Pair 2 feeling"></textarea></td><td><textarea data-f="h2o" aria-label="Pair 2 writer"></textarea></td></tr>
+      <tr><td class="q">3A · "City approves $400 million investment in new stadium"<br>3B · "City hands $400 million to billionaire team owner"</td><td><textarea data-f="h3w" aria-label="Pair 3 words"></textarea></td><td><textarea data-f="h3f" aria-label="Pair 3 feeling"></textarea></td><td><textarea data-f="h3o" aria-label="Pair 3 writer"></textarea></td></tr>
+    </table></div>
+    <table class="tbl"><tr><td class="q">Which headline in each pair is closest to neutral? Is any of them truly neutral?</td><td><textarea data-f="h_neutral" aria-label="Neutral headline"></textarea></td></tr></table>
+  </div>
+</section>
+
+<!-- STAGE 2 -->
+<section class="box" id="s2">
+  <header><div class="bn">2</div><div><h2>Name the Moves</h2><div class="meta"><span class="tag study">Study · Question → Name</span> · 9:20–9:45 · pairs</div></div></header>
+  <div class="inner">
+    <div class="todo"><b>Match each term to an example from Stage 1.</b> Then read the real case and decide where you stand.</div>
+    <div class="scroll"><table class="tbl">
+      <tr><th style="width:24%">Term</th><th style="width:38%">Meaning</th><th>Example from Stage 1</th></tr>
+      <tr><td class="q">loaded language</td><td>Words chosen to trigger a strong emotional reaction</td><td><input type="text" data-f="n1" aria-label="Loaded language example"></td></tr>
+      <tr><td class="q">euphemism</td><td>A softer word that makes something unpleasant sound acceptable</td><td><input type="text" data-f="n2" aria-label="Euphemism example"></td></tr>
+      <tr><td class="q">dysphemism</td><td>A harsher word that makes something sound worse</td><td><input type="text" data-f="n3" aria-label="Dysphemism example"></td></tr>
+      <tr><td class="q">framing</td><td>Choosing which part of the story to emphasize</td><td><input type="text" data-f="n4" aria-label="Framing example"></td></tr>
+      <tr><td class="q">connotation</td><td>The feeling a word carries beyond its dictionary meaning</td><td><input type="text" data-f="n5" aria-label="Connotation example"></td></tr>
+    </table></div>
+    <p class="sub">Real case · The AP Stylebook and the word "riot" (2020)</p>
+    <p>In September 2020, the AP Stylebook, the style guide that many U.S. newsrooms follow, published new guidance. It said "riot" suggests uncontrolled chaos, called "unrest" a milder and less emotional term, and said "protest" and "demonstration" can describe peaceful or violent events. Supporters said the word "riot" had been used unfairly to describe protesters. Critics said the new guidance was itself a framing choice that softened violent events.</p>
+    <p class="note">Read the original guidance: <a href="https://threadreaderapp.com/thread/1311357910715371520.html" target="_blank" rel="noopener">AP Stylebook thread, Sept. 30, 2020</a></p>
+    <p class="sub">The word scale</p>
+    <div class="grid2">
+      <div class="cell"><b>Softer words (euphemism side)</b><textarea data-f="ws_soft" aria-label="Softer words"></textarea></div>
+      <div class="cell"><b>Harsher words (dysphemism side)</b><textarea data-f="ws_hard" aria-label="Harsher words"></textarea></div>
+    </div>
+    <table class="tbl"><tr><td class="q">Which word would you use for a march where some windows were broken? Why?</td><td><textarea data-f="ws_choice" aria-label="Your word choice"></textarea></td></tr></table>
+  </div>
+</section>
+
+<!-- STAGE 3 -->
+<section class="box" id="s3">
+  <header><div class="bn">3</div><div><h2>Reframe the Story</h2><div class="meta"><span class="tag activate">Activate · Practice</span> · 9:45–10:15 · your team of 3</div></div></header>
+  <div class="inner">
+    <div class="todo"><b>Your teacher gives your team one event card.</b><ol>
+      <li><b>0–12 min:</b> write three headlines for the same event: neutral, favorable, and hostile. Change the words, not the facts.</li>
+      <li><b>12–30 min:</b> read your favorable and hostile headlines aloud (not the labels). Other teams guess which is which and name the key word.</li>
+    </ol></div>
+    <table class="tbl">
+      <tr><td class="q">Our event</td><td><input type="text" data-f="rf_event" aria-label="Event"></td></tr>
+      <tr><td class="q">Neutral headline</td><td><textarea data-f="rf_neutral" aria-label="Neutral headline"></textarea></td></tr>
+      <tr><td class="q">Favorable headline (the organization's frame)</td><td><textarea data-f="rf_fav" aria-label="Favorable headline"></textarea></td></tr>
+      <tr><td class="q">Hostile headline (the critics' frame)</td><td><textarea data-f="rf_host" aria-label="Hostile headline"></textarea></td></tr>
+      <tr><td class="q">The key word that changes the meaning, and why</td><td><textarea data-f="rf_key" aria-label="Key word"></textarea></td></tr>
+      <tr><td class="q">Best headline we heard from another team</td><td><textarea data-f="rf_best" aria-label="Best headline heard"></textarea></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- STAGE 4 -->
+<section class="box" id="s4">
+  <header><div class="bn">4</div><div><h2>PR Vocabulary Bingo</h2><div class="meta"><span class="tag study">Study · Name → Practice</span> · 10:15–10:40 · on your own</div></div></header>
+  <div class="inner">
+    <div class="todo"><b>How to play.</b> Your teacher shows a clue. If the matching term is on your card, tap it. Five in a row (across, down or diagonal) wins, but to claim bingo you must explain one of your terms with an example. Your card is different from everyone else's.</div>
+    <div class="bingo" id="bingo"></div>
+    <p class="note"><button type="button" id="newCard" style="font:600 13px var(--sans);border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer">Clear my marks</button> The seven categories: loaded language · tone · crisis · audience · credibility · media mechanics · social media</p>
+  </div>
+</section>
+
+<!-- STAGE 5 -->
+<section class="box" id="s5">
+  <header><div class="bn">5</div><div><h2>The PR Toolkit Gallery</h2><div class="meta"><span class="tag study">Study · Question → Name</span> · 11:10–11:45 · your team of 3</div></div></header>
+  <div class="inner">
+    <div class="todo"><b>Five real cases are on the walls.</b> Spend 6 minutes at each. For each case: name the PR term it shows best, and copy the exact words (or the action) that did the work. The links are here if you want to read more.</div>
+    <ul class="links"><li><b>A</b> · <a href="https://threadreaderapp.com/thread/1311357910715371520.html" target="_blank" rel="noopener">AP Stylebook: new guidance on &quot;riot,&quot; &quot;unrest&quot; and &quot;protest&quot; (Sept. 30, 2020)</a></li>
+<li><b>B</b> · <a href="https://www.npr.org/2023/03/14/1163326100/facebook-parent-meta-slashes-10-000-jobs-in-its-year-of-efficiency" target="_blank" rel="noopener">NPR: Meta slashes 10,000 jobs in its &quot;Year of Efficiency&quot; (March 14, 2023)</a></li>
+<li><b>C</b> · <a href="https://abcnews.go.com/print?id=6285739" target="_blank" rel="noopener">ABC News: Big Three CEOs flew private jets to plead for public funds (Nov. 19, 2008)</a></li>
+<li><b>D</b> · <a href="https://csmonitor.com/USA/2010/0620/A-yachting-trip-The-10-worst-BP-gaffes-in-Gulf-oil-spill" target="_blank" rel="noopener">Christian Science Monitor: the worst BP gaffes in the Gulf oil spill (June 20, 2010)</a></li>
+<li><b>E</b> · <a href="https://www.thedrum.com/news/2018/02/23/kfc-says-fck-responsive-print-ad-after-restaurants-kick-the-bucket" target="_blank" rel="noopener">The Drum: KFC says &quot;FCK&quot; in a full-page apology ad (Feb. 23, 2018)</a></li></ul>
+    <div class="scroll"><table class="tbl">
+      <tr><th style="width:16%">Station</th><th>Best term</th><th>The words or action that did the work</th><th>Who was the audience?</th></tr>
+      <tr><td class="q">A · AP "riot"</td><td><input type="text" data-f="g_a1" aria-label="A term"></td><td><textarea data-f="g_a2" aria-label="A words"></textarea></td><td><textarea data-f="g_a3" aria-label="A audience"></textarea></td></tr>
+      <tr><td class="q">B · Meta</td><td><input type="text" data-f="g_b1" aria-label="B term"></td><td><textarea data-f="g_b2" aria-label="B words"></textarea></td><td><textarea data-f="g_b3" aria-label="B audience"></textarea></td></tr>
+      <tr><td class="q">C · Detroit CEOs</td><td><input type="text" data-f="g_c1" aria-label="C term"></td><td><textarea data-f="g_c2" aria-label="C words"></textarea></td><td><textarea data-f="g_c3" aria-label="C audience"></textarea></td></tr>
+      <tr><td class="q">D · BP</td><td><input type="text" data-f="g_d1" aria-label="D term"></td><td><textarea data-f="g_d2" aria-label="D words"></textarea></td><td><textarea data-f="g_d3" aria-label="D audience"></textarea></td></tr>
+      <tr><td class="q">E · KFC</td><td><input type="text" data-f="g_e1" aria-label="E term"></td><td><textarea data-f="g_e2" aria-label="E words"></textarea></td><td><textarea data-f="g_e3" aria-label="E audience"></textarea></td></tr>
+    </table></div>
+    <table class="tbl"><tr><td class="q">Which case would make the best Assignment 4 example? Why?</td><td><textarea data-f="g_best" aria-label="Best example"></textarea></td></tr></table>
+  </div>
+</section>
+
+<!-- STAGE 6 -->
+<section class="box" id="s6">
+  <header><div class="bn">6</div><div><h2>Assignment 4 Lab · PR &amp; Buzzwords Research Report</h2><div class="meta"><span class="tag activate">Activate · Apply</span> · 11:45–12:35 · your team · presented in Week 10</div></div></header>
+  <div class="inner">
+    <div class="todo"><b>The task (15% of your grade).</b> Your team gets two PR or media terms. For each term:<ol>
+      <li><b>Define it</b> in your own words.</li>
+      <li><b>Find one real, verifiable case</b>: a named organization or person, a date, a credible source, and the exact words or action.</li>
+      <li><b>Explain how the language works</b>: who was the audience, what did the words make people feel or think, and did it work?</li>
+    </ol><b>In Week 10</b> you present live (about 6 minutes per team, no reading from a script), then answer questions from the class. Everyone speaks. Nothing is submitted in writing. Do not use the cases from today's gallery: find your own.</div>
+    <p class="sub">Team terms</p>
+    <div class="scroll"><table class="tbl"><tr><th>Team</th><th>Term 1</th><th>Term 2</th></tr><tr><td class="q">Team 1</td><td>euphemism</td><td>dysphemism</td></tr>
+<tr><td class="q">Team 2</td><td>spin</td><td>talking points</td></tr>
+<tr><td class="q">Team 3</td><td>optics</td><td>tone-deaf</td></tr>
+<tr><td class="q">Team 4</td><td>damage control</td><td>holding statement</td></tr>
+<tr><td class="q">Team 5</td><td>non-apology</td><td>deflection</td></tr>
+<tr><td class="q">Team 6</td><td>framing</td><td>loaded language</td></tr>
+<tr><td class="q">Team 7</td><td>third-party endorsement</td><td>influencer</td></tr>
+<tr><td class="q">Team 8</td><td>bridging</td><td>sound bite</td></tr>
+<tr><td class="q">Team 9</td><td>buzzword</td><td>going viral</td></tr></table></div>
+    <p class="sub">Our research planner</p>
+    <div class="scroll"><table class="tbl">
+      <tr><th style="width:24%"></th><th>Term 1: <input type="text" data-f="t1" aria-label="Term 1" style="width:60%"></th><th>Term 2: <input type="text" data-f="t2" aria-label="Term 2" style="width:60%"></th></tr>
+      <tr><td class="q">Our definition</td><td><textarea data-f="t1_def" aria-label="Term 1 definition"></textarea></td><td><textarea data-f="t2_def" aria-label="Term 2 definition"></textarea></td></tr>
+      <tr><td class="q">The case: who, what, when</td><td><textarea data-f="t1_case" aria-label="Term 1 case"></textarea></td><td><textarea data-f="t2_case" aria-label="Term 2 case"></textarea></td></tr>
+      <tr><td class="q">Source (name + link + date)</td><td><textarea data-f="t1_src" aria-label="Term 1 source"></textarea></td><td><textarea data-f="t2_src" aria-label="Term 2 source"></textarea></td></tr>
+      <tr><td class="q">The exact words or action</td><td><textarea data-f="t1_words" aria-label="Term 1 words"></textarea></td><td><textarea data-f="t2_words" aria-label="Term 2 words"></textarea></td></tr>
+      <tr><td class="q">How the language works (audience · effect · did it work?)</td><td><textarea data-f="t1_how" aria-label="Term 1 how"></textarea></td><td><textarea data-f="t2_how" aria-label="Term 2 how"></textarea></td></tr>
+      <tr><td class="q">Who presents this part?</td><td><input type="text" data-f="t1_who" aria-label="Term 1 presenter"></td><td><input type="text" data-f="t2_who" aria-label="Term 2 presenter"></td></tr>
+    </table></div>
+    <p class="sub">Verifiable-case checklist (check before your teacher approves your case)</p>
+    <div class="check">
+      <label><input type="checkbox" data-c="c1"> A real organization or person is named</label>
+      <label><input type="checkbox" data-c="c2"> We know the date (at least month and year)</label>
+      <label><input type="checkbox" data-c="c3"> We have a credible source (news organization, official statement, or research), not only social media or an AI summary</label>
+      <label><input type="checkbox" data-c="c4"> We have the exact words used, or a clear description of the action</label>
+      <label><input type="checkbox" data-c="c5"> We can explain it without reading</label>
+      <label><input type="checkbox" data-c="c6"> Our teacher approved the case</label>
+    </div>
+    <table class="tbl"><tr><td class="q">Three questions the class might ask us</td><td><textarea data-f="t_q" aria-label="Expected questions"></textarea></td></tr></table>
+  </div>
+</section>
+
+<!-- STAGE 7 -->
+<section class="box" id="s7">
+  <header><div class="bn">7</div><div><h2>Exit Ticket</h2><div class="meta"><span class="tag study">Reflect</span> · 12:35–12:50 · on your own</div></div></header>
+  <div class="inner">
+    <table class="tbl">
+      <tr><td class="q">1 · Write one loaded word you noticed today and a neutral word to replace it.</td><td><textarea data-f="x1" aria-label="Exit 1"></textarea></td></tr>
+      <tr><td class="q">2 · Your team's two terms and the cases you chose.</td><td><textarea data-f="x2" aria-label="Exit 2"></textarea></td></tr>
+      <tr><td class="q">3 · Which part of the presentation will you say?</td><td><textarea data-f="x3" aria-label="Exit 3"></textarea></td></tr>
+    </table>
+    <p class="note">Next week: the Spin Room, then your Assignment 4 presentations.</p>
+  </div>
+</section>
+
+</div></main>
+<footer>Approach International Student Center · Strategic Communication · Week 9</footer>
+
+<button type="button" id="langBtn" aria-controls="drawer">Language help</button>
+<aside id="drawer" aria-label="Language help">
+  <h2>Language help <button class="x" type="button" id="closeDrawer" aria-label="Close">×</button></h2>
+  <h3>Explaining how language works</h3>
+  <ul>
+    <li>The word "…" suggests…</li>
+    <li>By choosing "…" rather than "…", the writer makes it sound…</li>
+    <li>This frames the event as… instead of…</li>
+    <li>The phrase has a positive / negative connotation.</li>
+    <li>It shifts attention away from… and toward…</li>
+  </ul>
+  <h3>Naming the PR move</h3>
+  <ul>
+    <li>This is a clear example of…</li>
+    <li>It's a textbook case of damage control / optics / spin.</li>
+    <li>The spokesperson is bridging from… to…</li>
+  </ul>
+  <h3>Judging whether it worked</h3>
+  <ul>
+    <li>For this audience, it worked because…</li>
+    <li>It backfired, mainly because…</li>
+    <li>It may have convinced…, but it alienated…</li>
+  </ul>
+  <h3>Presenting your term (Assignment 4)</h3>
+  <ul>
+    <li>Our first term is… In simple words, it means…</li>
+    <li>A good real example comes from… in…</li>
+    <li>The key words were…</li>
+    <li>What makes this interesting is…</li>
+    <li>That brings us to our second term…</li>
+  </ul>
+  <h3>Answering questions</h3>
+  <ul>
+    <li>That's a good question. As far as we know…</li>
+    <li>Our source says…, but we couldn't confirm…</li>
+    <li>I'll let my teammate answer that.</li>
+  </ul>
+  <h3>Key words</h3>
+  <ul>
+    <li><b>connotation</b> · the feeling a word carries</li>
+    <li><b>loaded</b> · carrying strong emotion or judgment</li>
+    <li><b>euphemism</b> (/ˈjuːfəmɪzəm/) · a softer word</li>
+    <li><b>dysphemism</b> (/ˈdɪsfəmɪzəm/) · a harsher word</li>
+    <li><b>optics</b> · how something looks to the public</li>
+    <li><b>verifiable</b> · can be checked and confirmed</li>
+  </ul>
+</aside>
+
+<script>
+(function(){
+  var KEY='sc-week9-worksheet', data={};
+  try{ data=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ data={}; }
+  var saved=document.getElementById('saved'), t;
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(data)); saved.textContent='Saved'; clearTimeout(t); t=setTimeout(function(){saved.textContent='';},1200);}catch(e){ saved.textContent='Not saved'; } }
+  document.querySelectorAll('[data-f]').forEach(function(el){
+    var k=el.getAttribute('data-f');
+    if(el.type==='radio'){ if(data[k]===el.value) el.checked=true; el.addEventListener('change',function(){ if(el.checked){ data[k]=el.value; save(); } }); }
+    else { if(data[k]!=null) el.value=data[k]; el.addEventListener('input',function(){ data[k]=el.value; save(); }); }
+  });
+  document.getElementById('printBtn').onclick=function(){ window.print(); };
+  document.getElementById('clearBtn').onclick=function(){
+    if(!confirm('Clear all your answers on this worksheet?')) return;
+    data={}; try{ localStorage.removeItem(KEY); }catch(e){}
+    document.querySelectorAll('[data-f]').forEach(function(el){ if(el.type==='radio') el.checked=false; else el.value=''; });
+  };
+  var d=document.getElementById('drawer');
+  document.getElementById('langBtn').onclick=function(){ d.classList.toggle('on'); };
+  document.getElementById('closeDrawer').onclick=function(){ d.classList.remove('on'); };
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') d.classList.remove('on'); });
+})();
+</script>
+<script>
+(function(){
+  var TERMS=["loaded language", "euphemism", "dysphemism", "buzzword", "framing", "spin", "weasel words", "tone-deaf", "conciliatory", "defensive", "damage control", "holding statement", "non-apology", "deflection", "stakeholder", "optics", "target audience", "transparency", "third-party endorsement", "press release", "talking points", "sound bite", "bridging", "off the record", "going viral", "influencer"], KEY='sc-week9-bingo', st={};
+  try{ st=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ st={}; }
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  if(!st.card||st.card.length!==25){ var pick=shuffle(TERMS).slice(0,24); pick.splice(12,0,'FREE'); st.card=pick; st.on={12:true}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+  var g=document.getElementById('bingo');
+  function draw(){ g.innerHTML=''; st.card.forEach(function(t,i){ var b=document.createElement('button'); b.type='button'; b.textContent=t==='FREE'?'FREE':t; if(t==='FREE') b.className='free'; else if(st.on[i]) b.className='on';
+    b.onclick=function(){ if(t==='FREE') return; st.on[i]=!st.on[i]; save(); draw(); }; g.appendChild(b); }); }
+  document.getElementById('newCard').onclick=function(){ st.on={12:true}; save(); draw(); };
+  save(); draw();
+  // checkboxes
+  var CK='sc-week9-checks', ck={}; try{ ck=JSON.parse(localStorage.getItem(CK)||'{}'); }catch(e){}
+  document.querySelectorAll('[data-c]').forEach(function(c){ var k=c.getAttribute('data-c'); c.checked=!!ck[k]; c.onchange=function(){ ck[k]=c.checked; try{ localStorage.setItem(CK,JSON.stringify(ck)); }catch(e){} }; });
+})();
+</script>
+</body>
+</html>
