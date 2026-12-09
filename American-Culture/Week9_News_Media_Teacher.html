@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 9 — Evaluating News & Media (Teacher)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans:wght@400&display=swap" rel="stylesheet"><style>:root{--navy:#1F2A44;--navy-d:#141C30;--red:#B22234;--blue:#3C5A99;--sky:#E8EEF8;--gold:#D9A441;--cream:#FAF7F2;--ink:#232A3A;--gray:#5A6275;--line:#D7DCE6;--field:#FCFCFD;
+  --ok:#1d7a46;--okbg:#e7f5ec;--bad:#b3261e;--badbg:#fbeaea;--warnbg:#fff4dc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.55 "Source Sans 3",Calibri,Arial,sans-serif}
+h1,h2,h3,h4{font-family:"Source Serif 4",Cambria,Georgia,serif;color:var(--navy);line-height:1.2}
+a{color:var(--blue)}
+/* header + tabs */
+.top{background:var(--navy);color:#fff}
+.top .in{max-width:1080px;margin:0 auto;padding:22px 24px 0}
+.top .kicker{font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#F2B8BF}
+.top h1{color:#fff;font-size:34px;margin:6px 0 4px}
+.top p.sub{margin:0 0 14px;color:rgba(255,255,255,.82);font-size:17px}
+.stripe{height:6px;background:linear-gradient(90deg,var(--red) 0 33%,#fff 33% 66%,var(--blue) 66%)}
+nav.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(20,28,48,.06)}
+nav.tabs .in{max-width:1080px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 16px;-webkit-overflow-scrolling:touch}
+nav.tabs button{flex:none;font:700 15px "Source Sans 3",sans-serif;color:var(--navy);background:transparent;border:2px solid transparent;border-radius:8px;padding:9px 14px;cursor:pointer;white-space:nowrap;min-height:42px}
+nav.tabs button:hover{background:var(--sky)}
+nav.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+nav.tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+main{max-width:1080px;margin:0 auto;padding:18px 24px 60px}
+.panel{display:none}
+.panel.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 28px;margin:18px 0}
+.card h2{font-size:26px;margin:0 0 10px}
+.card h3{font-size:20px;margin:20px 0 6px;color:var(--red)}
+.lab{display:block;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:12px 0 4px}
+.hint{color:var(--gray);font-size:16px;margin:4px 0 10px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.meta div{background:var(--navy);color:#fff;border-radius:8px;padding:10px 14px;font-weight:600}
+.meta span{display:block;font-size:11px;letter-spacing:.12em;color:#F2B8BF;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:10px 0}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-size:14px}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+tr.sess td{background:var(--sky);font-weight:700;color:var(--navy);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+tr.brk td{background:#fdf3df;font-weight:700;color:#7a5a12}
+tr.mv td:nth-child(3)::after{content:"MOVE";font-size:10.5px;font-weight:700;color:#fff;background:var(--red);padding:1px 7px;border-radius:10px;margin-left:6px;vertical-align:middle;letter-spacing:.06em}
+.tw{overflow-x:auto}
+.note{background:#fff8e6;border-left:5px solid var(--gold);border-radius:0 8px 8px 0;padding:10px 16px;margin:12px 0;font-size:16px}
+.tip{background:var(--sky);border-left:5px solid var(--blue);border-radius:0 8px 8px 0;padding:10px 16px;margin:12px 0;font-size:16px}
+.warn{background:var(--badbg);border-left:5px solid var(--red);border-radius:0 8px 8px 0;padding:10px 16px;margin:12px 0;font-size:16px}
+ul,ol{padding-left:22px;margin:6px 0}
+li{margin-bottom:4px}
+.btn{font:700 16px "Source Sans 3",sans-serif;border-radius:8px;padding:10px 18px;cursor:pointer;border:2px solid var(--navy);background:var(--navy);color:#fff;min-height:44px}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 4px}
+/* form fields */
+input[type=text],textarea,select{font:inherit;color:var(--navy);width:100%;border:1.5px solid var(--line);border-radius:6px;padding:8px 11px;background:var(--field);min-height:42px}
+textarea{min-height:80px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--navy);outline-offset:1px;background:#fff}
+label{font-weight:600;color:var(--navy)}
+input.ok,select.ok{border-color:var(--ok);background:var(--okbg)}
+input.bad,select.bad{border-color:var(--bad);background:var(--badbg)}
+.mark{display:inline-block;width:24px;text-align:center;font-weight:700}
+.mark:empty{width:0}
+.mark.ok{color:var(--ok)}.mark.bad{color:var(--bad)}
+.fb{border-radius:8px;padding:12px 16px;margin-top:10px;font-size:16.5px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);border:1px solid #a9d8b9}
+.fb.bad{background:var(--badbg);border:1px solid #efbcbc}
+.fb.warn{background:var(--warnbg);border:1px solid #f0d394}
+.fb h4{margin:0 0 6px;font:700 17px "Source Sans 3",sans-serif;color:var(--ink)}
+.model{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-top:8px}
+.ex-h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;border-bottom:3px solid var(--red);padding-bottom:8px;margin:0 0 10px}
+.ex-h h2{margin:0;font-size:24px}
+.ex-h small{font:700 12px "Source Sans 3",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--red);padding:3px 10px;border-radius:20px}
+.ex-h small.mv{background:var(--blue)}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;background:var(--sky);border:1px dashed var(--blue);border-radius:8px;padding:10px 14px;margin:10px 0 14px}
+.wordbank span{background:#fff;border:1px solid #c5d2ea;border-radius:20px;padding:2px 12px;font-weight:600;color:var(--navy)}
+.wordbank span.used{opacity:.4;text-decoration:line-through}
+.fill p{margin:12px 0;line-height:2.1}
+input[type=text].blank{display:inline-block;width:200px;max-width:100%;vertical-align:middle;min-height:38px;padding:4px 9px}
+.seg{display:inline-flex;border:1.5px solid var(--navy);border-radius:30px;overflow:hidden;flex-wrap:wrap}
+.seg label{font-weight:700;font-size:14.5px;padding:7px 13px;cursor:pointer;color:var(--navy);text-align:center;min-width:64px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--navy);color:#fff}
+.seg label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:-2px}
+.seg.ok{border-color:var(--ok)}.seg.ok label:has(input:checked){background:var(--ok)}
+.seg.bad{border-color:var(--bad)}.seg.bad label:has(input:checked){background:var(--bad)}
+.qrow{display:grid;grid-template-columns:1fr auto 26px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.qrow .why{grid-column:1/-1}
+.q{margin:14px 0}
+.q > label{display:block;margin-bottom:6px}
+.counter{font-size:14px;color:var(--gray);text-align:right;margin-top:3px}
+.persona{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.persona .pc{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.persona .pc b{font-family:"Source Serif 4",serif;color:var(--navy);font-size:19px}
+.persona .pc p{margin:4px 0 8px;font-size:15.5px}
+.persona .pc .why{margin-top:8px}
+.order td:first-child{width:96px}
+.reading{background:var(--sky);border-left:5px solid var(--navy);border-radius:0 8px 8px 0;padding:14px 20px;font-size:17.5px;line-height:1.7}
+.reading p{margin:0 0 10px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.saved{font-size:14px;color:var(--gray);margin-left:auto}
+.idrow{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.idrow label{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+/* vocab cards */
+.vc-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.vc-top .sp{flex:1}
+.vcard{display:grid;grid-template-columns:minmax(260px,38%) 1fr;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:360px}
+.vcard .l{background:var(--navy);color:#fff;padding:26px 26px 22px;display:flex;flex-direction:column}
+.vcard .num{font-weight:700;font-size:13px;letter-spacing:.14em;color:#F2B8BF}
+.vcard .w{font:700 46px/1.05 "Source Serif 4",serif;margin:12px 0 10px;word-break:break-word}
+.vcard .pos{align-self:flex-start;font-weight:700;font-style:italic;font-size:16px;color:var(--navy);background:var(--gold);border-radius:20px;padding:2px 12px}
+.vcard .ipa{font-size:24px;margin-top:16px;font-family:"Noto Sans","Source Sans 3",sans-serif}
+.vcard .stress{font-size:24px;margin-top:6px;color:#F6D7DB}
+.vcard .stress b{color:#fff}
+.vcard .small{display:block;font-size:11.5px;letter-spacing:.12em;color:rgba(255,255,255,.6);font-weight:700;margin-top:12px}
+.vcard .listen{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
+.sbtn{display:inline-flex;align-items:center;gap:8px;font:700 16px "Source Sans 3",sans-serif;border:0;border-radius:40px;padding:10px 18px;cursor:pointer;background:var(--gold);color:var(--navy);min-height:44px}
+.sbtn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.sbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vcard .r{padding:26px 30px;display:flex;flex-direction:column;gap:16px}
+.vcard .def{font-size:24px;font-weight:600;color:var(--navy);line-height:1.35}
+.vcard .ex{background:var(--cream);border-left:6px solid var(--red);border-radius:0 10px 10px 0;padding:12px 16px;font-size:21px;font-style:italic;display:flex;gap:12px;align-items:flex-start}
+.vcard .ex .t{flex:1}
+.vcard .ex b{color:var(--red);font-style:normal}
+.mini{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mini svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.quiz .hide{filter:blur(10px);cursor:pointer;user-select:none}
+.quiz .hide.shown{filter:none}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:12px}
+.vgrid button{font:600 17px "Source Serif 4",serif;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--red);border-radius:8px;padding:10px 12px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.vgrid button:nth-child(even){border-left-color:var(--blue)}
+.vgrid button small{font:600 13px "Source Sans 3",sans-serif;color:var(--gray)}
+.vgrid button.cur{background:var(--sky)}
+/* study notes */
+.notes h3{margin-top:24px}
+.fact{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.fact div{background:var(--sky);border-radius:10px;padding:12px 14px}
+.fact b{display:block;font-family:"Source Serif 4",serif;font-size:22px;color:var(--navy)}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frames div{background:var(--cream);border-radius:8px;padding:10px 14px;font-size:16px}
+.frames b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.selfq details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;background:#fff}
+.selfq summary{cursor:pointer;font-weight:700;color:var(--navy)}
+footer{text-align:center;font-size:13px;color:var(--gray);padding:10px 0 30px}
+@media (max-width:700px){
+  body{font-size:17px}
+  .top h1{font-size:26px}
+  main{padding:10px 12px 40px}
+  .card{padding:18px 16px}
+  .persona,.frames,.idrow{grid-template-columns:1fr}
+  .qrow{grid-template-columns:1fr;gap:6px}
+  .vcard{grid-template-columns:1fr}
+  .vcard .w{font-size:38px}
+  input[type=text].blank{width:100%;display:block;margin:4px 0}
+  .fill p{line-height:1.6}
+}
+@media print{
+  body{background:#fff;font-size:13px}
+  nav.tabs,.toolbar,.btnrow,.fb,.counter,.vc-top,.listen,.mini{display:none!important}
+  .top{background:#fff;color:var(--ink)}.top h1{color:var(--navy)}.top p.sub{color:var(--gray)}
+  main{padding:0}
+  .card{border:0;padding:6px 0;margin:6px 0}
+  input[type=text],textarea,select{border:0;border-bottom:1px solid #999;border-radius:0;background:transparent!important;min-height:0;padding:2px 4px}
+  textarea{resize:none;overflow:hidden}
+  .q,.qrow,.pc,tr,.fill p{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two>*{min-width:0}
+@media (max-width:700px){.two{grid-template-columns:1fr}}
+@media (max-width:700px){.match{grid-template-columns:1fr!important}}
+</style></head>
+<body>
+<header class="top"><div class="in"><div class="kicker">American Culture · Week 9 · Teacher Page</div><h1>Evaluating News &amp; Media — Teacher Materials</h1><p class="sub">Lesson plan, slides, vocabulary, worksheet, answer key, and notes for two 100-minute classes.</p></div><div class="stripe"></div></header>
+<nav class="tabs" aria-label="Sections"><div class="in" role="tablist"><button role="tab" data-tab="overview" aria-selected="false">Overview</button><button role="tab" data-tab="plan" aria-selected="false">Lesson Plan</button><button role="tab" data-tab="slides" aria-selected="false">Slides</button><button role="tab" data-tab="vocab" aria-selected="false">Vocabulary Cards</button><button role="tab" data-tab="worksheet" aria-selected="false">Student Worksheet</button><button role="tab" data-tab="key" aria-selected="false">Answer Key</button><button role="tab" data-tab="notes" aria-selected="false">Study Notes</button></div></nav>
+<main><section class="panel" id="overview" role="tabpanel"><div class="card">
+  <h2>Week 9 Overview: Evaluating News &amp; Media</h2>
+  <div class="meta"><div><span>Level</span>Independent (A2+–B1)</div><div><span>Class 1</span>2:00 – 3:40</div><div><span>Break</span>3:40 – 4:10</div><div><span>Class 2</span>4:10 – 5:50</div><div><span>Focus city</span>Boston, MA</div></div>
+  <p><b>Unit:</b> Media literacy: sources, bias, social media, and fact-checking. <b>Assignment:</b> Fact-Check It Yourself (one social media story, two reliable sources). <b>Big idea:</b> "Check before you trust. Check before you share."</p>
+
+  <h3>Learning objectives</h3>
+  <ul>
+    <li>Define and use the 8 worksheet words (source, bias, misinformation, credible, fact-check, headline, reliable, evidence) plus primary source, claim, viral, and algorithm.</li>
+    <li>Place sources on a reliability scale and tell primary from secondary sources.</li>
+    <li>Identify the 4 warning signs of bias and explain how word choice creates bias.</li>
+    <li>Explain 4 reasons misinformation spreads on social media.</li>
+    <li>Apply the 5 fact-check steps to real headlines and report a verdict with "I think … because …"</li>
+  </ul>
+
+  <h3>The two classes at a glance</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Class</th><th>Theme</th><th>Movement activities</th><th>Worksheet</th></tr></thead>
+    <tbody>
+      <tr><td><b>Class 1</b><br>2:00–3:40</td><td>Sources and Bias: vocabulary, the reliability scale, Boston outlets, primary and secondary sources, bias signs, word choice</td><td>Human Reliability Line</td><td>Ex. 1 · Ex. 2 · Reliability Line · Primary/Secondary · Bias Detectives · Spin Doctors · Exit Ticket</td></tr>
+      <tr><td><b>Class 2</b><br>4:10–5:50</td><td>Social Media and Fact-Checking: why false stories spread, the 5 steps, investigating headlines, the assignment</td><td>Misinformation Telephone · Fact-Check Stations</td><td>Telephone · Why Stories Spread · 5 Steps · Stations · Station Report · Station 6 · Headline Makeover · Ex. 3 · Assignment</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Before class: prepare</h3>
+  <ul>
+    <li><b>Print</b> the sets in the Lesson Plan tab: 16 source cards for the Reliability Line, 6 Spin Doctors fact cards, 2 Telephone post slips, 6 station posters with evidence cards (put each evidence card in an envelope), and the printed headline pair for Station 6.</li>
+    <li>Tape "LESS RELIABLE" and "MORE RELIABLE" signs on opposite walls (they are in the source-card set).</li>
+    <li>Tape the 6 station posters around the room before Class 2, with an envelope next to each.</li>
+    <li>Remind students before the break to bring their phones back charged. They will search during the Fact-Check Stations.</li>
+    <li>Share the <b>student file link</b>, and print the PDF worksheet for students who prefer paper.</li>
+  </ul>
+
+  <div class="note"><b>What changed from the original materials:</b> the level label now reads "Independent." Your 16 slides, the vocabulary worksheet (Exercises 1–3), and the answer key are all included. Exercises 1 and 2 are in Class 1, and Exercise 3 is in Class 2. Two headlines in "Headlines to Investigate" were replaced with less political ones: the 5G/coronavirus claim is now the <b>Great Molasses Flood of 1919</b> (true, and a Boston story), and "The Pope endorsed a candidate" is now <b>"Goldfish only have a 3-second memory"</b> (false). The social media statistic now uses Pew Research Center's 2026 figure (59% of U.S. adults get news from social media at least sometimes). New additions: a Boston news outlets slide, 4 bonus words, the Human Reliability Line, a primary/secondary sort, Bias Detectives, Spin Doctors, Misinformation Telephone, Fact-Check Stations with evidence envelopes, and Headline Makeover. Each class has a 15-minute warm-up slide (Class 1: Hot-Seat).</div>
+  <div class="warn"><b>Tip:</b> Keep the discussion about <i>how</i> to check information, not about which outlets or politicians are "good." If a student brings up a political story, use the 5 steps on it neutrally: "Who published it? What evidence is there?"</div>
+</div>
+</section><section class="panel" id="plan" role="tabpanel"><div class="card">
+  <h2>Lesson Plan</h2>
+  <div class="btnrow"><button class="btn" onclick="print()">Print lesson plan</button><a class="btn ghost" href="#cards" style="text-decoration:none">Jump to printable cards</a></div>
+  <div class="tw"><table>
+    <thead><tr><th>Time</th><th>Min</th><th>Activity</th><th>Format</th><th>Slides</th><th>Worksheet</th></tr></thead>
+    <tbody>
+      <tr class="sess"><td colspan="6">Class 1 · Sources and Bias · 2:00–3:40</td></tr>
+      <tr><td>2:00–2:15</td><td>15</td><td>Welcome + Warm-Up: Hot-Seat</td><td>Whole class</td><td>1–3</td><td>—</td></tr>
+      <tr><td>2:15–2:35</td><td>20</td><td>Goals, words to know, Exercises 1 and 2</td><td>Whole class → individual</td><td>4–7</td><td>Ex. 1 · Ex. 2</td></tr>
+      <tr class="mv"><td>2:35–2:50</td><td>15</td><td>What is a news source? Reliability scale, Boston outlets, Human Reliability Line</td><td>Whole class (standing)</td><td>8–11</td><td>Reliability Line</td></tr>
+      <tr><td>2:50–3:00</td><td>10</td><td>Primary or secondary? Pair sort</td><td>Pairs</td><td>12</td><td>Primary/Secondary</td></tr>
+      <tr><td>3:00–3:20</td><td>20</td><td>What is bias? Signs to watch for + Bias Detectives</td><td>Whole class → pairs</td><td>13–15</td><td>Bias Detectives</td></tr>
+      <tr><td>3:20–3:35</td><td>15</td><td>Spin Doctors</td><td>Groups of 3</td><td>16</td><td>Spin Doctors</td></tr>
+      <tr><td>3:35–3:40</td><td>5</td><td>Exit ticket</td><td>Individual</td><td>17</td><td>Exit Ticket</td></tr>
+      <tr class="brk"><td>3:40–4:10</td><td>30</td><td colspan="4">Break (Slide 18). Remind students to bring their phones back charged.</td></tr>
+      <tr class="sess"><td colspan="6">Class 2 · Social Media and Fact-Checking · 4:10–5:50</td></tr>
+      <tr><td>4:10–4:25</td><td>15</td><td>Warm-Up</td><td>Whole class</td><td>19</td><td>—</td></tr>
+      <tr class="mv"><td>4:25–4:40</td><td>15</td><td>Social media + Misinformation Telephone + why false stories spread</td><td>Two teams → individual</td><td>20–22</td><td>Telephone · Why Stories Spread</td></tr>
+      <tr><td>4:40–4:55</td><td>15</td><td>How to fact-check: 5 steps (live demo) + reliable vs. unreliable</td><td>Whole class → individual</td><td>23–24</td><td>5 Steps</td></tr>
+      <tr class="mv"><td>4:55–5:25</td><td>30</td><td>Fact-Check Stations + group reports</td><td>Groups of 3–4, rotating</td><td>25–26</td><td>Stations · Station Report · Station 6</td></tr>
+      <tr><td>5:25–5:40</td><td>15</td><td>Headline Makeover + Exercise 3</td><td>Pairs → individual</td><td>27–28</td><td>Makeover · Ex. 3</td></tr>
+      <tr><td>5:40–5:50</td><td>10</td><td>Assignment + wrap-up discussion</td><td>Whole class</td><td>29–31</td><td>Assignment</td></tr>
+    </tbody></table></div>
+</div>
+
+<div class="card">
+  <h2>Class 1: Step by Step</h2>
+  <h3>1. Welcome + Warm-Up: Hot-Seat (2:00–2:15) · Slides 1–3</h3>
+  <ul><li>Show the title and today's plan, then run the Hot-Seat warm-up on Slide 3 (15-minute timer).</li></ul>
+  <h3>2. Words to know + Exercises 1 and 2 (2:15–2:35) · Slides 4–7</h3>
+  <ul><li>Slide 4: read the 4 goals. Slide 5: model and drill the stress: <b>CRED</b>-uh-buhl, ri-<b>LYE</b>-uh-buhl, <b>EV</b>-uh-duhns, mis-in-fer-<b>MAY</b>-shuhn. Use the Vocabulary Cards tab for audio.</li>
+    <li>Slide 6: the 4 bonus words. Ask: "Has anything you posted ever gone viral?"</li>
+    <li>Slide 7: students do Exercises 1 and 2 (10-minute timer), then click Check. Click each sentence to reveal the answer.</li>
+    <li>Common confusion: <i>credible</i> describes a source or person, while <i>reliable</i> means it is correct again and again. Both are accepted in Exercise 2, item 4.</li></ul>
+  <h3>3. Sources + Human Reliability Line (2:35–2:50) · Slides 8–11</h3>
+  <ul><li>Slides 8–10: primary vs. secondary, the reliability scale, and Boston outlets. Ask: "Which of these do you use?"</li>
+    <li>Slide 11 <b>Human Reliability Line</b>: give each student one source card. They line up between the LESS RELIABLE and MORE RELIABLE signs, negotiate with neighbors, and move if needed (5-minute timer). Then each student says one sentence: "I'm standing here because…"</li>
+    <li>Discuss interesting spots: Wikipedia, an opinion column in a newspaper, a viral YouTube video. There is not always one right answer. Reward good reasons.</li>
+    <li>Students write about their card in the worksheet.</li></ul>
+  <h3>4. Primary or secondary? (2:50–3:00) · Slide 12</h3>
+  <ul><li>Pairs decide on the worksheet, then click Check. Reveal the cards on the slide. Item 7 (a WBUR interview) is primary because the interview itself is first-hand.</li></ul>
+  <h3>5. Bias + Bias Detectives (3:00–3:20) · Slides 13–15</h3>
+  <ul><li>Slide 13: discuss "protesters" vs. "rioters": same people, different feeling. Slide 14: the 4 warning signs.</li>
+    <li>Slide 15: pairs read both articles, underline emotional words, and complete Bias Detectives on the worksheet. Click the two questions on the slide to check.</li></ul>
+  <h3>6. Spin Doctors (3:20–3:35) · Slide 16</h3>
+  <ul><li>Model with the snow day example (click to reveal both headlines). Give each group of 3 a fact card. 8-minute timer.</li>
+    <li>Each group reads one headline aloud, and the class shouts "positive!" or "negative!" Then ask: "Which words did they change?"</li></ul>
+  <h3>7. Exit ticket (3:35–3:40) · Slide 17</h3>
+  <ul><li>Students write the exit ticket. Remind them to bring their phones back charged.</li></ul>
+</div>
+
+<div class="card">
+  <h2>Class 2: Step by Step</h2>
+  <h3>1. Warm-Up (4:10–4:25) · Slide 19</h3>
+  <ul><li>Run the Class 2 warm-up (15-minute timer). Meanwhile, check that the station posters and envelopes are in place.</li></ul>
+  <h3>2. Social media + Misinformation Telephone (4:25–4:40) · Slides 20–22</h3>
+  <ul><li>Slide 20: discuss "Where do you get your news?" Point out the Pew statistic: 59% of U.S. adults get news from social media at least sometimes.</li>
+    <li>Slide 21 <b>Misinformation Telephone</b>: make two lines. Give the first student in each line the post slip. Each person whispers it once. The last person runs to the board and writes what they heard. Then click to reveal the original on the slide. Compare: which details changed? (Usually the dog, the color, the station, or the ending.)</li>
+    <li>Slide 22: connect to the 4 reasons. "Our game showed speed and trust in friends." Students do "Why False Stories Spread Fast" on the worksheet.</li></ul>
+  <h3>3. The 5 fact-check steps (4:40–4:55) · Slides 23–24</h3>
+  <ul><li>Slide 23: <b>live demo</b>. Show students one fake-looking post on your phone or the board (for example, "The T will be free forever starting Monday!") and go through the 5 steps out loud. Who posted it? What is the date? Can you find it on mbta.com or WBUR?</li>
+    <li>Slide 24: reliable vs. unreliable. Students complete "The 5 Fact-Check Steps" on the worksheet.</li></ul>
+  <h3>4. Fact-Check Stations (4:55–5:25) · Slides 25–26</h3>
+  <ul><li>Groups of 3–4 start at different stations. Each station has a headline poster and an evidence envelope. Groups read the headline, open the envelope, search on their phones, and mark their verdict on the worksheet.</li>
+    <li>4 minutes per station (timer on Slide 25), then rotate clockwise. With 4–5 groups, each group visits every station.</li>
+    <li>Station 6: groups with phones find two real headlines about the same current story. Groups without phones use the printed headline pair.</li>
+    <li>Reports (6 min): one speaker per group reports one station using "I think … because …" Reveal the answers on Slide 26.</li></ul>
+  <h3>5. Headline Makeover + Exercise 3 (5:25–5:40) · Slides 27–28</h3>
+  <ul><li>Slide 27: do item 1 together (click to reveal the example). Pairs rewrite items 2 and 3, and two or three pairs read theirs aloud.</li>
+    <li>Slide 28: students write Exercise 3 (7-minute timer) and click Check.</li></ul>
+  <h3>6. Assignment + wrap-up (5:40–5:50) · Slides 29–31</h3>
+  <ul><li>Slide 29: explain the assignment. Students can use the assignment box at the end of their Class 2 worksheet.</li>
+    <li>Slide 30: the 4 takeaways plus the discussion question "Has misinformation ever fooled you or someone you know?"</li></ul>
+  <div class="tip"><b>Timing tips:</b> If Class 1 runs long, shorten Spin Doctors to 3 groups reporting. If Class 2 runs long, visit only 4 stations and assign Exercise 3 as homework.</div>
+</div>
+
+<div class="card" id="cards">
+  <h2>Printable Cards</h2>
+  <p class="hint">Click a button to open a print-ready page for that set (cut along the dashed lines).</p>
+  <div class="btnrow">
+    <button class="btn" data-print="pc-src">Reliability Line source cards + signs</button>
+    <button class="btn" data-print="pc-spin">Spin Doctors fact cards</button>
+    <button class="btn" data-print="pc-tel">Telephone post slips</button>
+    <button class="btn" data-print="pc-st">Station posters</button>
+    <button class="btn" data-print="pc-ev">Evidence envelope cards</button>
+    <button class="btn" data-print="pc-g6">Station 6 printed headlines</button>
+  </div>
+  <div id="printsets" hidden>
+    <div id="pc-src"><h1>Human Reliability Line: 16 source cards (1 per student) + 2 wall signs</h1><div class="g g2">
+      <div class="big lbl" style="min-height:220px;font-size:40px">LESS RELIABLE</div>
+      <div class="big lbl" style="min-height:220px;font-size:40px">MORE RELIABLE</div></div><div class="g g4" style="margin-top:14px">
+      <div class="big">A meme with no author: "Lemon water cures the flu!"</div>
+      <div class="big">A Boston Globe article with a named reporter and a date</div>
+      <div class="big">A WhatsApp message your aunt forwarded. It was "forwarded many times."</div>
+      <div class="big">A NASA press release on nasa.gov</div>
+      <div class="big">An anonymous TikTok about a "secret" T fare increase</div>
+      <div class="big">A boston.gov page about snow emergency parking</div>
+      <div class="big">A personal blog: "My opinions about Boston restaurants"</div>
+      <div class="big">A WBUR radio report with interviews</div>
+      <div class="big">A Wikipedia article with many references</div>
+      <div class="big">A screenshot of a post, with no link and no date</div>
+      <div class="big">An NBC10 Boston TV news report</div>
+      <div class="big">An ad: "Doctors recommend this product!"</div>
+      <div class="big">A Reddit comment from user "BostonGuy99"</div>
+      <div class="big">A science journal article reviewed by other scientists</div>
+      <div class="big">An opinion column in a newspaper</div>
+      <div class="big">A YouTube video with 2 million views from a channel with no name</div></div></div>
+    <div id="pc-spin"><h1>Spin Doctors: fact cards (1 per group; practice facts for class)</h1><div class="g g2">
+      <div class="big">The city will raise bus fares by 25 cents next year.</div>
+      <div class="big">A new apartment building will open near Fenway Park.</div>
+      <div class="big">The library will close on Sundays this summer.</div>
+      <div class="big">It snowed 12 inches in Boston last night.</div>
+      <div class="big">The city will plant 1,000 new trees.</div>
+      <div class="big">A food truck festival will close two downtown streets on Saturday.</div></div></div>
+    <div id="pc-tel"><h1>Misinformation Telephone: secret post slips (1 per line)</h1><div class="g g2">
+      <div class="big"><b>SECRET NEWS POST — do not show anyone!</b><br>"On Tuesday, a small brown dog got on the Red Line at Park Street and rode to Harvard. A conductor took it home to its owner in Cambridge."</div>
+      <div class="big"><b>SECRET NEWS POST — do not show anyone!</b><br>"On Tuesday, a small brown dog got on the Red Line at Park Street and rode to Harvard. A conductor took it home to its owner in Cambridge."</div></div></div>
+    <div id="pc-st"><h1>Fact-Check Station posters (tape around the room)</h1><div class="g g2">
+      <div class="big lbl" style="min-height:300px;font-size:26px">STATION 1<br>"Sharks were spotted swimming in the flooded streets of Houston."<br><small style="color:#fff">Shared during Hurricane Harvey, 2017</small></div>
+      <div class="big lbl" style="min-height:300px;font-size:26px">STATION 2<br>"The Great Wall of China is the only man-made structure visible from space."<br><small style="color:#fff">Widely repeated claim</small></div>
+      <div class="big lbl" style="min-height:300px;font-size:26px">STATION 3<br>"NASA's Perseverance rover found signs of ancient water on Mars."<br><small style="color:#fff">NASA announcement</small></div>
+      <div class="big lbl" style="min-height:300px;font-size:26px">STATION 4<br>"In 1919, a giant wave of molasses flooded Boston's North End."<br><small style="color:#fff">Boston history</small></div>
+      <div class="big lbl" style="min-height:300px;font-size:26px">STATION 5<br>"Goldfish only have a 3-second memory."<br><small style="color:#fff">Popular saying</small></div>
+      <div class="big lbl" style="min-height:300px;font-size:26px">STATION 6<br>Find two headlines about the same current story from two different news outlets.<br><small style="color:#fff">Compare word choice and framing</small></div></div></div>
+    <div id="pc-ev"><h1>Evidence envelope cards (1 per station, inside an envelope)</h1><div class="g g2">
+      <div><b>Station 1: Evidence</b>The same shark photo was also shared during earlier hurricanes, in other cities. Photo experts found that the shark was copied from a different photo and added to a flooded highway. Houston news outlets did not report any sharks in the streets.</div>
+      <div><b>Station 2: Evidence</b>NASA says the Great Wall is very hard to see with your eyes from orbit, because it is narrow and the same color as the land around it. Astronauts say they can see large cities, especially their lights at night.</div>
+      <div><b>Station 3: Evidence</b>NASA, 2021: Perseverance landed in Jezero Crater. Scientists studied photos of the rocks and confirmed that the crater was once a lake, billions of years ago. Many major news outlets reported the same story.</div>
+      <div><b>Station 4: Evidence</b>January 15, 1919: a huge storage tank broke in Boston's North End. About 2.3 million gallons of molasses flooded the streets, and 21 people died. Today there is a small plaque about the flood at Langone Park. Historians and the Boston Public Library have records of it.</div>
+      <div><b>Station 5: Evidence</b>In several studies, scientists trained goldfish to come to food when they heard a sound or saw a light. The fish remembered the signal for weeks, and in some studies for months.</div>
+      <div><b>Station 6: Tip</b>Use your phone: search one current Boston story on two outlets (The Boston Globe, WBUR, GBH News, NBC10 Boston, Boston Herald). No phone? Use the printed headline pair.</div></div></div>
+    <div id="pc-g6"><h1>Station 6: printed headline pair (practice headlines written for class)</h1><div class="g g2">
+      <div class="big"><b>Outlet A</b><br>"City Council Approves Pilot Program for Rental E-Scooters"<br><small>The program will start in May with 300 scooters. A council member said it will "give people another way to get around." Some residents worry about scooters left on sidewalks.</small></div>
+      <div class="big"><b>Outlet B</b><br>"Scooter Chaos Coming! Council Says Yes to Sidewalk Speed Machines"<br><small>Get ready for danger. Hundreds of scooters will soon take over our streets, and everyone knows people will get hurt.</small></div></div></div>
+  </div>
+</div>
+</section><section class="panel" id="slides" role="tabpanel"><div class="card" style="padding:18px"><style>
+.dkbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.dkbar .cnt{font-weight:700;color:var(--navy);min-width:70px;text-align:center}
+#dkwrap{position:relative;width:100%;background:#0b1020;border-radius:12px;overflow:hidden}
+#dkwrap:fullscreen{border-radius:0;display:flex;align-items:center;justify-content:center}
+#dkstage{width:1280px;height:720px;position:relative;transform-origin:0 0;font-family:"Source Sans 3",Calibri,Arial,sans-serif;color:var(--ink)}
+#dkwrap:fullscreen #dkstage{transform-origin:center center}
+.sl{position:absolute;inset:0;display:none;overflow:hidden;background:var(--cream)}
+.sl.on{display:block}
+.sl.nv{background:var(--navy);color:#fff}.sl.rd{background:var(--red);color:#fff}.sl.wh{background:#fff}
+.sl .pd{position:absolute;inset:0;padding:40px 60px 36px}
+.sl h1,.sl h2,.sl h3{font-family:"Source Serif 4",Cambria,Georgia,serif;color:var(--navy);line-height:1.12;margin:0}
+.sl.nv h1,.sl.nv h2,.sl.nv h3,.sl.rd h1,.sl.rd h2,.sl.rd h3{color:#fff}
+.sl .k{font-weight:700;font-size:18px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.sl.nv .k,.sl.rd .k{color:#F6C2C9}
+.sl h2.t{font-size:50px;margin-top:6px}
+.sl .sb{font-size:26px;color:var(--gray);margin-top:8px}
+.sl.nv .sb,.sl.rd .sb{color:rgba(255,255,255,.85)}
+.sl .flag{position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,var(--red) 0 33%,#fff 33% 66%,var(--blue) 66%)}
+.sl .tag{position:absolute;top:28px;right:36px;display:flex;gap:8px}
+.sl .tag span{font:700 15px "Source Sans 3",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:30px;background:var(--gold);color:var(--navy)}
+.sl .tag span.mv{background:var(--red);color:#fff}
+.sl.rd .tag span.mv{background:#fff;color:var(--red)}
+.sl .row{display:flex;gap:20px}
+.sl .bx{flex:1;background:#fff;border:1px solid #dde2ec;border-radius:14px;padding:22px 24px}
+.sl .bx.n{background:var(--navy);color:#fff;border:0}.sl .bx.r{background:var(--red);color:#fff;border:0}.sl .bx.b{background:var(--blue);color:#fff;border:0}.sl .bx.s{background:var(--sky);border:0}
+.sl .bx h3{font-size:30px;margin:10px 0 6px}
+.sl .bx:not(.n):not(.r):not(.b){color:var(--ink)}
+.sl.rd .bx:not(.n):not(.r):not(.b) h3,.sl.nv .bx:not(.n):not(.r):not(.b) h3{color:var(--navy)}
+.sl .bx.n h3,.sl .bx.r h3,.sl .bx.b h3{color:#fff}
+.sl .bx p{font-size:24px;line-height:1.35;margin:0}
+.sl .ic{width:60px;height:60px;border-radius:50%;background:var(--red);display:inline-flex;align-items:center;justify-content:center}
+.sl .ic.n{background:var(--navy)}.sl .ic.b{background:var(--blue)}.sl .ic.g{background:var(--gold)}
+.sl .ic svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sl .big .ic{width:150px;height:150px}.sl .big .ic svg{width:76px;height:76px}
+.sl ul.d{list-style:none;padding:0;margin:0}
+.sl ul.d li{position:relative;padding-left:30px;margin-bottom:14px;font-size:28px;line-height:1.3}
+.sl ul.d li::before{content:"";position:absolute;left:4px;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--red)}
+.sl.nv ul.d li::before{background:#F6C2C9}
+.sl .steps{display:flex;flex-direction:column;gap:18px;margin-top:26px}
+.sl .st{display:flex;gap:22px;align-items:center;font-size:28px}
+.sl .num{width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;font:700 28px "Source Serif 4",serif;display:flex;align-items:center;justify-content:center;flex:none}
+.sl .num.n{background:var(--navy)}
+.sl .talk{background:var(--navy);color:#fff;border-radius:12px;padding:16px 22px;font-size:25px;line-height:1.4}
+.sl .talk b{display:block;color:var(--gold);font-size:16px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.sl .warnb{background:#fff;border-left:8px solid var(--red);border-radius:0 12px 12px 0;padding:16px 22px;font-size:24px;line-height:1.35;color:var(--ink)}
+/* timer */
+.tm{display:inline-flex;align-items:center;gap:12px;font:700 32px "Source Sans 3",sans-serif;background:#fff;color:var(--navy);border:3px solid var(--navy);border-radius:50px;padding:5px 20px 5px 8px;cursor:pointer;user-select:none}
+.tm .dot{width:40px;height:40px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.tm.run{border-color:var(--red);color:var(--red)}.tm.run .dot{background:var(--red)}
+.tm.done{background:var(--red);color:#fff;border-color:var(--red)}
+.tm small{font-size:14px;font-weight:600;color:var(--gray)}.tm.done small{color:#fff}
+/* reveal tiles */
+.rv{cursor:pointer;position:relative}
+.rv .a{display:none}.rv.open .a{display:block;animation:dkpop .35s ease}.rv.open .qq{display:none}
+@keyframes dkpop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.pgrid .rv{background:#fff;border:2px solid #dde2ec;border-radius:12px;padding:14px 18px;min-height:170px}
+.pgrid .rv b{font:700 26px "Source Serif 4",serif;color:var(--navy)}
+.pgrid .rv p{font-size:20px;margin:6px 0 0;line-height:1.3}
+.pgrid .rv .qq{font-size:15px;font-weight:700;color:var(--blue);margin-top:8px;letter-spacing:.06em}
+.pgrid .rv .a{margin-top:8px;font-size:20px;line-height:1.3;padding:8px 10px;border-radius:8px}
+.ans-yes{background:#e3f4ea;color:#1d5b39}.ans-no{background:#fbe7e6;color:#8f1f18}.ans-ny{background:#fff1d6;color:#7a5410}
+.cgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+.cgrid .rv{background:#fff;border:2px solid #dde2ec;border-radius:12px;padding:14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;font-size:21px;line-height:1.25}
+.cgrid .rv .a{font-weight:700;font-size:20px;text-align:center;padding:6px;border-radius:8px;color:#fff}
+.lv-n{background:var(--navy)}.lv-s{background:var(--blue)}.lv-l{background:var(--red)}
+.cgrid .rv .qq{font-size:14px;font-weight:700;color:var(--gray);text-align:center}
+.wtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.wtiles .rv{background:rgba(255,255,255,.1);border:2px solid var(--gold);color:#fff;border-radius:12px;height:110px;display:flex;align-items:center;justify-content:center;font:700 30px "Source Serif 4",serif}
+.wtiles .rv .qq{font-size:46px;color:var(--gold)}
+/* T/F stepper */
+.tf{position:absolute;inset:0;display:grid;grid-template-columns:170px 1fr 170px}
+.tf .side{display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 34px "Source Sans 3",sans-serif;letter-spacing:.08em;gap:12px;transition:all .3s}
+.tf .side.f{background:#fbe7e6;color:var(--red)}.tf .side.t{background:#e3f4ea;color:#1d7a46}
+.tf .side.win{box-shadow:inset 0 0 0 8px currentColor}.tf .side.lose{opacity:.3}
+.tf .mid{padding:40px 50px;display:flex;flex-direction:column}
+.tf .stmt{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font:700 48px/1.2 "Source Serif 4",serif;color:var(--navy)}
+.tf .res{min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:26px;line-height:1.35}
+.tf .ctl{display:flex;gap:10px;justify-content:center}
+.dkb{font:700 20px "Source Sans 3",sans-serif;border:0;border-radius:40px;padding:12px 26px;cursor:pointer;background:var(--navy);color:#fff}
+.dkb.g{background:var(--gold);color:var(--navy)}.dkb.r{background:var(--red)}
+/* election */
+.el{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.el .op{background:#fff;border-radius:12px;padding:14px 18px;border:2px solid #dde2ec}
+.el .op .nm{font:700 26px "Source Serif 4",serif;color:var(--navy);display:flex;justify-content:space-between;align-items:center}
+.el .bar{height:22px;background:var(--sky);border-radius:12px;margin-top:10px;overflow:hidden}.el .bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.el .pm{display:flex;gap:6px}.el .pm button{width:40px;height:40px;border-radius:8px;border:2px solid var(--navy);background:#fff;font:700 22px sans-serif;color:var(--navy);cursor:pointer}
+.el .op.win{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold)}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.frm div{background:#fff;border-left:7px solid var(--red);border-radius:0 10px 10px 0;padding:14px 18px;font-size:23px;line-height:1.35}
+.frm div:nth-child(even){border-left-color:var(--blue)}
+.frm b{display:block;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.lvls{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.lvls div{border-radius:14px;padding:22px;color:#fff;font-size:23px;line-height:1.35;position:relative}
+.lvls h3{color:#fff!important;font-size:34px;margin-bottom:6px!important}
+.lvls .here{position:absolute;top:-16px;right:16px;background:var(--gold);color:var(--navy);font-weight:700;font-size:16px;padding:4px 12px;border-radius:20px;letter-spacing:.06em}
+.pnum{position:absolute;left:24px;bottom:16px;font-size:14px;color:var(--gray);letter-spacing:.08em}
+.sl.nv .pnum,.sl.rd .pnum{color:rgba(255,255,255,.55)}
+
+.sl table.dt{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+.sl table.dt td,.sl table.dt th{padding:14px 18px;font-size:25px;border-bottom:1px solid #e3e7ef;text-align:left;vertical-align:top;line-height:1.3}
+.sl table.dt td:first-child{color:var(--navy);white-space:nowrap;font-size:27px}
+.sl table.dt td.ps{color:var(--red);font-style:italic;white-space:nowrap;font-size:22px}
+.sl table.dt th{background:var(--navy);color:#fff;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.sl table.cmp td{font-size:23px}
+.st.rv.open .a{display:inline}
+.fc{position:absolute;width:290px;height:150px;border-radius:16px;background:#fff;color:var(--navy);font:700 32px "Source Serif 4",serif;display:flex;align-items:center;justify-content:center;text-align:center;border:5px solid transparent;transition:all .3s}
+.fc.win{border-color:var(--gold);box-shadow:0 0 0 8px rgba(242,183,5,.5);transform:scale(1.06)}
+.fc.lose{opacity:.35}
+.fcmid{position:absolute;left:330px;right:330px;top:110px;bottom:40px;background:#fff;border-radius:18px;padding:22px 26px;text-align:center;display:flex;flex-direction:column;color:var(--ink)}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.sgrid .rv{background:rgba(255,255,255,.1);border:2px solid var(--gold);color:#fff;border-radius:12px;padding:12px 14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.sgrid.lt .rv{background:#fff;border-color:#dde2ec;color:var(--ink)}
+.sgrid .rv p{font-size:21px;line-height:1.28;margin:0}
+.sgrid .rv .qq{font-size:14px;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+.sgrid.lt .rv .qq{color:var(--blue)}
+.sgrid .rv .a{font-weight:700;font-size:19px;text-align:center;padding:6px;border-radius:8px;color:#fff;margin-top:8px}
+.lv-g{background:#7a5410}
+.lv-t{background:#1d7a46}.lv-f{background:#B22234}
+.sgrid:not(.lt) .rv .a.lv-n{background:#fff;color:var(--navy)}
+.tfq{background:#fff;border:2px solid #dde2ec;border-radius:12px;padding:12px 16px;margin-bottom:10px;font-size:21px;line-height:1.3;min-height:56px}
+.tfq .qq{display:block}.tfq.open{border-color:var(--gold);background:#fffaf0}
+
+.sgrid.lt .src{background:#fff;border:2px solid #dde2ec;border-radius:12px;padding:16px 18px;min-height:120px}
+.sgrid .src p{margin:0 0 4px}
+</style>
+
+<div class="dkbar">
+  <button class="btn ghost" id="dkprev" aria-label="Previous slide">&#9664;</button><span class="cnt" id="dkcnt"></span><button class="btn ghost" id="dknext" aria-label="Next slide">&#9654;</button>
+  <button class="btn" id="dkfs">Present full screen</button>
+  <select id="dkjump" aria-label="Jump to slide" style="width:auto;min-width:240px"></select>
+  <span class="hint" style="margin:0">Keys: &larr; &rarr; to move · F for full screen · Click timers to start/pause, double-click to reset.</span>
+</div>
+<div id="dkwrap"><div id="dkstage">
+<section class="sl nv" data-t="Title"><div class="pd" style="padding:96px 80px">
+  <div class="k">American Culture · Week 9 · Independent Level</div>
+  <h1 style="font-size:84px;margin-top:20px">Evaluating News &amp; Media</h1>
+  <p class="sb" style="font-size:32px;margin-top:18px;font-style:italic">Sources, bias, and misinformation in the age of social media</p>
+  <div class="row" style="margin-top:60px;gap:40px;font-size:24px;align-items:center">
+    <span class="row" style="gap:14px;align-items:center"><span class="ic"><svg><use href="#d-news"/></svg></span>Sources</span>
+    <span class="row" style="gap:14px;align-items:center"><span class="ic b"><svg><use href="#d-scale"/></svg></span>Bias</span>
+    <span class="row" style="gap:14px;align-items:center"><span class="ic"><svg><use href="#d-phone"/></svg></span>Social media</span>
+    <span class="row" style="gap:14px;align-items:center"><span class="ic b"><svg><use href="#d-search"/></svg></span>Fact-checking</span>
+  </div></div><div class="flag"></div></section>
+
+<section class="sl wh" data-t="Today's plan"><div class="pd">
+  <div class="k">Today</div><h2 class="t">Two Classes, One Big Skill</h2>
+  <p class="sb">Check before you trust. Check before you share.</p>
+  <div class="row" style="margin-top:30px">
+    <div class="bx n"><div class="k" style="color:#F6C2C9">Class 1 · 2:00–3:40</div><h3>Sources and Bias</h3><ul class="d" style="margin-top:12px"><li style="font-size:24px">Warm-Up: Hot-Seat</li><li style="font-size:24px">Words to know</li><li style="font-size:24px">Human Reliability Line</li><li style="font-size:24px">Bias Detectives</li><li style="font-size:24px">Spin Doctors</li></ul></div>
+    <div class="bx b"><div class="k" style="color:#DCE6FA">Class 2 · 4:10–5:50</div><h3>Social Media and Fact-Checking</h3><ul class="d" style="margin-top:12px"><li style="font-size:24px">Misinformation Telephone</li><li style="font-size:24px">Why false stories spread</li><li style="font-size:24px">5 fact-check steps</li><li style="font-size:24px">Fact-Check Stations</li><li style="font-size:24px">Headline Makeover</li></ul></div>
+  </div></div><div class="flag"></div></section>
+
+<section class="sl rd" data-t="Warm-Up: Hot-Seat"><div class="pd" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+  <div class="tag" style="left:50%;transform:translateX(-50%)"><span class="mv">Warm-Up</span><span>15 min</span></div>
+  <span class="ic g" style="width:120px;height:120px"><svg style="width:60px;height:60px"><use href="#d-mic"/></svg></span>
+  <div class="k" style="margin-top:22px">Warm-Up</div>
+  <h1 style="font-size:96px;margin-top:10px">Hot-Seat</h1>
+  <div style="margin-top:34px"><span class="tm" data-sec="900"></span></div>
+</div></section>
+
+<section class="sl wh" data-t="Today's goals"><div class="pd">
+  <div class="k">Today's Class</div><h2 class="t">What We Will Learn</h2>
+  <div class="steps" style="margin-top:34px;gap:26px">
+    <div class="st"><span class="num">1</span><span>Understand what a <b>news source</b> is, and why some are more reliable than others.</span></div>
+    <div class="st"><span class="num n">2</span><span>Learn to identify <b>bias</b> in an article, a post, or a headline.</span></div>
+    <div class="st"><span class="num">3</span><span>Talk about how <b>social media</b> helps misinformation spread quickly.</span></div>
+    <div class="st"><span class="num n">4</span><span>Practice <b>fact-checking</b> together, as a class.</span></div>
+  </div></div><div class="flag"></div></section>
+
+<section class="sl" data-t="Words to know"><div class="pd">
+  <div class="k">Key Vocabulary</div><h2 class="t">Words to Know</h2>
+  <div class="tw" style="margin-top:20px"><table class="dt">
+    <tr><td><b><u>SOURCE</u></b></td><td>A place where information comes from (a newspaper, a website, a person).</td></tr>
+    <tr><td><b><u>BI</u>·as</b></td><td>A strong opinion that makes information one-sided or unfair.</td></tr>
+    <tr><td><b>mis·in·for·<u>MA</u>·tion</b></td><td>False information, sometimes shared by accident.</td></tr>
+    <tr><td><b><u>CRED</u>·i·ble</b></td><td>Believable and trustworthy; based on facts and evidence.</td></tr>
+    <tr><td><b><u>FACT</u>-check</b></td><td>To verify if a claim or story is true, using reliable evidence.</td></tr>
+    <tr><td><b><u>HEAD</u>·line</b></td><td>The title of a news story, written to catch your attention.</td></tr>
+    <tr><td><b>re·<u>LI</u>·a·ble</b></td><td>Able to be trusted to be correct, again and again.</td></tr>
+    <tr><td><b><u>EV</u>·i·dence</b></td><td>Facts, data, or proof that show something is true.</td></tr>
+  </table></div>
+</div></section>
+
+<section class="sl wh" data-t="More useful words"><div class="pd">
+  <div class="k">Bonus Words</div><h2 class="t">Four More Useful Words</h2>
+  <div class="row" style="margin-top:34px;gap:20px">
+    <div class="bx s"><h3>primary source</h3><p>First-hand information: an interview, an original document, an eyewitness.</p></div>
+    <div class="bx s"><h3>claim</h3><p>Something someone says is true, without proof yet.</p></div>
+  </div>
+  <div class="row" style="margin-top:20px;gap:20px">
+    <div class="bx s"><h3>viral</h3><p>Shared very quickly by many people online. "The video <b>went viral</b>."</p></div>
+    <div class="bx s"><h3>algorithm</h3><p>Computer rules an app uses to choose what you see.</p></div>
+  </div>
+  <p style="font-size:22px;color:var(--gray);margin-top:22px">Listen and repeat with the Vocabulary Cards. The underlined or capital part is <b>stressed</b>.</p>
+</div><div class="flag"></div></section>
+
+<section class="sl" data-t="Exercises 1 and 2"><div class="pd">
+  <div class="tag"><span>Worksheet · 12 min</span></div>
+  <div class="k">Practice</div><h2 class="t">Exercises 1 &amp; 2: Vocabulary</h2>
+  <p class="sb">Match the words, then fill in the blanks. Click each sentence to check.</p>
+  <div class="steps" style="gap:14px;margin-top:20px">
+    <div class="st rv" style="font-size:24px"><span class="num">1</span><span>Before you share a story, it is smart to <span class="qq" style="color:var(--blue);font-weight:700">________</span><b class="a" style="color:var(--red)">fact-check</b> it.</span></div>
+    <div class="st rv" style="font-size:24px"><span class="num n">2</span><span>A newspaper, a website, and a person can all be a <span class="qq" style="color:var(--blue);font-weight:700">________</span><b class="a" style="color:var(--red)">source</b> of information.</span></div>
+    <div class="st rv" style="font-size:24px"><span class="num">3</span><span>The reporter's <span class="qq" style="color:var(--blue);font-weight:700">________</span><b class="a" style="color:var(--red)">bias</b> was clear — she only interviewed one side.</span></div>
+    <div class="st rv" style="font-size:24px"><span class="num n">4</span><span>That website is very <span class="qq" style="color:var(--blue);font-weight:700">________</span><b class="a" style="color:var(--red)">credible</b>; it checks its facts and names its authors.</span></div>
+    <div class="st rv" style="font-size:24px"><span class="num">5</span><span>The <span class="qq" style="color:var(--blue);font-weight:700">________</span><b class="a" style="color:var(--red)">headline</b> said "Shocking Discovery!" but the article was calm.</span></div>
+    <div class="st rv" style="font-size:24px"><span class="num n">6</span><span>A lot of <span class="qq" style="color:var(--blue);font-weight:700">________</span><b class="a" style="color:var(--red)">misinformation</b> spreads on social media.</span></div>
+  </div>
+  <div style="margin-top:16px;display:flex;gap:20px;align-items:center"><span class="tm" data-sec="600"></span><span style="font-size:22px;color:var(--gray)">Exercise 1 answers: 1 B · 2 A · 3 E · 4 D · 5 F · 6 C</span></div>
+</div></section>
+
+<section class="sl wh" data-t="Part 1: What is a news source?"><div class="pd">
+  <div class="k">Part 1 · Sources</div><h2 class="t">What Is a News Source?</h2>
+  <p class="sb">A news source is where a story comes from: a newspaper, a TV channel, a website, or a person. Not all sources are equal. Some check their facts carefully. Others do not.</p>
+  <div class="row" style="margin-top:30px">
+    <div class="bx n"><span class="ic"><svg><use href="#d-video"/></svg></span><h3>Primary source</h3><p>First-hand information: an interview, an original document, an eyewitness report.</p></div>
+    <div class="bx b"><span class="ic"><svg><use href="#d-news"/></svg></span><h3>Secondary source</h3><p>Reports about a primary source: a news article that discusses the interview.</p></div>
+  </div></div><div class="flag"></div></section>
+
+<section class="sl" data-t="How reliable is it?"><div class="pd">
+  <div class="k">Sources</div><h2 class="t">How Reliable Is It?</h2>
+  <p class="sb">Think of reliability as a scale, not a simple yes or no.</p>
+  <div style="margin-top:28px;height:16px;border-radius:8px;background:linear-gradient(90deg,var(--red),var(--gold),#1d7a46)"></div>
+  <div style="display:flex;justify-content:space-between;font-weight:700;font-size:20px;letter-spacing:.1em;margin-top:8px"><span style="color:var(--red)">LESS RELIABLE</span><span style="color:#1d7a46">MORE RELIABLE</span></div>
+  <div class="row" style="margin-top:18px">
+    <div class="bx" style="border-top:8px solid var(--red)"><h3>Random posts &amp; memes</h3><p>No author, no evidence, no editing. Easy to share, easy to fake.</p></div>
+    <div class="bx" style="border-top:8px solid var(--gold)"><h3>Blogs &amp; opinion sites</h3><p>One person's view. May mix facts with personal opinion.</p></div>
+    <div class="bx" style="border-top:8px solid #1d7a46"><h3>Established news outlets</h3><p>Trained journalists, editors, and a fact-checking process.</p></div>
+  </div></div></section>
+
+<section class="sl wh" data-t="Boston news sources"><div class="pd">
+  <div class="k">Here in Boston</div><h2 class="t">Established Local News Outlets</h2>
+  <p class="sb">These outlets have named reporters, editors, and a process for correcting mistakes.</p>
+  <div class="sgrid lt" style="grid-template-columns:repeat(3,1fr);margin-top:28px">
+    <div class="src"><p style="font-size:26px"><b>The Boston Globe</b></p><p style="font-size:19px;color:var(--gray)">Daily newspaper and website</p></div>
+    <div class="src"><p style="font-size:26px"><b>WBUR</b></p><p style="font-size:19px;color:var(--gray)">Boston's NPR news station</p></div>
+    <div class="src"><p style="font-size:26px"><b>GBH News</b></p><p style="font-size:19px;color:var(--gray)">Public radio and TV news</p></div>
+    <div class="src"><p style="font-size:26px"><b>NBC10 Boston</b></p><p style="font-size:19px;color:var(--gray)">Local TV news</p></div>
+    <div class="src"><p style="font-size:26px"><b>Boston Herald</b></p><p style="font-size:19px;color:var(--gray)">Daily newspaper and website</p></div>
+    <div class="src"><p style="font-size:26px"><b>boston.gov</b></p><p style="font-size:19px;color:var(--gray)">Official City of Boston information</p></div>
+  </div>
+  <div class="talk" style="margin-top:24px"><b>Discuss</b>Even good outlets can make mistakes. What should a reliable outlet do when it makes one?</div>
+</div><div class="flag"></div></section>
+
+<section class="sl rd" data-t="Human Reliability Line (move)"><div class="pd">
+  <div class="tag"><span class="mv">Move!</span><span>Whole Class · 15 min</span></div>
+  <div class="k">Activity</div><h2 class="t">Human Reliability Line</h2>
+  <div class="steps" style="margin-top:24px;gap:18px">
+    <div class="st"><span class="num n">1</span><span>Take one <b>source card</b>. Read it carefully.</span></div>
+    <div class="st"><span class="num n">2</span><span>Stand in a line across the room: <b>LESS reliable</b> (door side) to <b>MORE reliable</b> (window side).</span></div>
+    <div class="st"><span class="num n">3</span><span>Talk to your neighbors. Should you move? <b>Change places</b> if needed!</span></div>
+    <div class="st"><span class="num n">4</span><span>Each person explains: "I'm standing here because…"</span></div>
+  </div>
+  <div class="row" style="margin-top:22px;gap:18px;align-items:center"><span class="tm" data-sec="300"></span><div class="bx" style="font-size:22px;padding:12px 18px">"It has / doesn't have a <b>named author</b>." · "It shows / doesn't show <b>evidence</b>."</div></div>
+</div></section>
+
+<section class="sl" data-t="Primary or secondary?"><div class="pd">
+  <div class="tag"><span>Pairs · 10 min</span></div>
+  <div class="k">Pair Sort</div><h2 class="t">Primary or Secondary?</h2>
+  <p class="sb">Decide with your partner. Click each card to check.</p>
+  <div class="sgrid lt">
+    <div class="rv"><p>A video from a person who saw a fire on Newbury Street</p><div class="qq">click to check</div><div class="a lv-n">Primary</div></div>
+    <div class="rv"><p>A Boston Globe article about the fire, with witness quotes</p><div class="qq">click to check</div><div class="a lv-s">Secondary</div></div>
+    <div class="rv"><p>The mayor's own speech, posted on boston.gov</p><div class="qq">click to check</div><div class="a lv-n">Primary</div></div>
+    <div class="rv"><p>A TV report that explains the mayor's speech</p><div class="qq">click to check</div><div class="a lv-s">Secondary</div></div>
+    <div class="rv"><p>A diary written by a soldier in 1776</p><div class="qq">click to check</div><div class="a lv-n">Primary</div></div>
+    <div class="rv"><p>A history textbook chapter about the Revolution</p><div class="qq">click to check</div><div class="a lv-s">Secondary</div></div>
+    <div class="rv"><p>A WBUR interview with a Red Sox player</p><div class="qq">click to check</div><div class="a lv-n">Primary</div></div>
+    <div class="rv"><p>A friend's post: "I read that the T is raising prices"</p><div class="qq">click to check</div><div class="a lv-s">Secondary</div></div>
+  </div>
+</div></section>
+
+<section class="sl wh" data-t="Part 2: What is bias?"><div class="pd">
+  <div class="k">Part 2 · Bias</div><h2 class="t">What Is Bias?</h2>
+  <p class="sb">Bias means a person or a source favors one side, one opinion, or one group. Bias is not always intentional, but it changes how a story is told.</p>
+  <div class="row" style="margin-top:28px;gap:18px">
+    <div class="bx s"><h3>Facts</h3><p>Which facts are included, and which are left out</p></div>
+    <div class="bx s"><h3>Words</h3><p>The words chosen: "protesters" vs. "rioters"</p></div>
+    <div class="bx s"><h3>People</h3><p>Which people are interviewed, and who is not</p></div>
+    <div class="bx s"><h3>Pictures</h3><p>The photo or headline used to grab attention</p></div>
+  </div></div><div class="flag"></div></section>
+
+<section class="sl" data-t="Signs to watch for"><div class="pd">
+  <div class="k">Bias</div><h2 class="t">Signs to Watch For</h2>
+  <div class="row" style="margin-top:30px;gap:18px">
+    <div class="bx n"><h3>Emotional language</h3><p>Words meant to make you angry, scared, or excited instead of informed.</p></div>
+    <div class="bx b"><h3>Only one side</h3><p>The story presents just one opinion, with no other viewpoint.</p></div>
+  </div>
+  <div class="row" style="margin-top:18px;gap:18px">
+    <div class="bx b"><h3>No named sources</h3><p>Phrases like "experts say" or "many people believe" without names.</p></div>
+    <div class="bx n"><h3>Extreme headlines</h3><p>The headline promises shock or outrage, but the article is less dramatic.</p></div>
+  </div></div></section>
+
+<section class="sl wh" data-t="Bias Detectives"><div class="pd">
+  <div class="tag"><span>Pairs · 15 min</span></div>
+  <div class="k">Bias Detectives</div><h2 class="t">One Event, Two Stories</h2>
+  <div class="row" style="margin-top:18px;gap:20px">
+    <div class="bx s" style="padding:18px 22px"><div class="k" style="color:var(--blue)">Article A · Neighborhood Daily</div><h3 style="font-size:24px;margin:6px 0">City Adds Bike Lanes to Centre Street</h3><p style="font-size:19px;line-height:1.4">The City of Boston added new bike lanes to Centre Street this week. The project removed 40 parking spaces. City transportation official Maria Lopez said the lanes will "make the street safer for everyone." Some shop owners said they are worried about fewer parking spaces for customers. The city will review the project in six months.</p></div>
+    <div class="bx s" style="padding:18px 22px"><div class="k">Article B · CityBuzz Now</div><h3 style="font-size:24px;margin:6px 0">City DESTROYS Centre Street Businesses With Crazy Bike Lanes!</h3><p style="font-size:19px;line-height:1.4">Unbelievable! The city just ruined Centre Street. Experts say these terrible bike lanes will kill local shops. Everyone is furious. Drivers now have nowhere to park, and nobody even uses the lanes. This is a total disaster for the neighborhood.</p></div>
+  </div>
+  <div class="row" style="margin-top:14px;gap:12px">
+    <div class="rv tfq" style="flex:1"><span class="qq">Which one is more credible? Click.</span><span class="a"><b style="color:#1d7a46">Article A</b>: named source, specific facts, and both sides.</span></div>
+    <div class="rv tfq" style="flex:1"><span class="qq">How many warning signs in B? Click.</span><span class="a"><b style="color:var(--red)">All 4!</b> Emotional words, one side, no names, extreme headline.</span></div>
+  </div>
+  <p style="font-size:16px;color:var(--gray);margin-top:4px">Practice articles written for class.</p>
+</div></section>
+
+<section class="sl rd" data-t="Spin Doctors"><div class="pd">
+  <div class="tag"><span>Groups · 15 min</span></div>
+  <div class="k">Group Challenge</div><h2 class="t">Spin Doctors</h2>
+  <p class="sb">Your group gets one plain fact. Write one <b>positive</b> and one <b>negative</b> headline. The class guesses which side each one favors!</p>
+  <div class="bx" style="margin-top:22px"><div class="k">Example fact</div><h3 style="font-size:30px;margin:4px 0 12px">A snowstorm closes Boston Public Schools for one day.</h3>
+    <div class="row" style="gap:16px"><div class="rv tfq" style="flex:1;font-size:24px"><span class="qq">Positive headline? (click)</span><span class="a">"Kids Celebrate a Surprise Snow Day!"</span></div>
+    <div class="rv tfq" style="flex:1;font-size:24px"><span class="qq">Negative headline? (click)</span><span class="a">"Parents Scramble as City Shuts Down Schools"</span></div></div></div>
+  <div style="margin-top:18px;display:flex;gap:20px;align-items:center"><span class="tm" data-sec="480"></span><span style="font-size:22px">Then read your headlines aloud. Which <b>words</b> created the bias?</span></div>
+</div></section>
+
+<section class="sl" data-t="Exit ticket"><div class="pd">
+  <div class="k">Before the Break</div><h2 class="t">Exit Ticket</h2>
+  <div class="row" style="margin-top:34px">
+    <div class="bx n"><span class="ic"><svg><use href="#d-doc"/></svg></span><h3>Write</h3><p>Where do you usually get your news? Is it a reliable source? Why or why not?</p></div>
+    <div class="bx b"><span class="ic"><svg><use href="#d-search"/></svg></span><h3>Say</h3><p>Tell a partner one warning sign of bias you will look for.</p></div>
+  </div>
+  <div style="margin-top:28px"><span class="tm" data-sec="300"></span></div>
+</div></section>
+
+<section class="sl nv" data-t="Break"><div class="pd" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+  <span class="ic g" style="width:120px;height:120px"><svg style="width:60px;height:60px"><use href="#d-coffee"/></svg></span>
+  <h1 style="font-size:80px;margin-top:24px">Break Time</h1>
+  <p class="sb" style="font-size:32px">See you at <b>4:10</b>! Bring your phone back charged.</p>
+  <div style="margin-top:30px"><span class="tm" data-sec="1800"></span></div>
+</div><div class="flag"></div></section>
+
+<section class="sl rd" data-t="Warm-Up (Class 2)"><div class="pd" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+  <div class="tag" style="left:50%;transform:translateX(-50%)"><span class="mv">Warm-Up</span><span>15 min</span></div>
+  <span class="ic g" style="width:120px;height:120px"><svg style="width:60px;height:60px"><use href="#d-people"/></svg></span>
+  <div class="k" style="margin-top:22px">Class 2</div>
+  <h1 style="font-size:96px;margin-top:10px">Warm-Up</h1>
+  <div style="margin-top:34px"><span class="tm" data-sec="900"></span></div>
+</div></section>
+
+<section class="sl wh" data-t="Part 3: Social media"><div class="pd">
+  <div class="k">Part 3 · Social Media</div><h2 class="t">Social Media &amp; Misinformation</h2>
+  <div class="row" style="margin-top:24px;gap:26px;align-items:center">
+    <div style="flex:1.4"><p class="sb" style="margin:0">On social media, anyone can publish anything. There is no editor checking facts before you see a post. This makes social media a powerful, and risky, news source.</p></div>
+    <div class="bx n" style="flex:1;text-align:center"><div style="font:700 96px 'Source Serif 4',serif;color:var(--gold)">59%</div><p>of U.S. adults get news from social media at least sometimes.</p><p style="font-size:16px;opacity:.8;margin-top:6px">Source: Pew Research Center, 2026</p></div>
+  </div>
+  <div class="talk" style="margin-top:30px"><b>Discuss</b>Where do you get your news? Which apps do you use?</div>
+</div><div class="flag"></div></section>
+
+<section class="sl rd" data-t="Misinformation Telephone (move)"><div class="pd">
+  <div class="tag"><span class="mv">Move!</span><span>Two Teams · 10 min</span></div>
+  <div class="k">Activity</div><h2 class="t">Misinformation Telephone</h2>
+  <div class="steps" style="margin-top:24px;gap:18px">
+    <div class="st"><span class="num n">1</span><span>Make <b>two lines</b>. The first person in each line reads a secret "news post."</span></div>
+    <div class="st"><span class="num n">2</span><span><b>Whisper</b> it to the next person, one time only. No repeating!</span></div>
+    <div class="st"><span class="num n">3</span><span>The last person <b>runs to the board</b> and writes what they heard.</span></div>
+    <div class="st"><span class="num n">4</span><span>Compare with the original. <b>What changed? Why?</b></span></div>
+  </div>
+  <div style="margin-top:22px;display:flex;gap:20px;align-items:center"><span class="tm" data-sec="180"></span>
+    <div class="rv tfq" style="flex:1;background:#fff;color:var(--ink)"><span class="qq">Show the original post (click after the game)</span><span class="a">"On Tuesday, a small brown dog got on the Red Line at Park Street and rode to Harvard. A conductor took it home to its owner in Cambridge."</span></div></div>
+</div></section>
+
+<section class="sl" data-t="Why false stories spread fast"><div class="pd">
+  <div class="k">Social Media</div><h2 class="t">Why False Stories Spread Fast</h2>
+  <div class="row" style="margin-top:30px;gap:18px">
+    <div class="bx n"><span class="num" style="background:#fff;color:var(--navy)">1</span><h3>Speed</h3><p>A post can reach thousands of people in minutes, long before anyone checks the facts.</p></div>
+    <div class="bx b"><span class="num" style="background:#fff;color:var(--blue)">2</span><h3>Emotion</h3><p>Surprising or shocking stories get shared more than calm, accurate ones.</p></div>
+  </div>
+  <div class="row" style="margin-top:18px;gap:18px">
+    <div class="bx b"><span class="num" style="background:#fff;color:var(--blue)">3</span><h3>Algorithms</h3><p>Apps show you more of what you already click on and agree with.</p></div>
+    <div class="bx n"><span class="num" style="background:#fff;color:var(--navy)">4</span><h3>Trust in friends</h3><p>We believe stories shared by people we know, without checking them.</p></div>
+  </div></div></section>
+
+<section class="sl wh" data-t="How to fact-check a story"><div class="pd">
+  <div class="k">Skill Building</div><h2 class="t">How to Fact-Check a Story</h2>
+  <div class="steps" style="margin-top:24px;gap:16px">
+    <div class="st"><span class="num">1</span><span><b>Check the source.</b> Who published this? Is it a real, known organization or author?</span></div>
+    <div class="st"><span class="num n">2</span><span><b>Check the date.</b> Old stories are sometimes shared again as if they are new.</span></div>
+    <div class="st"><span class="num">3</span><span><b>Read past the headline.</b> Headlines are written to grab attention. Read the full article.</span></div>
+    <div class="st"><span class="num n">4</span><span><b>Cross-reference.</b> Search for the same story on two other reliable, independent sources.</span></div>
+    <div class="st"><span class="num">5</span><span><b>Check for evidence.</b> Look for named experts, data, and links to original documents.</span></div>
+  </div></div><div class="flag"></div></section>
+
+<section class="sl" data-t="Reliable vs. unreliable"><div class="pd">
+  <div class="k">Compare</div><h2 class="t">Reliable vs. Unreliable</h2>
+  <div class="row" style="margin-top:30px">
+    <div class="bx" style="border-top:10px solid #1d7a46"><h3 style="color:#1d7a46">Reliable source</h3><ul class="d"><li style="font-size:25px">Named author and organization</li><li style="font-size:25px">Clear publish date</li><li style="font-size:25px">Cites evidence and other sources</li><li style="font-size:25px">Corrects mistakes publicly</li><li style="font-size:25px">Separates facts from opinion</li></ul></div>
+    <div class="bx" style="border-top:10px solid var(--red)"><h3 style="color:var(--red)">Unreliable source</h3><ul class="d"><li style="font-size:25px">No author or unclear origin</li><li style="font-size:25px">No date, or date is hidden</li><li style="font-size:25px">No evidence, just claims</li><li style="font-size:25px">Never issues corrections</li><li style="font-size:25px">Mixes opinion with "facts"</li></ul></div>
+  </div></div></section>
+
+<section class="sl rd" data-t="Fact-Check Stations (move)"><div class="pd">
+  <div class="tag"><span class="mv">Move!</span><span>Groups of 3–4 · 30 min</span></div>
+  <div class="k">Group Activity</div><h2 class="t">Fact-Check Stations: Real or Unreliable?</h2>
+  <div class="row" style="margin-top:22px;gap:22px">
+    <div style="flex:1.4"><div class="steps" style="margin-top:0;gap:13px">
+      <div class="st" style="font-size:23px"><span class="num n">1</span><span>Go to a station. Read the headline and open the <b>evidence envelope</b>.</span></div>
+      <div class="st" style="font-size:23px"><span class="num n">2</span><span>Underline emotional words or strong opinions.</span></div>
+      <div class="st" style="font-size:23px"><span class="num n">3</span><span>Ask: Who wrote this? Can you find the source? Use your phone!</span></div>
+      <div class="st" style="font-size:23px"><span class="num n">4</span><span>Decide: <b>reliable, biased, or misinformation?</b> Write your verdict.</span></div>
+      <div class="st" style="font-size:23px"><span class="num n">5</span><span>When the timer rings, <b>rotate</b> to the next station.</span></div></div></div>
+    <div class="bx" style="flex:1;font-size:22px"><div class="k">Language goal</div><p style="font-size:23px;margin-top:8px">"I think this is biased because…"</p><p style="font-size:23px;margin-top:8px">"This source seems reliable / unreliable since…"</p><p style="font-size:23px;margin-top:8px">"We found evidence on…"</p></div>
+  </div>
+  <div style="margin-top:18px;display:flex;gap:20px;align-items:center"><span class="tm" data-sec="240"></span><span style="font-size:22px">4 minutes per station. Then one speaker per group reports.</span></div>
+</div></section>
+
+<section class="sl wh" data-t="Headlines to investigate"><div class="pd">
+  <div class="k">Group Activity</div><h2 class="t">Headlines to Investigate</h2>
+  <p class="sb" style="font-size:24px">After the stations, click each card to reveal the answer.</p>
+  <div class="sgrid lt" style="grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+    <div class="rv"><p><b>Station 1</b> "Sharks were spotted swimming in the flooded streets of Houston." <i style="color:var(--gray)">Hurricane Harvey, 2017</i></p><div class="qq">click to reveal</div><div class="a lv-f">FALSE: edited photo</div></div>
+    <div class="rv"><p><b>Station 2</b> "The Great Wall of China is the only man-made structure visible from space." <i style="color:var(--gray)">Widely repeated</i></p><div class="qq">click to reveal</div><div class="a lv-f">FALSE: too narrow to see</div></div>
+    <div class="rv"><p><b>Station 3</b> "NASA's Perseverance rover found signs of ancient water on Mars." <i style="color:var(--gray)">NASA announcement</i></p><div class="qq">click to reveal</div><div class="a lv-t">TRUE: an ancient lake</div></div>
+    <div class="rv"><p><b>Station 4</b> "In 1919, a giant wave of molasses flooded Boston's North End." <i style="color:var(--gray)">Boston history</i></p><div class="qq">click to reveal</div><div class="a lv-t">TRUE: January 15, 1919</div></div>
+    <div class="rv"><p><b>Station 5</b> "Goldfish only have a 3-second memory." <i style="color:var(--gray)">Popular saying</i></p><div class="qq">click to reveal</div><div class="a lv-f">FALSE: months of memory</div></div>
+    <div class="rv"><p><b>Station 6</b> Find two headlines about the same current story from two different outlets. <i style="color:var(--gray)">Phone or printed pair</i></p><div class="qq">click</div><div class="a lv-n">Compare word choice and framing</div></div>
+  </div>
+</div></section>
+
+<section class="sl" data-t="Headline Makeover"><div class="pd">
+  <div class="tag"><span>Pairs · 8 min</span></div>
+  <div class="k">Writing Challenge</div><h2 class="t">Headline Makeover</h2>
+  <p class="sb">Turn clickbait into a calm, clear, credible headline.</p>
+  <div class="steps" style="margin-top:22px;gap:16px">
+    <div class="st rv" style="font-size:25px"><span class="num">1</span><span><span class="qq">"You Won't BELIEVE What the T Is Doing to Riders NOW!!!"</span><span class="a"><s style="color:var(--gray)">You Won't BELIEVE…</s> <b style="color:#1d7a46">"MBTA Announces New Red Line Schedule"</b></span></span></div>
+    <div class="st" style="font-size:25px"><span class="num n">2</span><span>"Doctors HATE This One Simple Trick for Staying Healthy!"</span></div>
+    <div class="st" style="font-size:25px"><span class="num">3</span><span>"Boston Weather DISASTER: Everyone Is Panicking About the Storm!"</span></div>
+  </div>
+  <div class="talk" style="margin-top:22px"><b>Tips</b>Remove ALL-CAPS and "!!!". Say who, what, and when. Use calm, specific words.</div>
+</div></section>
+
+<section class="sl wh" data-t="Exercise 3"><div class="pd">
+  <div class="tag"><span>Worksheet · 7 min</span></div>
+  <div class="k">Practice</div><h2 class="t">Exercise 3: Apply What You Learned</h2>
+  <div class="steps" style="margin-top:26px;gap:20px">
+    <div class="st"><span class="num">1</span><span>Think of a time you saw a surprising post on social media. Was it from a reliable source? How do you know?</span></div>
+    <div class="st"><span class="num n">2</span><span>Write one sentence using the word <b>"bias."</b></span></div>
+    <div class="st"><span class="num">3</span><span>Write one sentence using the word <b>"credible."</b></span></div>
+    <div class="st"><span class="num n">4</span><span>Why is it important to fact-check a story before sharing it? Write <b>two to three</b> sentences.</span></div>
+  </div>
+  <div style="margin-top:20px"><span class="tm" data-sec="420"></span></div>
+</div><div class="flag"></div></section>
+
+<section class="sl" data-t="This week's assignment"><div class="pd">
+  <div class="k">This Week's Assignment</div><h2 class="t">Fact-Check It Yourself</h2>
+  <p class="sb">Find one story you saw on social media this week. Fact-check it using two reliable sources.</p>
+  <div class="row" style="margin-top:30px">
+    <div class="bx" style="text-align:center"><span class="num" style="margin:0 auto">1</span><h3>Where?</h3><p>Write down where you first saw the story.</p></div>
+    <div class="bx" style="text-align:center"><span class="num n" style="margin:0 auto">2</span><h3>Check</h3><p>Find two reliable sources that confirm or correct it.</p></div>
+    <div class="bx" style="text-align:center"><span class="num" style="margin:0 auto">3</span><h3>Share</h3><p>Bring your notes next class: was it true, false, or biased?</p></div>
+  </div>
+  <div class="talk" style="margin-top:26px"><b>Tip</b>Use the assignment box at the end of your Class 2 worksheet.</div>
+</div></section>
+
+<section class="sl wh" data-t="Wrap-up"><div class="pd">
+  <div class="k">Wrap-Up</div><h2 class="t">Remember This</h2>
+  <div class="steps" style="margin-top:24px;gap:16px">
+    <div class="st"><span class="num">1</span><span>Not all sources are equally reliable. <b>Check before you trust.</b></span></div>
+    <div class="st"><span class="num n">2</span><span>Bias can hide in word choice, missing facts, or one-sided stories.</span></div>
+    <div class="st"><span class="num">3</span><span>Social media spreads stories fast, whether they are true or false.</span></div>
+    <div class="st"><span class="num n">4</span><span>Fact-checking takes two minutes and protects you from misinformation.</span></div>
+  </div>
+  <div class="talk" style="margin-top:22px"><b>Discuss</b>Has misinformation ever fooled you or someone you know? What happened?</div>
+</div><div class="flag"></div></section>
+
+<section class="sl nv" data-t="Thank you"><div class="pd" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+  <h1 style="font-size:96px">Thank You!</h1>
+  <p class="sb" style="font-size:34px;margin-top:18px">Stop. Check. Then share.</p>
+</div><div class="flag"></div></section>
+
+
+</div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="d-vote" viewBox="0 0 24 24"><path d="M4 13h16v8H4z"/><path d="M8 13V5h8v8"/><path d="M10 8l1.5 1.5L14 7"/></symbol>
+  <symbol id="d-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></symbol>
+  <symbol id="d-hand" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9a4.5 4.5 0 0 1 9-3 4.5 4.5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></symbol>
+  <symbol id="d-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 5 2 5 5"/></symbol>
+  <symbol id="d-flag" viewBox="0 0 24 24"><path d="M4 22V3M4 4h14l-2.5 4.5L18 13H4"/></symbol>
+  <symbol id="d-cake" viewBox="0 0 24 24"><path d="M4 21V12h16v9M2 21h20M12 12V8M12 5v.01"/><path d="M4 16c2 1 4 1 6 0s4-1 6 0 3 1 4 0"/></symbol>
+  <symbol id="d-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v11h14V10"/></symbol>
+  <symbol id="d-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="d-school" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M10 21v-5h4v5"/></symbol>
+  <symbol id="d-mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 7l10 7 10-7"/></symbol>
+  <symbol id="d-laptop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="1"/><path d="M2 19h20"/></symbol>
+  <symbol id="d-gov" viewBox="0 0 24 24"><path d="M2 10l10-6 10 6z"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 21h18"/></symbol>
+  <symbol id="d-coffee" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v3M10 2v3M14 2v3"/></symbol>
+  <symbol id="d-road" viewBox="0 0 24 24"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v2"/></symbol>
+  <symbol id="d-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></symbol>
+  <symbol id="d-tree" viewBox="0 0 24 24"><path d="M12 22v-6"/><path d="M12 2l6 9h-3l4 5H5l4-5H6z"/></symbol>
+  <symbol id="d-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></symbol>
+  <symbol id="d-car" viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+  <symbol id="d-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="d-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+  <symbol id="d-church" viewBox="0 0 24 24"><path d="M12 2v5M10 4h4"/><path d="M5 21V11l7-4 7 4v10z"/><path d="M10 21v-5h4v5"/></symbol>
+  <symbol id="d-fridge" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 10h12M9 6v2M9 13v3"/></symbol>
+  <symbol id="d-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="d-news" viewBox="0 0 24 24"><rect x="3" y="4" width="15" height="16" rx="1"/><path d="M18 8h3v10a2 2 0 0 1-2 2H5"/><path d="M6 8h9M6 12h9M6 16h5"/></symbol>
+  <symbol id="d-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></symbol>
+</defs></svg><script>
+(function(){
+  const wrap=document.getElementById('dkwrap'), stage=document.getElementById('dkstage');
+  const slides=[...stage.querySelectorAll('.sl')]; let cur=0;
+  slides.forEach((s,i)=>{const n=document.createElement('span');n.className='pnum';n.textContent=`${i+1} / ${slides.length}`;s.appendChild(n);});
+  const jump=document.getElementById('dkjump');
+  jump.innerHTML=slides.map((s,i)=>`<option value="${i}">${i+1}. ${s.dataset.t}</option>`).join('');
+  function fit(){
+    if(document.fullscreenElement===wrap){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`scale(${s})`;wrap.style.height='';}
+    else{const w=wrap.clientWidth||1000;const s=w/1280;stage.style.transform=`scale(${s})`;wrap.style.height=(720*s)+'px';}
+  }
+  function show(n){cur=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('on',i===cur));
+    document.getElementById('dkcnt').textContent=`${cur+1} / ${slides.length}`; jump.value=cur;}
+  document.getElementById('dkprev').onclick=()=>show(cur-1);
+  document.getElementById('dknext').onclick=()=>show(cur+1);
+  jump.onchange=()=>show(+jump.value);
+  const fs=()=>{document.fullscreenElement?document.exitFullscreen():wrap.requestFullscreen().catch(()=>{});};
+  document.getElementById('dkfs').onclick=fs;
+  document.addEventListener('fullscreenchange',fit); addEventListener('resize',fit);
+  document.addEventListener('tabchange',e=>{if(e.detail==='slides') setTimeout(fit,0);});
+  addEventListener('keydown',e=>{
+    if(!document.getElementById('slides').classList.contains('on')) return;
+    if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+    if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&document.fullscreenElement)){e.preventDefault();show(cur+1);}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(cur-1);}
+    else if(e.key==='f'||e.key==='F') fs();
+  });
+  let tx=null; wrap.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+  wrap.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)show(cur+(d<0?1:-1));tx=null;});
+  let ac=null; function chime(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[784,784,1046].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+i*.35;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.32);o.start(t);o.stop(t+.34);});}catch(e){}}
+  const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+  stage.querySelectorAll('.tm').forEach(t=>{const total=+t.dataset.sec;let left=total,id=null;
+    const draw=()=>{t.innerHTML=`<span class="dot">${id?'&#10073;&#10073;':'&#9654;'}</span>${fmt(left)}<small>${id?'click to pause':left===total?'click to start':left===0?'double-click to reset':'click to resume'}</small>`;};
+    t.addEventListener('click',()=>{if(left===0)return;if(id){clearInterval(id);id=null;t.classList.remove('run');}else{t.classList.add('run');t.classList.remove('done');id=setInterval(()=>{left--;if(left<=0){left=0;clearInterval(id);id=null;t.classList.remove('run');t.classList.add('done');chime();}draw();},1000);}draw();});
+    t.addEventListener('dblclick',()=>{clearInterval(id);id=null;left=total;t.classList.remove('run','done');draw();});draw();});
+  stage.querySelectorAll('.rv').forEach(r=>r.addEventListener('click',()=>r.classList.toggle('open')));
+  show(0); fit();
+})();
+</script></div></section><section class="panel" id="vocab" role="tabpanel"><div class="card"><h2>Vocabulary Cards</h2><p class="hint">Click <b>Listen</b> to hear each word in American English (your browser's built-in U.S. voice). <b>Slow</b> plays it slowly. The <b>BIG</b> letters show the stressed syllable.</p><div data-vocab></div></div></section><section class="panel" id="worksheet" role="tabpanel"><div class="card"><h2>Student Worksheet (Teacher Copy)</h2><p class="hint">This is the same worksheet students see in their file. You can use it to demo the Check buttons. The printable PDF version is a separate file.</p></div><div class="wsroot"><h2 style="margin:24px 0 0">Class 1</h2><div class="card">
+  <div class="kicker" style="font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--red);text-transform:uppercase">Class 1 · 2:00–3:40</div>
+  <h2 style="margin-top:4px">Worksheet — Class 1: Sources and Bias</h2>
+  <div class="idrow"><div><label for="c1name">Name</label><input type="text" id="c1name" autocomplete="name"></div><div><label for="c1date">Date</label><input type="text" id="c1date"></div></div>
+  <div class="toolbar" style="margin-top:12px"><button class="btn" onclick="print()">Print / Save as PDF</button><button class="btn ghost" data-clear>Clear my answers</button><span class="saved">Your answers save automatically on this device.</span></div>
+</div>
+
+<section class="card" id="c1ex1">
+  <div class="ex-h"><small>Exercise 1</small><h2>Match the Word to Its Definition</h2></div>
+  <p class="hint">Choose the correct letter (A–F) for each word.</p>
+  <div class="match" style="display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:start">
+    <div>
+      <div class="qrow" style="grid-template-columns:1fr 90px 26px"><b>1. Bias</b><select data-ans="B" aria-label="Letter for bias"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span class="mark"></span></div>
+      <div class="qrow" style="grid-template-columns:1fr 90px 26px"><b>2. Source</b><select data-ans="A" aria-label="Letter for source"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span class="mark"></span></div>
+      <div class="qrow" style="grid-template-columns:1fr 90px 26px"><b>3. Fact-check</b><select data-ans="E" aria-label="Letter for fact-check"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span class="mark"></span></div>
+      <div class="qrow" style="grid-template-columns:1fr 90px 26px"><b>4. Credible</b><select data-ans="D" aria-label="Letter for credible"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span class="mark"></span></div>
+      <div class="qrow" style="grid-template-columns:1fr 90px 26px"><b>5. Headline</b><select data-ans="F" aria-label="Letter for headline"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span class="mark"></span></div>
+      <div class="qrow" style="grid-template-columns:1fr 90px 26px"><b>6. Misinformation</b><select data-ans="C" aria-label="Letter for misinformation"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span class="mark"></span></div>
+    </div>
+    <div class="reading" style="font-size:16px;line-height:1.5">
+      <p><b>A.</b> A place where information comes from, such as a newspaper, a website, or a person.</p>
+      <p><b>B.</b> A strong opinion that makes information one-sided or unfair.</p>
+      <p><b>C.</b> False information, sometimes shared by accident.</p>
+      <p><b>D.</b> Believable and trustworthy; based on facts and evidence.</p>
+      <p><b>E.</b> To verify if a claim or story is true, using reliable evidence.</p>
+      <p style="margin:0"><b>F.</b> The title of a news story, written to catch your attention.</p>
+    </div>
+  </div>
+  <div class="btnrow"><button class="btn" data-check="c1ex1">Check Exercise 1</button><button class="btn ghost" data-reset="c1ex1">Try again</button></div>
+  <div class="fb" id="fb-c1ex1"></div>
+  <div id="key-c1ex1" hidden><b>Answers:</b> 1. B · 2. A · 3. E · 4. D · 5. F · 6. C</div>
+</section>
+
+<section class="card fill" id="c1ex2">
+  <div class="ex-h"><small>Exercise 2</small><h2>Fill in the Blank</h2></div>
+  <p class="hint">Complete each sentence with the correct word from the word bank.</p>
+  <div class="wordbank"><span>source</span><span>bias</span><span>misinformation</span><span>credible</span><span>fact-check</span><span>headline</span><span>reliable</span><span>evidence</span></div>
+  <p>1. Before you share a story, it is smart to <input type="text" class="blank" data-ans="fact-check|fact check" aria-label="Blank 1"><span class="mark"></span> it using two reliable sources.</p>
+  <p>2. A newspaper, a website, and a person you interview can all be a <input type="text" class="blank" data-ans="source" aria-label="Blank 2"><span class="mark"></span> of information.</p>
+  <p>3. The reporter's <input type="text" class="blank" data-ans="bias" aria-label="Blank 3"><span class="mark"></span> was clear — she only interviewed people from one side of the issue.</p>
+  <p>4. That website is very <input type="text" class="blank" data-ans="credible|reliable" aria-label="Blank 4"><span class="mark"></span>; it always checks its facts and names its authors.</p>
+  <p>5. The <input type="text" class="blank" data-ans="headline" aria-label="Blank 5"><span class="mark"></span> said "Shocking Discovery!" but the article itself was calm and factual.</p>
+  <p>6. A lot of <input type="text" class="blank" data-ans="misinformation" aria-label="Blank 6"><span class="mark"></span> spreads on social media because people share posts without checking them first.</p>
+  <div class="btnrow"><button class="btn" data-check="c1ex2">Check Exercise 2</button><button class="btn ghost" data-reset="c1ex2">Try again</button></div>
+  <div class="fb" id="fb-c1ex2"></div>
+  <div id="key-c1ex2" hidden><b>Answers:</b> 1. fact-check · 2. source · 3. bias · 4. credible (<i>reliable</i> is also OK) · 5. headline · 6. misinformation</div>
+</section>
+
+<section class="card" id="c1line">
+  <div class="ex-h"><small class="mv">Human Reliability Line · Move</small><h2>Where Did You Stand?</h2></div>
+  <p class="hint">You got a source card and stood in a line from LESS reliable to MORE reliable. Write about your card.</p>
+  <div class="q"><label for="c1l1">My source card was:</label><input type="text" id="c1l1"></div>
+  <div class="q"><label for="c1l2">Where did you stand? Why?</label><textarea id="c1l2" placeholder="I stood near the … end because …"></textarea></div>
+  <div class="frames"><div><b>Useful language</b>"This source is <u>more / less reliable</u> because …" · "It has / doesn't have a named author." · "It shows / doesn't show evidence."</div></div>
+</section>
+
+<section class="card" id="c1ps">
+  <div class="ex-h"><small>Pair Sort</small><h2>Primary or Secondary Source?</h2></div>
+  <p class="hint"><b>Primary</b> = first-hand (you were there, or it is the original). <b>Secondary</b> = a report <i>about</i> a primary source.</p>
+  <div class="qrow" data-ans="P"><span>1. A video taken by a person who saw a fire on Newbury Street</span><span class="seg"><label><input type="radio" name="ps1" value="P">Primary</label><label><input type="radio" name="ps1" value="S">Secondary</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="S"><span>2. A Boston Globe article about the fire, with quotes from witnesses</span><span class="seg"><label><input type="radio" name="ps2" value="P">Primary</label><label><input type="radio" name="ps2" value="S">Secondary</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="P"><span>3. The mayor's own speech, posted on boston.gov</span><span class="seg"><label><input type="radio" name="ps3" value="P">Primary</label><label><input type="radio" name="ps3" value="S">Secondary</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="S"><span>4. A TV news report that explains the mayor's speech</span><span class="seg"><label><input type="radio" name="ps4" value="P">Primary</label><label><input type="radio" name="ps4" value="S">Secondary</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="P"><span>5. A diary written by a soldier in 1776</span><span class="seg"><label><input type="radio" name="ps5" value="P">Primary</label><label><input type="radio" name="ps5" value="S">Secondary</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="S"><span>6. A history textbook chapter about the American Revolution</span><span class="seg"><label><input type="radio" name="ps6" value="P">Primary</label><label><input type="radio" name="ps6" value="S">Secondary</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="P"><span>7. A WBUR interview with a Red Sox player about the game</span><span class="seg"><label><input type="radio" name="ps7" value="P">Primary</label><label><input type="radio" name="ps7" value="S">Secondary</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="S"><span>8. A friend's post that says, "I read that the T is raising prices"</span><span class="seg"><label><input type="radio" name="ps8" value="P">Primary</label><label><input type="radio" name="ps8" value="S">Secondary</label></span><span class="mark"></span></div>
+  <div class="btnrow"><button class="btn" data-check="c1ps">Check</button><button class="btn ghost" data-reset="c1ps">Try again</button></div>
+  <div class="fb" id="fb-c1ps"></div>
+  <div id="key-c1ps" hidden><b>Answers:</b> 1. Primary · 2. Secondary · 3. Primary · 4. Secondary · 5. Primary · 6. Secondary · 7. Primary (the interview itself is first-hand) · 8. Secondary</div>
+</section>
+
+<section class="card" id="c1bias">
+  <div class="ex-h"><small>Bias Detectives</small><h2>One Event, Two Stories</h2></div>
+  <p class="hint">Read both short articles about the same event. Look for emotional words and the 4 warning signs. <i>(These are practice articles written for class.)</i></p>
+  <div class="two">
+    <div class="reading"><p style="font-weight:700;color:var(--navy);margin-bottom:6px">Article A — <i>Neighborhood Daily</i></p><p style="font-weight:700">City Adds Bike Lanes to Centre Street</p><p style="margin:0">The City of Boston added new bike lanes to Centre Street this week. The project removed 40 parking spaces. City transportation official Maria Lopez said the lanes will "make the street safer for everyone." Some shop owners said they are worried about fewer parking spaces for customers. The city will review the project in six months.</p></div>
+    <div class="reading"><p style="font-weight:700;color:var(--navy);margin-bottom:6px">Article B — <i>CityBuzz Now</i></p><p style="font-weight:700">City DESTROYS Centre Street Businesses With Crazy Bike Lanes!</p><p style="margin:0">Unbelievable! The city just ruined Centre Street. Experts say these terrible bike lanes will kill local shops. Everyone is furious. Drivers now have nowhere to park, and nobody even uses the lanes. This is a total disaster for the neighborhood.</p></div>
+  </div>
+  <h3 style="font-size:18px;color:var(--navy);margin:18px 0 4px">Which article shows each warning sign?</h3>
+  <div class="qrow" data-ans="B"><span>1. Emotional language ("ruined," "terrible," "disaster")</span><span class="seg"><label><input type="radio" name="bd1" value="A">Article A</label><label><input type="radio" name="bd1" value="B">Article B</label><label><input type="radio" name="bd1" value="N">Neither</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="B"><span>2. Only one side of the story</span><span class="seg"><label><input type="radio" name="bd2" value="A">Article A</label><label><input type="radio" name="bd2" value="B">Article B</label><label><input type="radio" name="bd2" value="N">Neither</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="B"><span>3. No named sources ("experts say," "everyone is furious")</span><span class="seg"><label><input type="radio" name="bd3" value="A">Article A</label><label><input type="radio" name="bd3" value="B">Article B</label><label><input type="radio" name="bd3" value="N">Neither</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="B"><span>4. An extreme headline</span><span class="seg"><label><input type="radio" name="bd4" value="A">Article A</label><label><input type="radio" name="bd4" value="B">Article B</label><label><input type="radio" name="bd4" value="N">Neither</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="A"><span>5. A named person and a specific fact (40 parking spaces)</span><span class="seg"><label><input type="radio" name="bd5" value="A">Article A</label><label><input type="radio" name="bd5" value="B">Article B</label><label><input type="radio" name="bd5" value="N">Neither</label></span><span class="mark"></span></div>
+  <div class="btnrow"><button class="btn" data-check="c1bias">Check</button><button class="btn ghost" data-reset="c1bias">Try again</button></div>
+  <div class="fb" id="fb-c1bias"></div>
+  <div id="key-c1bias" hidden><b>Answers:</b> 1. B · 2. B · 3. B · 4. B · 5. A — Article A is more credible: it names a source, gives facts, and shows both sides.</div>
+</section>
+
+<section class="card" id="c1bias2">
+  <div class="ex-h"><small>Bias Detectives</small><h2>Explain Your Thinking</h2></div>
+  <div class="q"><label for="c1b1">1. Write three emotional words from Article B.</label>
+    <input type="text" id="c1b1"></div>
+  <div class="q"><label for="c1b2">2. Which article is more credible? Why? Use the word "evidence" or "source."</label>
+    <textarea id="c1b2" data-open data-pts="Article A::article a\b|\ba is more;;evidence / source / named::evidence|source|named|lopez|official;;both sides / facts::both|two sides|fact|40|parking" placeholder="I think Article … is more credible because …"></textarea><div class="pts"></div></div>
+  <div class="btnrow"><button class="btn" data-check="c1bias2" data-kind="open">Check</button></div>
+  <div class="fb" id="fb-c1bias2"></div>
+  <div id="key-c1bias2" hidden><ol>
+    <li>Any three: destroys, crazy, unbelievable, ruined, terrible, kill, furious, total disaster.</li>
+    <li>Article A is more credible because it names a source (Maria Lopez), gives evidence (40 parking spaces), and shows both sides (the city and the shop owners).</li></ol></div>
+</section>
+
+<section class="card" id="c1spin">
+  <div class="ex-h"><small>Spin Doctors · Groups</small><h2>Two Headlines, One Fact</h2></div>
+  <p class="hint">Your group gets one plain fact. Write one <b>positive</b> headline and one <b>negative</b> headline. Then the class guesses which side each headline favors.</p>
+  <div class="tip"><b>Example fact:</b> A snowstorm closes Boston Public Schools for one day.<br><b>Positive:</b> "Kids Celebrate a Surprise Snow Day!" · <b>Negative:</b> "Parents Scramble as City Shuts Down Schools"</div>
+  <div class="q"><label for="c1sp1">Our fact:</label><input type="text" id="c1sp1"></div>
+  <div class="q"><label for="c1sp2">Positive headline:</label><input type="text" id="c1sp2"></div>
+  <div class="q"><label for="c1sp3">Negative headline:</label><input type="text" id="c1sp3"></div>
+  <div class="q"><label for="c1sp4">Which words did you change to create bias?</label><input type="text" id="c1sp4"></div>
+</section>
+
+<section class="card" id="c1exit">
+  <div class="ex-h"><small>Before the Break</small><h2>Exit Ticket</h2></div>
+  <div class="q"><label for="c1x1">Where do you usually get your news? Is it a reliable source? Why or why not?</label><textarea id="c1x1"></textarea></div>
+  <div class="q"><label for="c1x2">One warning sign of bias I will look for:</label><input type="text" id="c1x2"></div>
+</section>
+<h2 style="margin:40px 0 0">Class 2</h2><div class="card">
+  <div class="kicker" style="font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--red);text-transform:uppercase">Class 2 · 4:10–5:50</div>
+  <h2 style="margin-top:4px">Worksheet — Class 2: Social Media and Fact-Checking</h2>
+  <div class="idrow"><div><label for="c2name">Name</label><input type="text" id="c2name" autocomplete="name"></div><div><label for="c2date">Date</label><input type="text" id="c2date"></div></div>
+  <div class="toolbar" style="margin-top:12px"><button class="btn" onclick="print()">Print / Save as PDF</button><button class="btn ghost" data-clear>Clear my answers</button><span class="saved">Your answers save automatically on this device.</span></div>
+</div>
+
+<section class="card" id="c2tel">
+  <div class="ex-h"><small class="mv">Misinformation Telephone · Move</small><h2>How Did the Story Change?</h2></div>
+  <div class="q"><label for="c2t1">The final version our line heard:</label><input type="text" id="c2t1"></div>
+  <div class="q"><label for="c2t2">What changed from the original? Why do you think it changed?</label><textarea id="c2t2"></textarea></div>
+</section>
+
+<section class="card" id="c2why">
+  <div class="ex-h"><small>Social Media</small><h2>Why False Stories Spread Fast</h2></div>
+  <p class="hint">Match each example to the reason.</p>
+  <div class="qrow" data-ans="speed"><span>1. A post reaches 10,000 people in 20 minutes, before anyone checks it.</span><span class="seg"><label><input type="radio" name="wy1" value="speed">Speed</label><label><input type="radio" name="wy1" value="emotion">Emotion</label><label><input type="radio" name="wy1" value="algo">Algorithms</label><label><input type="radio" name="wy1" value="trust">Trust in friends</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="emotion"><span>2. "You won't BELIEVE this! So scary!" People share it because they feel afraid.</span><span class="seg"><label><input type="radio" name="wy2" value="speed">Speed</label><label><input type="radio" name="wy2" value="emotion">Emotion</label><label><input type="radio" name="wy2" value="algo">Algorithms</label><label><input type="radio" name="wy2" value="trust">Trust in friends</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="algo"><span>3. You watched two videos about a topic, and now your app shows you twenty more.</span><span class="seg"><label><input type="radio" name="wy3" value="speed">Speed</label><label><input type="radio" name="wy3" value="emotion">Emotion</label><label><input type="radio" name="wy3" value="algo">Algorithms</label><label><input type="radio" name="wy3" value="trust">Trust in friends</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="trust"><span>4. Your cousin shared it in the family group chat, so you believe it.</span><span class="seg"><label><input type="radio" name="wy4" value="speed">Speed</label><label><input type="radio" name="wy4" value="emotion">Emotion</label><label><input type="radio" name="wy4" value="algo">Algorithms</label><label><input type="radio" name="wy4" value="trust">Trust in friends</label></span><span class="mark"></span></div>
+  <div class="btnrow"><button class="btn" data-check="c2why">Check</button><button class="btn ghost" data-reset="c2why">Try again</button></div>
+  <div class="fb" id="fb-c2why"></div>
+  <div id="key-c2why" hidden><b>Answers:</b> 1. Speed · 2. Emotion · 3. Algorithms · 4. Trust in friends</div>
+</section>
+
+<section class="card fill" id="c2steps">
+  <div class="ex-h"><small>Skill Building</small><h2>The 5 Fact-Check Steps</h2></div>
+  <p class="hint">Complete each step with a word from the box.</p>
+  <div class="wordbank"><span>source</span><span>date</span><span>headline</span><span>cross-reference</span><span>evidence</span></div>
+  <p>1. Check the <input type="text" class="blank" data-ans="source" aria-label="Step 1"><span class="mark"></span>: Who published this? Is it a real, known organization or author?</p>
+  <p>2. Check the <input type="text" class="blank" data-ans="date" aria-label="Step 2"><span class="mark"></span>: Old stories are sometimes shared again as if they are new.</p>
+  <p>3. Read past the <input type="text" class="blank" data-ans="headline" aria-label="Step 3"><span class="mark"></span>: Read the full article, not just the title.</p>
+  <p>4. <input type="text" class="blank" data-ans="cross-reference|cross reference|crossreference" aria-label="Step 4"><span class="mark"></span>: Search for the same story on two other reliable, independent sources.</p>
+  <p>5. Check for <input type="text" class="blank" data-ans="evidence" aria-label="Step 5"><span class="mark"></span>: Look for named experts, data, and links to original documents.</p>
+  <div class="btnrow"><button class="btn" data-check="c2steps">Check</button><button class="btn ghost" data-reset="c2steps">Try again</button></div>
+  <div class="fb" id="fb-c2steps"></div>
+  <div id="key-c2steps" hidden><b>Answers:</b> 1. source · 2. date · 3. headline · 4. cross-reference · 5. evidence</div>
+</section>
+
+<section class="card" id="c2st">
+  <div class="ex-h"><small class="mv">Fact-Check Stations · Move</small><h2>Real or Unreliable?</h2></div>
+  <p class="hint">Visit each station with your group. Read the headline and the evidence card. You can also search on your phone. Choose your verdict.</p>
+  <div class="qrow" data-ans="F"><span>1. "Sharks were spotted swimming in the flooded streets of Houston." <i>(shared during Hurricane Harvey, 2017)</i></span><span class="seg"><label><input type="radio" name="fs1" value="T">True</label><label><input type="radio" name="fs1" value="F">False</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="F"><span>2. "The Great Wall of China is the only man-made structure visible from space." <i>(widely repeated claim)</i></span><span class="seg"><label><input type="radio" name="fs2" value="T">True</label><label><input type="radio" name="fs2" value="F">False</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="T"><span>3. "NASA's Perseverance rover found signs of ancient water on Mars." <i>(NASA announcement)</i></span><span class="seg"><label><input type="radio" name="fs3" value="T">True</label><label><input type="radio" name="fs3" value="F">False</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="T"><span>4. "In 1919, a giant wave of molasses flooded Boston's North End." <i>(Boston history)</i></span><span class="seg"><label><input type="radio" name="fs4" value="T">True</label><label><input type="radio" name="fs4" value="F">False</label></span><span class="mark"></span></div>
+  <div class="qrow" data-ans="F"><span>5. "Goldfish only have a 3-second memory." <i>(popular saying)</i></span><span class="seg"><label><input type="radio" name="fs5" value="T">True</label><label><input type="radio" name="fs5" value="F">False</label></span><span class="mark"></span></div>
+  <div class="btnrow"><button class="btn" data-check="c2st">Check my verdicts</button><button class="btn ghost" data-reset="c2st">Try again</button></div>
+  <div class="fb" id="fb-c2st"></div>
+  <div id="key-c2st" hidden><b>Answers:</b> 1. False — the shark photo was edited (photoshopped), and it was shared again in other storms. · 2. False — astronauts say you cannot see it with your eyes from space; it is long but very narrow. · 3. True — NASA confirmed that Jezero Crater, where the rover landed, was once a lake. · 4. True — the Great Molasses Flood happened on January 15, 1919. · 5. False — studies show goldfish can remember things for months.</div>
+</section>
+
+<section class="card" id="c2st2">
+  <div class="ex-h"><small>Fact-Check Stations</small><h2>My Group's Station Report</h2></div>
+  <div class="q"><label for="c2r1">Our station number and headline:</label><input type="text" id="c2r1"></div>
+  <div class="q"><label for="c2r2">Who wrote it or shared it? Could you find the source?</label><input type="text" id="c2r2"></div>
+  <div class="q"><label for="c2r3">Our verdict: reliable, biased, or misinformation? Why? Give one piece of evidence.</label>
+    <textarea id="c2r3" data-open data-pts="verdict::reliable|biased|misinformation|true|false;;because / since::because|since;;evidence / source::evidence|source|nasa|photo|study|astronaut|history|website" placeholder="I think this is … because … / This source seems reliable since …"></textarea><div class="pts"></div></div>
+  <div class="btnrow"><button class="btn" data-check="c2st2" data-kind="open">Check</button></div>
+  <div class="fb" id="fb-c2st2"></div>
+  <div id="key-c2st2" hidden><b>Sample:</b> Station 3: "NASA's Perseverance rover found signs of ancient water on Mars." The source is NASA, a real, known organization. We think this is reliable because NASA gives evidence (photos and data from the rover), and other news sites report the same story.</div>
+</section>
+
+<section class="card" id="c2g6">
+  <div class="ex-h"><small>Station 6 · Compare</small><h2>Two Outlets, One Story</h2></div>
+  <p class="hint">Use your phone to find two headlines about the same current story from two different news outlets (for example, The Boston Globe, WBUR, NBC10 Boston, GBH News, or the Boston Herald). No phone? Use the printed headline pair from your teacher.</p>
+  <div class="q"><label for="c2g1">Headline 1 and outlet:</label><input type="text" id="c2g1"></div>
+  <div class="q"><label for="c2g2">Headline 2 and outlet:</label><input type="text" id="c2g2"></div>
+  <div class="q"><label for="c2g3">How is the word choice or framing different? Which one seems more neutral?</label><textarea id="c2g3"></textarea></div>
+</section>
+
+<section class="card" id="c2mk">
+  <div class="ex-h"><small>Headline Makeover</small><h2>From Clickbait to Credible</h2></div>
+  <p class="hint">Rewrite each headline so it is calm, clear, and credible. Remove emotional words and extreme claims.</p>
+  <div class="q"><label for="c2m1">1. "You Won't BELIEVE What the T Is Doing to Riders NOW!!!"</label><input type="text" id="c2m1" placeholder="Example: MBTA Announces New Schedule for Red Line"></div>
+  <div class="q"><label for="c2m2">2. "Doctors HATE This One Simple Trick for Staying Healthy!"</label><input type="text" id="c2m2"></div>
+  <div class="q"><label for="c2m3">3. "Boston Weather DISASTER: Everyone Is Panicking About the Storm!"</label><input type="text" id="c2m3"></div>
+</section>
+
+<section class="card" id="c2ex3">
+  <div class="ex-h"><small>Exercise 3</small><h2>Apply What You Learned</h2></div>
+  <p class="hint">Answer in complete sentences. Try to use this week's vocabulary words.</p>
+  <div class="q"><label for="c2e1">1. Think of a time you saw a surprising post on social media. Was it from a reliable source? How do you know?</label><textarea id="c2e1"></textarea></div>
+  <div class="q"><label for="c2e2">2. Write one sentence using the word "bias."</label>
+    <textarea id="c2e2" data-open data-pts="uses bias::\bbias" style="min-height:60px"></textarea><div class="pts"></div></div>
+  <div class="q"><label for="c2e3">3. Write one sentence using the word "credible."</label>
+    <textarea id="c2e3" data-open data-pts="uses credible::credib" style="min-height:60px"></textarea><div class="pts"></div></div>
+  <div class="q"><label for="c2e4">4. Why is it important to fact-check a story before sharing it? Write two to three sentences.</label>
+    <textarea id="c2e4" data-open data-min="2" data-pts="misinformation / false::misinform|false|fake|wrong|untrue;;sharing / spread::shar|spread;;reliable / source / evidence::reliab|source|evidence|credib" data-count></textarea><div class="pts"></div></div>
+  <div class="btnrow"><button class="btn" data-check="c2ex3" data-kind="open">Check</button></div>
+  <div class="fb" id="fb-c2ex3"></div>
+  <div id="key-c2ex3" hidden><ol>
+    <li>Answers will vary. Example: "Last month I saw a post that said the T would be free. It was not from a reliable source because it had no author and no date."</li>
+    <li>Example: "The article had a strong bias because it only showed one side."</li>
+    <li>Example: "WBUR is a credible source because it checks its facts."</li>
+    <li>Example: "It is important to fact-check a story because it might be misinformation. If we share false stories, they spread quickly and can hurt people. Checking two reliable sources only takes two minutes."</li></ol></div>
+</section>
+
+<section class="card" id="c2hw">
+  <div class="ex-h"><small>This Week's Assignment</small><h2>Fact-Check It Yourself</h2></div>
+  <p class="hint">Find one story you saw on social media this week. Fact-check it using two reliable sources. Bring your notes to share next class.</p>
+  <div class="q"><label for="c2h1">1. Where did you first see the story?</label><input type="text" id="c2h1"></div>
+  <div class="q"><label for="c2h2">2. Reliable source #1 (name and what it says):</label><input type="text" id="c2h2"></div>
+  <div class="q"><label for="c2h3">3. Reliable source #2 (name and what it says):</label><input type="text" id="c2h3"></div>
+  <div class="q"><label for="c2h4">4. Was the story true, false, or biased? Explain.</label><select id="c2h4"><option value="">Choose…</option><option>True</option><option>False</option><option>Biased</option></select></div>
+  <div class="q"><label for="c2h5">Explain:</label><textarea id="c2h5"></textarea></div>
+</section>
+</div></section><section class="panel" id="key" role="tabpanel"><div class="card">
+  <h2>Answer Key</h2>
+  <div class="btnrow"><button class="btn" onclick="print()">Print answer key</button></div>
+  <h3>Class 1</h3>
+  <p><b>Exercise 1: Matching:</b> 1. Bias — B · 2. Source — A · 3. Fact-check — E · 4. Credible — D · 5. Headline — F · 6. Misinformation — C</p>
+  <p><b>Exercise 2: Fill in the blank:</b> 1. fact-check · 2. source · 3. bias · 4. credible (accept <i>reliable</i>) · 5. headline · 6. misinformation</p>
+  <p><b>Human Reliability Line (suggested order, less to more reliable; accept good reasons):</b> meme ("lemon water") · screenshot with no link · anonymous TikTok · forwarded WhatsApp message · YouTube channel with no name · Reddit comment · ad ("doctors recommend") · personal blog · opinion column · Wikipedia with references · NBC10 Boston report · Boston Globe article · WBUR report · boston.gov page · NASA press release · peer-reviewed journal article</p>
+  <p><b>Primary or secondary?</b> 1. Primary · 2. Secondary · 3. Primary · 4. Secondary · 5. Primary · 6. Secondary · 7. Primary · 8. Secondary</p>
+  <p><b>Bias Detectives:</b> 1. B · 2. B · 3. B · 4. B · 5. A</p>
+  <ol>
+    <li>Any three: destroys, crazy, unbelievable, ruined, terrible, kill, furious, total disaster.</li>
+    <li>Sample: "Article A is more credible because it names a source (Maria Lopez), gives evidence (40 parking spaces), and shows both sides."</li>
+  </ol>
+  <p><b>Spin Doctors (samples):</b> Fact: "The city will plant 1,000 new trees." Positive: "Boston Goes Green with 1,000 New Trees!" Negative: "City Spends Big on Trees While Roads Stay Broken." Changed words: <i>goes green</i> vs. <i>spends big</i>.</p>
+  <p><b>Exit ticket:</b> answers will vary.</p>
+
+  <h3>Class 2</h3>
+  <p><b>Misinformation Telephone:</b> the original post: "On Tuesday, a small brown dog got on the Red Line at Park Street and rode to Harvard. A conductor took it home to its owner in Cambridge."</p>
+  <p><b>Why false stories spread fast:</b> 1. Speed · 2. Emotion · 3. Algorithms · 4. Trust in friends</p>
+  <p><b>The 5 fact-check steps:</b> 1. source · 2. date · 3. headline · 4. cross-reference · 5. evidence</p>
+  <p><b>Fact-Check Stations:</b></p>
+  <ol>
+    <li><b>False.</b> The shark photo was edited and has been shared during several hurricanes.</li>
+    <li><b>False.</b> The wall is very hard to see from orbit with the naked eye; it is long but narrow.</li>
+    <li><b>True.</b> NASA confirmed that Jezero Crater was once a lake.</li>
+    <li><b>True.</b> The Great Molasses Flood, January 15, 1919: 21 people died.</li>
+    <li><b>False.</b> Studies show goldfish remember for weeks or months.</li>
+    <li>Answers will vary. Look for comments on word choice ("chaos," "danger" vs. "pilot program") and on missing facts or sources. In the printed pair, Outlet A is more neutral.</li>
+  </ol>
+  <p><b>Station report:</b> look for a verdict + "because / since" + one piece of evidence.</p>
+  <p><b>Headline Makeover (samples):</b> 1. "MBTA Announces New Red Line Schedule" · 2. "Doctors Recommend Daily Walks for Better Health" · 3. "Storm Expected to Bring Heavy Snow to Boston on Friday"</p>
+  <p><b>Exercise 3:</b> open answers. Check for correct, meaningful use of vocabulary and complete sentences.</p>
+  <ol>
+    <li>Example: "I saw a post that said the T would be free. It was not reliable because it had no author and no date."</li>
+    <li>Example: "The article had a strong bias because it only showed one side."</li>
+    <li>Example: "WBUR is a credible source because it checks its facts."</li>
+    <li>Example: "It is important to fact-check a story because it might be misinformation. False stories spread quickly and can hurt people."</li>
+  </ol>
+  <p><b>Assignment:</b> answers will vary. Students bring notes to the next class.</p>
+</div>
+</section><section class="panel" id="notes" role="tabpanel"><div class="card notes">
+  <h2>Teacher Study Notes</h2>
+  <p class="hint">Background facts, likely student questions, and teaching tips.</p>
+
+  <h3>Key facts for the headlines</h3>
+  <ul>
+    <li><b>Sharks in Houston (False):</b> the "shark on a flooded highway" image is an edited photo that has circulated during several hurricanes (Irene 2011, Sandy 2012, Harvey 2017, and later storms). It is a classic example of an old image being reused.</li>
+    <li><b>The Great Wall (False):</b> NASA and astronauts report that the wall is very hard or impossible to see with the naked eye from low Earth orbit, because it is narrow and similar in color to its surroundings. From the Moon, no individual human structure is visible.</li>
+    <li><b>Perseverance (True):</b> the rover landed in Jezero Crater in February 2021. In October 2021, scientists published images confirming that the crater held an ancient lake with a river delta.</li>
+    <li><b>The Great Molasses Flood (True):</b> on January 15, 1919, a storage tank holding about 2.3 million gallons of molasses burst on Commercial Street in the North End. A wave of molasses killed 21 people and injured about 150. A plaque is at Langone Park.</li>
+    <li><b>Goldfish memory (False):</b> several studies show goldfish can learn and remember feeding signals for weeks to months.</li>
+    <li><b>Social media statistic:</b> Pew Research Center (survey conducted August 2026): 59% of U.S. adults say they get news from social media at least sometimes, up slightly from recent years (53% in 2025).</li>
+  </ul>
+
+  <h3>Language focus</h3>
+  <ul>
+    <li><b>Stress:</b> <b>CRED</b>ible · re<b>LI</b>able · <b>EV</b>idence · misinfor<b>MA</b>tion · <b>AL</b>gorithm · <b>BI</b>as (it rhymes with "<i>pious</i>," not "bee-ahs").</li>
+    <li><b>Word families:</b> rely → reliable → reliability · credible → credibility · evidence → evident · bias → biased (adjective: "a biased article").</li>
+    <li><b>Common errors:</b> "an information" (information is uncountable) · "a news" (say "a news story") · "This is bias" (say "This is <u>biased</u>").</li>
+    <li><b>Hedging for verdicts:</b> "It seems…," "It might be…," "I'm not sure, but…" These are useful at B1 and soften strong claims.</li>
+  </ul>
+
+  <h3>Likely student questions</h3>
+  <ul>
+    <li><b>"Is Wikipedia reliable?"</b> It is a good starting point, but anyone can edit it. Check the references at the bottom and go to those original sources.</li>
+    <li><b>"Is the news on TV always true?"</b> Established outlets have editors and correct their mistakes, but they can still have bias in what they choose to cover. That's why we cross-reference.</li>
+    <li><b>"What about news from my home country?"</b> The same steps work in any language: who published it, when, and what evidence is there?</li>
+    <li><b>"How do I fact-check fast?"</b> Search the headline plus words like "fact check," look at a reverse image search for photos, and check two outlets you trust.</li>
+  </ul>
+
+  <h3>Teaching tips</h3>
+  <ul>
+    <li>Stay neutral about outlets and politics. Focus on the process (source, date, evidence), not on which side is right.</li>
+    <li>In the Reliability Line, there is no single right order. A Wikipedia article or an opinion column can start a great discussion.</li>
+    <li>In Misinformation Telephone, enforce the "whisper once" rule. The changed details make the point better than any explanation.</li>
+    <li>For the Fact-Check Stations, set phones to "search only." Groups should cite where they found evidence.</li>
+  </ul>
+</div>
+</section><footer>American Culture · Week 9: Evaluating News & Media · Approach International Student Center</footer></main>
+<script>/* ===== Tabs ===== */
+(function(){
+  const tabs=[...document.querySelectorAll('nav.tabs button')];
+  function open(id,push){
+    tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===id));
+    if(push){try{history.replaceState(null,'','#'+id);}catch(e){}}
+    document.dispatchEvent(new CustomEvent('tabchange',{detail:id}));
+    window.scrollTo({top:0});
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>open(t.dataset.tab,true)));
+  window.openTab=open;
+  const h=location.hash.slice(1);
+  open(tabs.some(t=>t.dataset.tab===h)?h:tabs[0].dataset.tab,false);
+})();
+
+/* ===== Speech: browser's American English voice ===== */
+const synth=window.speechSynthesis; let usVoice=null;
+function pickVoice(){ if(!synth) return; const vs=synth.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));
+  const pref=["Samantha","Google US English","Microsoft Aria","Microsoft Jenny","Microsoft Guy","Alex","Ava","Allison","Microsoft Zira"];
+  usVoice=pref.map(p=>vs.find(v=>v.name.includes(p))).find(Boolean)||vs[0]||null; }
+if(synth){pickVoice(); synth.onvoiceschanged=pickVoice;}
+function speak(text,rate){ if(!synth){alert('Audio is not supported in this browser. Try Chrome, Edge, or Safari.');return;}
+  synth.cancel(); const u=new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g,'')); u.lang='en-US'; u.rate=rate||0.9; if(usVoice) u.voice=usVoice; synth.speak(u); }
+
+/* ===== Vocabulary cards ===== */
+const VOCAB=[
+ {w:"source",pos:"noun",ipa:"/sɔrs/",st:"<b>SORS</b>",
+  def:"a place where information comes from, such as a newspaper, a website, or a person",ex:"The Boston Globe is a <b>source</b> of local news."},
+ {w:"bias",pos:"noun",ipa:"/ˈbaɪəs/",st:"<b>BYE</b>-uhs",
+  def:"a strong opinion that makes information one-sided or unfair",ex:"The article had a clear <b>bias</b>. It only showed one side."},
+ {w:"misinformation",pos:"noun",ipa:"/ˌmɪsˌɪnfərˈmeɪʃən/",st:"mis-in-fer-<b>MAY</b>-shuhn",
+  def:"false information, sometimes shared by accident",ex:"A lot of <b>misinformation</b> spreads on social media."},
+ {w:"credible",pos:"adjective",ipa:"/ˈkrɛdəbəl/",st:"<b>KRED</b>-uh-buhl",
+  def:"believable and trustworthy; based on facts and evidence",ex:"WBUR is a <b>credible</b> news source in Boston."},
+ {w:"fact-check",pos:"verb / noun",ipa:"/ˈfækt ˌtʃɛk/",st:"<b>FAKT</b>-chek",
+  def:"to find out if a claim or story is true, using reliable evidence",ex:"Always <b>fact-check</b> a story before you share it."},
+ {w:"headline",pos:"noun",ipa:"/ˈhɛdˌlaɪn/",st:"<b>HED</b>-line",
+  def:"the title of a news story, written to catch your attention",ex:"The <b>headline</b> said \u201cShocking!\u201d but the story was calm."},
+ {w:"reliable",pos:"adjective",ipa:"/rɪˈlaɪəbəl/",st:"ri-<b>LYE</b>-uh-buhl",
+  def:"able to be trusted to be correct, again and again",ex:"I use <b>reliable</b> sources for my homework."},
+ {w:"evidence",pos:"noun",ipa:"/ˈɛvədəns/",st:"<b>EV</b>-uh-duhns",
+  def:"facts, data, or proof that show something is true",ex:"The reporter gave <b>evidence</b>: photos, data, and named experts."},
+ {w:"primary source",pos:"noun phrase",ipa:"/ˈpraɪˌmɛri sɔrs/",st:"<b>PRY</b>-mair-ee <b>SORS</b>",
+  def:"first-hand information, like an interview, an original document, or an eyewitness",ex:"A video from someone who was there is a <b>primary source</b>."},
+ {w:"claim",pos:"noun / verb",ipa:"/kleɪm/",st:"<b>KLAYM</b>",
+  def:"something someone says is true, without proof yet",ex:"The post made a <b>claim</b> with no evidence."},
+ {w:"viral",pos:"adjective",ipa:"/ˈvaɪrəl/",st:"<b>VYE</b>-ruhl",
+  def:"shared very quickly by many people online",ex:"The video went <b>viral</b> in just one day."},
+ {w:"algorithm",pos:"noun",ipa:"/ˈælɡəˌrɪðəm/",st:"<b>AL</b>-guh-rith-uhm",
+  def:"computer rules an app uses to choose what you see",ex:"The <b>algorithm</b> shows me more videos like the ones I watch."}
+];
+function mountVocab(root){
+  if(!root) return;
+  let order=VOCAB.map((_,i)=>i), cur=0, quiz=false;
+  const spk='<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+  root.innerHTML=`<div class="vc-top"><button class="btn ghost" data-a="prev" aria-label="Previous card">&#9664; Prev</button><span class="sp" data-a="count" style="text-align:center;font-weight:700;color:var(--navy)"></span><button class="btn ghost" data-a="next" aria-label="Next card">Next &#9654;</button></div>
+  <div class="vcard" data-a="card"><div class="l"><span class="num" data-a="num"></span><div class="w" data-a="w"></div><span class="pos" data-a="pos"></span>
+   <span class="small">AMERICAN IPA</span><div class="ipa" data-a="ipa"></div><span class="small">WORD STRESS (BIG = STRESSED)</span><div class="stress" data-a="st"></div>
+   <div class="listen"><button class="sbtn" data-a="say">${spk}Listen</button><button class="sbtn ghost" data-a="slow">${spk}Slow</button></div></div>
+   <div class="r"><div><span class="lab">Definition</span><div class="def hide" data-a="def"></div></div>
+   <div><span class="lab">Example</span><div class="ex"><span class="t hide" data-a="ex"></span><button class="mini" data-a="sayex" aria-label="Listen to the example">${spk}</button></div></div></div></div>
+  <div class="btnrow"><button class="btn ghost" data-a="quiz">Quiz mode: off</button><button class="btn ghost" data-a="shuf">Shuffle</button><span class="hint" style="margin:0">Quiz mode hides the definition and example. Guess, then click to reveal.</span></div>
+  <div class="vgrid" data-a="grid"></div>`;
+  const $=a=>root.querySelector(`[data-a="${a}"]`);
+  function render(){
+    const d=VOCAB[order[cur]];
+    $('num').textContent=`WORD ${cur+1} OF ${order.length}`; $('count').textContent=`${cur+1} / ${order.length}`;
+    $('w').textContent=d.w; $('w').style.fontSize=d.w.length>14?'36px':'';
+    $('pos').textContent=d.pos; $('ipa').textContent=d.ipa; $('st').innerHTML=d.st;
+    $('def').textContent=d.def; $('ex').innerHTML=d.ex;
+    root.querySelectorAll('.hide').forEach(h=>h.classList.remove('shown'));
+    $('grid').innerHTML=order.map((wi,i)=>`<button data-go="${i}" class="${i===cur?'cur':''}">${VOCAB[wi].w}<small>${VOCAB[wi].pos.split(' ')[0]}</small></button>`).join('');
+  }
+  root.addEventListener('click',e=>{
+    const a=e.target.closest('[data-a]')?.dataset.a, g=e.target.closest('[data-go]'), h=e.target.closest('.hide');
+    if(g){cur=+g.dataset.go;render();return;}
+    if(h&&quiz){h.classList.add('shown');return;}
+    const d=VOCAB[order[cur]];
+    if(a==='prev'){cur=(cur-1+order.length)%order.length;render();}
+    if(a==='next'){cur=(cur+1)%order.length;render();}
+    if(a==='say') speak(d.w,0.9);
+    if(a==='slow') speak(d.w,0.5);
+    if(a==='sayex') speak(d.ex,0.9);
+    if(a==='quiz'){quiz=!quiz;$('card').classList.toggle('quiz',quiz);$('quiz').textContent='Quiz mode: '+(quiz?'on':'off');render();}
+    if(a==='shuf'){order=order.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);cur=0;render();}
+  });
+  render();
+}
+document.querySelectorAll('[data-vocab]').forEach(mountVocab);
+
+/* ===== Worksheets ===== */
+const WS=(function(){
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const norm=s=>String(s).toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const sentences=t=>t.split(/[.!?]+(?:\s|$)/).map(s=>s.trim()).filter(s=>s.split(/\s+/).filter(Boolean).length>=3);
+  function show(id,cls,html){const f=$('#fb-'+id);if(!f)return;f.className='fb show '+cls;f.innerHTML=html;f.scrollIntoView({behavior:'smooth',block:'nearest'});}
+
+  /* scored blanks/selects/segmented */
+  function scored(id){
+    const sec=$('#'+id); const items=$$('[data-ans]',sec); let right=0, empty=0;
+    items.forEach(el=>{
+      const isSeg=el.classList.contains('qrow')||el.classList.contains('pc');
+      const mark=isSeg?el.querySelector('.mark'):el.nextElementSibling;
+      let v; if(isSeg){const c=el.querySelector('input[type=radio]:checked');v=c?c.value:'';}
+      else v=el.tagName==='SELECT'?el.value:norm(el.value);
+      const answers=el.dataset.ans.split('|');
+      const ok=v!=='' && answers.some(a=>v===a||v==='a '+a||v==='the '+a);
+      const tgt=isSeg?el.querySelector('.seg'):el;
+      tgt.classList.remove('ok','bad'); if(mark){mark.className='mark';mark.textContent='';}
+      if(!v){empty++;return;}
+      if(ok){right++;tgt.classList.add('ok');if(mark){mark.classList.add('ok');mark.textContent='✓';}}
+      else{tgt.classList.add('bad');if(mark){mark.classList.add('bad');mark.textContent='✗';}}
+    });
+    const n=items.length;
+    if(empty===n){show(id,'warn','<h4>Please answer the questions first.</h4>');return;}
+    let msg=`<h4>You got ${right} out of ${n} correct.</h4>`;
+    if(right===n){msg+='<p>Excellent work! Everything is correct.</p>'; const k=$('#key-'+id); if(k) msg+=`<div class="model">${k.innerHTML}</div>`;}
+    else msg+=`<p>${empty?`You left ${empty} blank. `:''}Look at the answers marked ✗, change them, and click Check again.</p><button class="btn ghost" data-reveal="${id}">Show the correct answers</button>`;
+    show(id,right===n?'ok':'bad',msg);
+  }
+  function reveal(id){const k=$('#key-'+id);const f=$('#fb-'+id);f.querySelector('[data-reveal]')?.remove();if(k)f.innerHTML+=`<div class="model">${k.innerHTML}</div>`;}
+  function reset(id){
+    const sec=$('#'+id);
+    $$('[data-ans]',sec).forEach(el=>{ if(el.classList.contains('qrow')||el.classList.contains('pc')){el.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);el.querySelector('.seg').classList.remove('ok','bad');} else {el.value='';el.classList.remove('ok','bad');} });
+    $$('.mark',sec).forEach(m=>{m.textContent='';m.className='mark';});
+    $('#fb-'+id).className='fb'; save(); words();
+  }
+  /* open answers: key points + model */
+  function openCheck(id){
+    const sec=$('#'+id); const qs=$$('[data-open]',sec); let done=0, probs=[];
+    qs.forEach((t,i)=>{
+      const v=t.value.trim(), min=+(t.dataset.min||1), box=t.parentElement.querySelector('.pts');
+      if(!v){probs.push(`Question ${i+1} is not answered yet.`); if(box) box.innerHTML=''; return;}
+      done++;
+      const n=sentences(v).length; if(n<min) probs.push(`Question ${i+1}: write at least ${min} complete sentence${min>1?'s':''} (you have ${n}).`);
+      if(box && t.dataset.pts){ const low=v.toLowerCase();
+        box.innerHTML=t.dataset.pts.split(';;').map(p=>{const [lab,re]=p.split('::');const ok=new RegExp(re,'i').test(low);return `<span style="display:inline-block;margin:4px 6px 0 0;padding:2px 10px;border-radius:20px;font-size:14.5px;background:${ok?'var(--okbg)':'var(--badbg)'};color:${ok?'var(--ok)':'var(--bad)'}">${ok?'✓':'○'} ${esc(lab)}</span>`;}).join(''); }
+      if(t.dataset.vwords){ const words=t.dataset.vwords.split('|'); const used=words.filter(w=>v.toLowerCase().includes(w)); if(used.length<+(t.dataset.vmin||3)) probs.push(`Use at least ${t.dataset.vmin||3} vocabulary words (you used ${used.length}${used.length?': '+used.join(', '):''}).`); }
+    });
+    const k=$('#key-'+id);
+    let html=probs.length?`<h4>Almost there!</h4><ul>${probs.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:'<h4>Great job! You answered everything.</h4>';
+    html+='<p>Green ✓ shows key points you included. ○ means you may be missing something. Compare with the sample answers:</p>';
+    if(k) html+=`<div class="model">${k.innerHTML}</div>`;
+    show(id,probs.length?'warn':'ok',html);
+  }
+  /* word bank strike-through */
+  function words(){ $$('.wordbank[data-for]').forEach(b=>{ const vals=$$(`#${b.dataset.for} [data-ans]`).map(i=>norm(i.value||''));
+    $$('span',b).forEach(s=>s.classList.toggle('used',vals.includes(norm(s.textContent)))); }); }
+  function counters(){ $$('textarea[data-count]').forEach(t=>{const c=t.parentElement.querySelector('.counter');if(c)c.textContent=`${sentences(t.value).length} sentence(s) · ${t.value.trim()?t.value.trim().split(/\s+/).length:0} words`;}); }
+  /* autosave */
+  let KEY='', fields=[];
+  function save(){ if(!KEY) return; const o={}; fields.forEach((f,i)=>o['f'+i]=(f.type==='radio'||f.type==='checkbox')?f.checked:f.value);
+    try{localStorage.setItem(KEY,JSON.stringify(o)); $$('.saved').forEach(s=>{s.textContent='✓ Saved on this device'; clearTimeout(s._t); s._t=setTimeout(()=>s.textContent='Your answers save automatically on this device.',1800);});}catch(e){} }
+  function init(key){
+    KEY=key; fields=$$('.wsroot input[type=text], .wsroot textarea, .wsroot select, .wsroot input[type=radio], .wsroot input[type=checkbox]');
+    let d={}; try{d=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+    fields.forEach((f,i)=>{const v=d['f'+i]; if(v!==undefined){ if(f.type==='radio'||f.type==='checkbox') f.checked=!!v; else f.value=v; }
+      ['input','change'].forEach(ev=>f.addEventListener(ev,()=>{save();words();counters(); if(f.type==='radio') f.closest('.seg')?.classList.remove('ok','bad'); else f.classList.remove('ok','bad');}));});
+    document.addEventListener('click',e=>{
+      const c=e.target.closest('[data-check]'); if(c){ c.dataset.kind==='open'?openCheck(c.dataset.check):scored(c.dataset.check); }
+      const r=e.target.closest('[data-reset]'); if(r) reset(r.dataset.reset);
+      const v=e.target.closest('[data-reveal]'); if(v) reveal(v.dataset.reveal);
+      const cl=e.target.closest('[data-clear]'); if(cl){ if(!confirm('Clear ALL your answers on this page? This cannot be undone.')) return;
+        try{localStorage.removeItem(KEY);}catch(err){} fields.forEach(f=>{if(f.type==='radio'||f.type==='checkbox')f.checked=false;else f.value='';f.classList.remove('ok','bad');});
+        $$('.seg').forEach(s=>s.classList.remove('ok','bad')); $$('.mark').forEach(m=>{m.textContent='';m.className='mark';}); $$('.fb').forEach(f=>f.className='fb'); $$('.pts').forEach(p=>p.innerHTML=''); words(); counters(); }
+    });
+    words(); counters();
+    addEventListener('beforeprint',()=>$$('textarea').forEach(a=>{a.style.height='auto';a.style.height=(a.scrollHeight+4)+'px';}));
+  }
+  return {init};
+})();
+
+WS.init('ac-w9-teacher-v1');
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-print]');if(!b)return;
+  const src=document.getElementById(b.dataset.print).innerHTML;
+  const w=window.open('','_blank'); if(!w){alert('Please allow pop-ups to print the cards.');return;}
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Printable cards</title><style>
+  body{font-family:Arial,Helvetica,sans-serif;margin:24px;color:#232A3A}h1{font-size:18px;color:#1F2A44;margin:0 0 10px}p{font-size:13px}
+  .g{display:grid;gap:0}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:1fr 1fr 1fr 1fr}.g4 .big{font-size:16px;min-height:130px}
+  .g>div{border:1.5px dashed #888;padding:14px;min-height:120px;font-size:15px;line-height:1.4;break-inside:avoid}
+  .g>div b{display:block;font-size:18px;color:#B22234;margin-bottom:6px}.g>div.big{font-size:20px;font-weight:700;display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:150px}
+  .g>div.big small{font-size:13px;font-weight:400;color:#555}.g>div.lbl{background:#1F2A44;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ballot{font-size:13px!important}.ballot b{font-size:14px!important;color:#1F2A44!important}.ballot .box{border:2px solid #1F2A44;width:56px;height:40px;margin:8px auto 0}
+  @page{margin:12mm}</style></head><body>${src}<script>setTimeout(()=>print(),300)<\/script></body></html>`); w.document.close();});
+</script>
+</body></html>
