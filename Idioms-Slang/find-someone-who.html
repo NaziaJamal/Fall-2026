@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Someone Who - Idioms and Slang Week 11</title>
+<style>
+  :root { --navy:#0C2340; --gold:#D39F10; --cream:#F6F2E8; --line:#D8CFB8; --text:#33425C; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Nunito Sans", Arial, Helvetica, sans-serif; background: var(--cream); color: var(--text); }
+  header { background: var(--navy); color: #F6F2E8; padding: 22px 18px 20px; }
+  header .eyebrow { color: #E0AC1F; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 13px; margin: 0 0 6px; }
+  header h1 { margin: 0; font-size: 28px; }
+  main { max-width: 860px; margin: 0 auto; padding: 18px 14px 40px; }
+  .name-line { display:flex; gap:10px; align-items:center; margin-bottom: 14px; font-weight:700; color: var(--navy); }
+  .name-line input { flex:1; }
+  .rules { background:#FFFDF8; border:2px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:16px; font-size:16px; line-height:1.45; }
+  .rules ol { margin:6px 0 0; padding-left: 22px; }
+  .rules .frames { margin-top:10px; color: var(--navy); font-weight:700; }
+  .item { background:#FFFDF8; border:2px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:12px; }
+  .item h2 { font-size:18px; margin:0 0 4px; color: var(--navy); display:flex; gap:10px; }
+  .item h2 .n { color: var(--gold); min-width: 22px; }
+  .item .fu { font-size:15px; margin:0 0 10px 32px; font-style: italic; }
+  .row { display:grid; grid-template-columns: 1fr 2fr; gap:10px; margin-left:32px; }
+  label { font-size:12px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#6B6450; display:block; margin-bottom:3px; }
+  input[type=text] { width:100%; font-size:16px; padding:9px 10px; border:2px solid var(--line); border-radius:8px; background:#fff; font-family:inherit; color: var(--navy); }
+  input[type=text]:focus { outline: none; border-color: var(--gold); }
+  .challenge { background: var(--navy); color:#F6F2E8; border-radius:14px; padding:14px 16px; margin-top:16px; font-size:16px; }
+  .challenge b { color:#E0AC1F; }
+  .actions { display:flex; gap:10px; margin-top:16px; }
+  button { font-family:inherit; font-size:16px; font-weight:800; padding:10px 16px; border-radius:10px; border:2px solid var(--navy); background:#fff; color:var(--navy); cursor:pointer; }
+  button.primary { background: var(--navy); color:#fff; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; margin-left:0; } .item .fu { margin-left:0; } }
+  @media print {
+    @page { size: letter; margin: 0.45in; }
+    body { background:#fff; }
+    header { background:#fff; color: var(--navy); padding: 0 0 6px; border-bottom: 3px solid var(--navy); }
+    header .eyebrow { color: #8C6A08; }
+    header h1 { font-size: 20pt; }
+    main { padding: 8px 0 0; max-width:none; }
+    .rules { padding: 6px 12px; font-size: 10pt; margin-bottom: 6px; line-height:1.3; }
+    .rules ol { margin-top:2px; }
+    .rules .frames { margin-top: 4px; }
+    .item { padding: 3px 10px 4px; margin-bottom: 4px; break-inside: avoid; border-width:1.5px; }
+    .item h2 { font-size: 11pt; margin-bottom:0; }
+    .item { display:grid; grid-template-columns: 3.3in 1fr; gap: 0 10px; align-items:end; }
+    .item .fu { font-size: 10pt; margin: 0 0 0 32px; grid-column: 1; }
+    .item h2 { grid-column: 1; }
+    .item .row { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: 1fr; gap: 2px; margin-left: 0; }
+    label { display:none; }
+    .row { grid-template-columns: 1fr 2fr; margin-left: 32px; }
+    label { font-size: 8pt; }
+    input[type=text] { border: none; border-bottom: 1.5px solid #999; border-radius:0; padding: 2px; font-size: 11pt; height: 22px; }
+    .row div { position: relative; }
+    .row div::before { position:absolute; left:0; bottom:4px; font-size:7.5pt; color:#8a8370; font-weight:800; letter-spacing:1px; }
+    .row div:first-child::before { content:'NAME'; }
+    .row div:last-child::before { content:'ANSWER'; }
+    .row input { padding-left: 52px; }
+    .challenge { background:#fff; color: var(--navy); border: 2px solid var(--navy); padding: 6px 12px; font-size: 10.5pt; margin-top: 8px; }
+    .challenge b { color: #8C6A08; }
+    .actions { display:none; }
+    .name-line { margin-bottom: 8px; font-size: 11pt; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <p class="eyebrow">Idioms &amp; Slang · Week 11 · Game Day</p>
+  <h1>Find Someone Who…</h1>
+</header>
+<main>
+  <div class="name-line">My name: <input type="text" id="me" aria-label="My name"></div>
+  <div class="rules">
+    <b>How to play</b>
+    <ol>
+      <li>Walk around. Change each line into a question.</li>
+      <li>If someone says <b>yes</b>, write their name. Then ask the follow-up question and write the answer.</li>
+      <li>Use each classmate’s name only <b>once</b>. You can skip any question.</li>
+    </ol>
+    <div class="frames">Can you…? &nbsp;·&nbsp; Do you…? &nbsp;·&nbsp; Have you ever…? &nbsp;·&nbsp; Are you…?</div>
+  </div>
+  <div id="list"></div>
+  <div class="challenge"><b>B1 challenge:</b> Ask two follow-up questions for each person. Who had the most surprising answer?</div>
+  <div class="actions">
+    <button class="primary" onclick="window.print()">Print / Save as PDF</button>
+    <button onclick="clearAll()">Clear my answers</button>
+  </div>
+</main>
+<script>
+  var items = [
+    ["can cook a dish from another country", "What dish? Is it difficult?"],
+    ["has a pet", "What’s its name?"],
+    ["drinks more than two cups of coffee or tea a day", "When do you drink it?"],
+    ["speaks three or more languages", "Which ones?"],
+    ["sings in the car or in the shower", "What song?"],
+    ["has watched the same movie more than three times", "Which movie? Why do you like it?"],
+    ["can play a musical instrument", "Which one?"],
+    ["has tried an American food they didn’t like", "What was it?"],
+    ["usually wakes up before 6 a.m.", "Why so early?"],
+    ["has an unusual hobby", "What is it?"],
+    ["doesn’t like chocolate", "What dessert do you like?"],
+    ["would like to meet a famous person", "Who? What would you ask them?"]
+  ];
+  var KEY = "fsw-week11";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
+  var list = document.getElementById("list");
+  items.forEach(function (it, i) {
+    var d = document.createElement("div");
+    d.className = "item";
+    d.innerHTML = '<h2><span class="n">' + (i + 1) + '</span><span>Find someone who ' + it[0] + (it[0].slice(-1) === '.' ? '' : '.') + '</span></h2>' +
+      '<p class="fu">Follow-up: ' + it[1] + '</p>' +
+      '<div class="row"><div><label for="n' + i + '">Name</label><input type="text" id="n' + i + '"></div>' +
+      '<div><label for="a' + i + '">Answer</label><input type="text" id="a' + i + '"></div></div>';
+    list.appendChild(d);
+  });
+  document.querySelectorAll("input[type=text]").forEach(function (inp) {
+    if (saved[inp.id]) inp.value = saved[inp.id];
+    inp.addEventListener("input", function () {
+      saved[inp.id] = inp.value;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+  function clearAll() {
+    document.querySelectorAll("input[type=text]").forEach(function (inp) { inp.value = ""; });
+    saved = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  }
+</script>
+</body>
+</html>
